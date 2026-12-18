@@ -1,0 +1,89 @@
+{
+  "scope": "Host-only; NOT an ESP32 build or radio test",
+  "results": [
+    {
+      "name": "test_wifi_timing",
+      "status": "PASS"
+    },
+    {
+      "name": "test_startup",
+      "status": "PASS"
+    },
+    {
+      "name": "test_pairing_gesture",
+      "status": "PASS"
+    },
+    {
+      "name": "test_setup_teardown",
+      "status": "PASS"
+    },
+    {
+      "name": "test_personality_storage",
+      "status": "PASS"
+    },
+    {
+      "name": "test_digital_touch",
+      "status": "PASS"
+    },
+    {
+      "name": "test_sleep_flow",
+      "status": "PASS"
+    },
+    {
+      "name": "test_interaction_flow",
+      "status": "PASS"
+    },
+    {
+      "name": "button_compile",
+      "status": "PASS"
+    },
+    {
+      "name": "button",
+      "status": "PASS"
+    },
+    {
+      "name": "buzzer_compile",
+      "status": "PASS"
+    },
+    {
+      "name": "buzzer",
+      "status": "PASS"
+    },
+    {
+      "name": "logic_compile",
+      "status": "PASS"
+    },
+    {
+      "name": "logic",
+      "status": "PASS"
+    },
+    {
+      "name": "companion_compile",
+      "status": "PASS"
+    },
+    {
+      "name": "companion",
+      "status": "PASS"
+    },
+    {
+      "name": "inbox_compile",
+      "status": "PASS"
+    },
+    {
+      "name": "inbox",
+      "status": "PASS"
+    },
+    {
+      "name": "faces_compile",
+      "status": "PASS"
+    },
+    {
+      "name": "faces",
+      "status": "PASS"
+    },
+    {
+      "name": "web_ui",
+      "status": "PASS"
+    }
+  ]
+}

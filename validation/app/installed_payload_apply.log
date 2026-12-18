@@ -1,0 +1,4 @@
+Clean architecture installed in existing package: vimo_existing_owner_app
+Original lib, pubspec and overwritten files backed up to: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke_VIMO_WIFI_BACKUPS/20261122_113149_308612_9e1352
+Native platform folders and signing configuration were not changed.
+Next: run dart tool/install_wifi_bridge.dart in your existing project, then VERIFY_AND_BUILD.cmd.

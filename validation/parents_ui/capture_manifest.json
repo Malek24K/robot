@@ -1,0 +1,137 @@
+{
+  "scope": "Actual Flutter ParentsScreen with synthetic profile/session data, bundled fonts, DPR1, Arabiclocale. QA-local screenshots; not physical hardware.",
+  "captures": [
+    {
+      "file": "parents_1000_dark_enrollment.png",
+      "width": 1000,
+      "height": 1200,
+      "sha256": "7753aa684c9c54d5da477ca7727fe7643d6e019893d7383303fbe61304f69a40"
+    },
+    {
+      "file": "parents_1000_dark_login.png",
+      "width": 1000,
+      "height": 1200,
+      "sha256": "3b6363692d46016cbad07de93f6c052b292db82da790cdf5dfa7da0548f04229"
+    },
+    {
+      "file": "parents_1000_dark_ready.png",
+      "width": 1000,
+      "height": 1200,
+      "sha256": "87f6395b90359c033e4f06260fb4de56bc07f6fec2269ed246ccabd31d8b129f"
+    },
+    {
+      "file": "parents_1000_light_enrollment.png",
+      "width": 1000,
+      "height": 1200,
+      "sha256": "9a8d954180a546d172f9203d17e0334af567bfc70230908351699c389f151817"
+    },
+    {
+      "file": "parents_1000_light_login.png",
+      "width": 1000,
+      "height": 1200,
+      "sha256": "ae222330d37855fbc26e6466c32fd138f5f1e82dd78c0a53f3e185e90c7c7b01"
+    },
+    {
+      "file": "parents_1000_light_ready.png",
+      "width": 1000,
+      "height": 1200,
+      "sha256": "2bf8ef07890e322c3c679e9face54e70c7e618cd984f812805e4a30e662317e3"
+    },
+    {
+      "file": "parents_320_dark_enrollment.png",
+      "width": 320,
+      "height": 1200,
+      "sha256": "36755fc2f03ddcc9725ab9ce2bd501ee37f962012ded2ad7646231440a41d174"
+    },
+    {
+      "file": "parents_320_dark_login.png",
+      "width": 320,
+      "height": 1200,
+      "sha256": "c1c41010347c58684067c993d935b1ae3ccc4a8b8acdfcc07d7b490354eb4a55"
+    },
+    {
+      "file": "parents_320_dark_ready.png",
+      "width": 320,
+      "height": 1200,
+      "sha256": "40cb56003fc3ea4950d652593d44736dc3d93559b6127311c95115e91bd17d77"
+    },
+    {
+      "file": "parents_320_light_enrollment.png",
+      "width": 320,
+      "height": 1200,
+      "sha256": "b06b6745f8a26012b4755bd9ae76380810f132a9e75a6af12e3f3a2832596e74"
+    },
+    {
+      "file": "parents_320_light_login.png",
+      "width": 320,
+      "height": 1200,
+      "sha256": "a693a1b057c5870391f5c1033d4964628cd1907234ca659618abb85de483749d"
+    },
+    {
+      "file": "parents_320_light_ready.png",
+      "width": 320,
+      "height": 1200,
+      "sha256": "e160710ae04322d1f826d3a79cadc12d6174f2f33706d04e05cbff02c9924a05"
+    },
+    {
+      "file": "parents_412_dark_enrollment.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "964960c5958a31f935b99c855e00656094df96992916e99e3334cf7747175079"
+    },
+    {
+      "file": "parents_412_dark_login.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "a7c913c4368b19fc3da70097c6dc98c543300a687d6e5b71ddb1ad372b7de807"
+    },
+    {
+      "file": "parents_412_dark_ready.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "e40ac80c12a03141e559aec049de5216b239167ad6b2563383784acba6bac35d"
+    },
+    {
+      "file": "parents_412_dark_ready_pin_sheet.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "e060df5961c619b7de40ca6de1d224922a788b47f08626fc449c173949821f53"
+    },
+    {
+      "file": "parents_412_dark_ready_settings.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "1a982f16c9b80762aeb89f34e3b603f930658d6a2a329e5d128c78e4f36ee371"
+    },
+    {
+      "file": "parents_412_light_enrollment.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "9875a4d0b685d5fd44e0c36168fb8a8002b0e4250209fc8599c99c8d227cd1a8"
+    },
+    {
+      "file": "parents_412_light_login.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "9c5622d2dfa295c11b31b6c417d907bbe1dfe198050ed3d7d499607a981342c2"
+    },
+    {
+      "file": "parents_412_light_ready.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "393e9fd3bf62e65a0a8ae6fe3b8fd06f867a3ccb5a25dd9b9e07dd5d6f11df01"
+    },
+    {
+      "file": "parents_412_light_ready_pin_sheet.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "7e7b6e9471ef616dc9ac999677c5ca0203c2a147b974c30d1901347effa08bdb"
+    },
+    {
+      "file": "parents_412_light_ready_settings.png",
+      "width": 412,
+      "height": 1200,
+      "sha256": "b414c8f3e904508b3099d346b7cd339d872e529a799c9e81900c23c1c14f6681"
+    }
+  ]
+}

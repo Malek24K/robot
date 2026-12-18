@@ -1,0 +1,1 @@
+PASS: timer pause/resume, focus/break transitions, late polling, millis rollover, schedule/day/timezone guards.

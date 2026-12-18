@@ -1,0 +1,50 @@
+{
+  "flutter_dependency_resolution": "passed",
+  "added_direct_dependencies": {
+    "url_launcher": "6.3.2",
+    "share_plus": "10.1.4"
+  },
+  "platform_gateway_tests": {
+    "passed": 24,
+    "failed": 0,
+    "command": "flutter test test/shop/platform_shop_gateway_test.dart --no-pub --reporter expanded"
+  },
+  "installer_tests": {
+    "passed": 35,
+    "failed": 0,
+    "command": "python tools/test_project_update.py"
+  },
+  "scope": [
+    "bounded stream image picking",
+    "valid file signatures and metadata before handoff",
+    "exact WhatsApp number and UTF-8 text",
+    "launch false/error fallback",
+    "share files bytes plus names/mime and iPad origin",
+    "cancel/unobservable share outcome",
+    "source retained after share failure",
+    "copy text",
+    "merge dependency constraints",
+    "backup and rollback, Parents removal by complete lib replacement",
+    "actual valid PNG/JPEG/WebP decoder probes at maximum96×96 output",
+    "metadata bound before raster decode:8192 per axis and32MP",
+    "corrupt compressed payload rejection",
+    "exact4image/8MiB/20MiB boundary plus understated metadata"
+  ],
+  "physical_device_tests": false,
+  "live_whatsapp_messages_sent": 0,
+  "notes": [
+    "Platform calls are injected in unit tests; no actual WhatsApp recipient was contacted.",
+    "A full rebuild is required for new plugins. Source supplied contains lib only; no native Android or iOS app was built in this platform subtask.",
+    "No remote image uploads; selected images stay local until explicit system sharing.",
+    "Original reference bytes are retained unchanged; no recompression or remote upload.",
+    "Header parsing precedes codec instantiation to bound compressed-image raster size."
+  ],
+  "image_limits": {
+    "max_files": 4,
+    "max_image_bytes": 8388608,
+    "max_total_bytes": 20971520,
+    "max_axis_pixels": 8192,
+    "max_total_pixels_per_image": 32000000,
+    "probe_max_axis_pixels": 96
+  }
+}

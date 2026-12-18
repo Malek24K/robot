@@ -1,0 +1,806 @@
+{
+  "release": "VIMO 1.5.0",
+  "artifact_kind": "Source only; no APK or BIN",
+  "firmware_base": "User upload Firmware.zip",
+  "application_base": "Previously delivered VIMO 1.4.2 Flutter source with companion UI changes",
+  "target_build_completed": false,
+  "physical_hardware_tested": false,
+  "host_test_report": "firmware/validation/host_results.json",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 223,
+      "sha256": "1e74e7725ec1282788bc56cb941dd8faf5cafff76eefdd4ad2cfb67704029fee"
+    },
+    {
+      "path": "BUILD_ANDROID.cmd",
+      "bytes": 818,
+      "sha256": "b1478de056660488ed7efcf204046078b877af26bac19ae8c55ca157f3e77c4d"
+    },
+    {
+      "path": "CHANGES.md",
+      "bytes": 972,
+      "sha256": "d54ebbd5eecebf6d681e7d3a855db5ec04142bfb7d35698fda000348da979f68"
+    },
+    {
+      "path": "README_AR.md",
+      "bytes": 10615,
+      "sha256": "d7d54526f9e172e2a31e9b134153effe06c833bfa67d1c790446a8efd2e2e38e"
+    },
+    {
+      "path": "START_HERE_AR.md",
+      "bytes": 10615,
+      "sha256": "d7d54526f9e172e2a31e9b134153effe06c833bfa67d1c790446a8efd2e2e38e"
+    },
+    {
+      "path": "START_WINDOWS.cmd",
+      "bytes": 257,
+      "sha256": "0dac1385e73dcaea03ba6e8df211a51ea3e7a271598f8757efa4b07523a0875a"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 5791,
+      "sha256": "8f061c737495e8d400adee7501be03d5a34130fb8898c515b1f72f58da381ae8"
+    },
+    {
+      "path": "analysis_options.yaml",
+      "bytes": 80,
+      "sha256": "1c97dd1a902f49cbecab580c2145cf995568de62a99bbebc84e33f352f347ca4"
+    },
+    {
+      "path": "backend/INSTALL_ALL.sql",
+      "bytes": 35157,
+      "sha256": "80b04ca890977207c1fdf5578ac4ad43ebcfe06e78b474a533242db42320ff62"
+    },
+    {
+      "path": "backend/email_otp_template.html",
+      "bytes": 735,
+      "sha256": "3364436b0cc6fb7cae8a47bd4998dd154e59aac9bbe5e837ca933f906a6213cd"
+    },
+    {
+      "path": "backend/security_tests.sql",
+      "bytes": 5702,
+      "sha256": "3cfa8b320ca9b642f51379f6f39c77e6f8516cef7187437791d6aafeb048ccfb"
+    },
+    {
+      "path": "backend/supabase.sql",
+      "bytes": 18812,
+      "sha256": "c13cf31d2ee207cfb56e4d3ee6bee19d891ca24915d67aeb2ff367f35be01466"
+    },
+    {
+      "path": "backend/v12_couple.sql",
+      "bytes": 16276,
+      "sha256": "075dd8097ca5c75b46e6bfe0be3a548566172c7d74a8156266a1202f255635c9"
+    },
+    {
+      "path": "build_android.sh",
+      "bytes": 441,
+      "sha256": "f33a4f9f40995ce119c956c2d8f5a1f7fc0e702d4b3e9c28f4d431b82d8ac577"
+    },
+    {
+      "path": "design/01_home.html",
+      "bytes": 11430,
+      "sha256": "c21bfd2558c7058c22a108ea322d5b4ebab68326216caef64e10ddf4e0aa1c46"
+    },
+    {
+      "path": "design/01_home.png",
+      "bytes": 137759,
+      "sha256": "3d9ee62c734d1f5116f5f8ddfd3bdc58fe1fa50dd59144c382886e50075db0aa"
+    },
+    {
+      "path": "design/02_focus.html",
+      "bytes": 9391,
+      "sha256": "978e27e826ca029d98faa13c07dfafd4fabe5f816bc30fb5e11ffcba0aef24e6"
+    },
+    {
+      "path": "design/02_focus.png",
+      "bytes": 136783,
+      "sha256": "cccd0a96c6c54c9b34b33bd70a46f6a3d330d8f32e1373d666e00af76c7eadf6"
+    },
+    {
+      "path": "design/03_messages.html",
+      "bytes": 9762,
+      "sha256": "29c67ead258a1a32db447ed35c3b0c281741de6056c3b0b99a09fd7d50a2e8fc"
+    },
+    {
+      "path": "design/03_messages.png",
+      "bytes": 131721,
+      "sha256": "524667092fb2df5c31b96dbd1d9d8cc623aa7950943bdffe41ced4cfec9f79e4"
+    },
+    {
+      "path": "design/04_routines.html",
+      "bytes": 10353,
+      "sha256": "48007f2bb68a2ee80a5afce8d21125c5cb7e01880c04faabbd9665c062842a71"
+    },
+    {
+      "path": "design/04_routines.png",
+      "bytes": 131716,
+      "sha256": "0b261767977c75e52329f0a43c4744a17c2b1473cebfc456017a80a38408f16e"
+    },
+    {
+      "path": "design/05_personality.html",
+      "bytes": 10700,
+      "sha256": "622b05a25faa7d15cfd8182af6ee363298640e1997e549667e6623bfa5077c2c"
+    },
+    {
+      "path": "design/05_personality.png",
+      "bytes": 121391,
+      "sha256": "af87adc28b85743a4ac888ea2b044db2b9a8b52100bae374017a168edb175ce3"
+    },
+    {
+      "path": "design/06_connection.html",
+      "bytes": 8383,
+      "sha256": "4855ef4932c9d8202dedc7ad29281b882df902c7179e5582e568d9a979b92fae"
+    },
+    {
+      "path": "design/06_connection.png",
+      "bytes": 141989,
+      "sha256": "5be3709448c8eb11a398330f3a1e672cc2e6a48c8aa0339dcd6743a7e5d365d5"
+    },
+    {
+      "path": "design/index.html",
+      "bytes": 1206,
+      "sha256": "c5e45716f2d562284681e9e9d9db3faa7fa1116b2152bd0aba99c6a3f9ab66bc"
+    },
+    {
+      "path": "design/robot_illustration.svg",
+      "bytes": 1492,
+      "sha256": "061cbe4db5ae56f24f4f83c7d32f8a71eda0350355638e4a87a69f1fee435107"
+    },
+    {
+      "path": "docs/BRANDING_COMPATIBILITY.md",
+      "bytes": 2040,
+      "sha256": "5da4f8aef65c8119833607931a8759ebfa0a1fc4daa2993fd34b5ddf898d27e7"
+    },
+    {
+      "path": "docs/EXISTING_PROJECT.md",
+      "bytes": 1966,
+      "sha256": "ac92b7734089eb64e593569817f967342d707e48886b67b28dd8becb3a584acd"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "bytes": 4548,
+      "sha256": "87b8eb4a90697e9ac398c473b210c6a0aa30105575a47f00352cf56821c259f5"
+    },
+    {
+      "path": "docs/REFERENCES.md",
+      "bytes": 1116,
+      "sha256": "a3d07deae6c4d2828ca3d4488daeac89eae27de7b2bd4bffad03d78f8ee91fa2"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "bytes": 2251,
+      "sha256": "2f21cd9ba6da5fcfcfa57dcf0b7753412ddeeec0c6ea0d0f922dc1d33e794a4e"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "bytes": 5791,
+      "sha256": "8f061c737495e8d400adee7501be03d5a34130fb8898c515b1f72f58da381ae8"
+    },
+    {
+      "path": "docs/WIRING_AND_POWER_AR.md",
+      "bytes": 6121,
+      "sha256": "68682ada5908ed4179f8555bb0d46c0642e56f38b46d9ed60a236762e32cd909"
+    },
+    {
+      "path": "docs/static_contract_results.json",
+      "bytes": 1903,
+      "sha256": "41ae6233d78ada6eee61fcc88003a5e9dadc648ea1282c3563fda9ffdb781354"
+    },
+    {
+      "path": "firmware/API.md",
+      "bytes": 4548,
+      "sha256": "87b8eb4a90697e9ac398c473b210c6a0aa30105575a47f00352cf56821c259f5"
+    },
+    {
+      "path": "firmware/CHANGES.md",
+      "bytes": 972,
+      "sha256": "d54ebbd5eecebf6d681e7d3a855db5ec04142bfb7d35698fda000348da979f68"
+    },
+    {
+      "path": "firmware/README_FIRST.txt",
+      "bytes": 1954,
+      "sha256": "a0ed547f30c3c1a7a4abef5c01f0c1f39a601d1b68d83a39570b586ee90a8b26"
+    },
+    {
+      "path": "firmware/START_HERE_AR.md",
+      "bytes": 10567,
+      "sha256": "26d9cafe65e78d639ad9f92c2e341d7c685cc3705134fd8d0d53e1d21b1677b0"
+    },
+    {
+      "path": "firmware/VALIDATION.md",
+      "bytes": 5172,
+      "sha256": "b890e48c6f15a95dd3141625bc4666ab828c993020cdd0dceaf8ad34b794afb5"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/ButtonControls.h",
+      "bytes": 2348,
+      "sha256": "b32baf7130a14296d2ccdf408b720b21e1e99cefe718ba22f87d3d4afb34ea2d"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/Buzzer.h",
+      "bytes": 3570,
+      "sha256": "e955cff8c775de043012e5335268c385451c8e792a6d780dbd8514660f647e75"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/CloudRoots.h",
+      "bytes": 6948,
+      "sha256": "a37725137c840867167373a317476cf797e7362a8c7b3c25d7a1475efa84696b"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/Companion.h",
+      "bytes": 1255,
+      "sha256": "72aa310971914adc3324e0ea2302173d883939729118ac163b2a4acde8c962b0"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/Config.h",
+      "bytes": 3751,
+      "sha256": "fa83f8ce350ca34cd8c47ce4c844c6184a9811c92fc3bc5b2ed92615f95ae22e"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/Connected.h",
+      "bytes": 26485,
+      "sha256": "ccd0b042e20a753386151dc01dd41702fe8ffd35e23963874783ad1045186db6"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/FaceAnimator.h",
+      "bytes": 5473,
+      "sha256": "723ae70411a90c9ae11303dded922bbf7829f11da202ca733129194c805f990d"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/Inbox.h",
+      "bytes": 1676,
+      "sha256": "93a6edc7fb4e1200a6838ca96b99168c4e25692c3607fc4c6ab8bbc5e59114a4"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/Logic.h",
+      "bytes": 2432,
+      "sha256": "30a9220c936a3f0f72db6adc4e4cd29f37e73d088453f1b2a75569961ba39a69"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/OledLayout.h",
+      "bytes": 2843,
+      "sha256": "b44ffeb82db1a9ade22b922164f07952c97853e96a9c3523d72cf2cb02bc791c"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/VIMO_ESP32C3.ino",
+      "bytes": 32734,
+      "sha256": "dec22dfc860757517fe0d9481eff5c12cf936d209824abd700830f6ebe919e1f"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/WebUI.h",
+      "bytes": 18835,
+      "sha256": "ca7af90116faf8f5c59ec8f7ccc3c6efc157e42c3a5d4641ddefb46994dfbb67"
+    },
+    {
+      "path": "firmware/VIMO_ESP32C3/WifiSetup.h",
+      "bytes": 13473,
+      "sha256": "b6964ca4f348df654216c1ba799069a9fbb1f428769f310d9877db88733a57a3"
+    },
+    {
+      "path": "firmware/WIRING_AND_POWER_AR.md",
+      "bytes": 6121,
+      "sha256": "68682ada5908ed4179f8555bb0d46c0642e56f38b46d9ed60a236762e32cd909"
+    },
+    {
+      "path": "firmware/build_firmware.py",
+      "bytes": 1871,
+      "sha256": "cef599de68942671d2ff33b6405dd7649c11c6bbfd922f62e840befaa12cf3a5"
+    },
+    {
+      "path": "firmware/tests/host/Adafruit_I2CDevice.h",
+      "bytes": 13,
+      "sha256": "b3adf106d95b8934f690943f2921308b90be5b766c4c8ba250c792de56400201"
+    },
+    {
+      "path": "firmware/tests/host/Adafruit_SPIDevice.h",
+      "bytes": 13,
+      "sha256": "b3adf106d95b8934f690943f2921308b90be5b766c4c8ba250c792de56400201"
+    },
+    {
+      "path": "firmware/tests/host/Arduino.h",
+      "bytes": 373,
+      "sha256": "a45c592bfc6c526d3d67401ee6142b8770c028f0ddcffb88c326a609911a1e8f"
+    },
+    {
+      "path": "firmware/tests/host/Print.h",
+      "bytes": 374,
+      "sha256": "d49b3ed7865231bdd3b3ff2e53e1e1b117d8b14d396cc56e6a173b96e55f0a4e"
+    },
+    {
+      "path": "firmware/tests/run_host_tests.py",
+      "bytes": 1630,
+      "sha256": "f1539b148bc7df0f0662b1f1f20b7fcc8119a6ef03a2d6c64dcb1a646af15c34"
+    },
+    {
+      "path": "firmware/tests/test_browser_render.js",
+      "bytes": 3746,
+      "sha256": "0322af0bd8f33f26830ea073f89b5bb9014e2f3e8e4f965de33e1def661f2920"
+    },
+    {
+      "path": "firmware/tests/test_button.cpp",
+      "bytes": 3328,
+      "sha256": "e1d34867d8442bca732f341d6052c098434d330d722608769764244445b20782"
+    },
+    {
+      "path": "firmware/tests/test_buzzer.cpp",
+      "bytes": 1737,
+      "sha256": "e36cb70c7c3e00e4f52db173356e55e69abe6bc27373f1a7e4042ee7008c9ab6"
+    },
+    {
+      "path": "firmware/tests/test_companion.cpp",
+      "bytes": 1783,
+      "sha256": "f383d9805adc320ce53d64e00eb5194d7e0a5483e4eafb856d2b612e602f28bf"
+    },
+    {
+      "path": "firmware/tests/test_digital_touch.py",
+      "bytes": 3435,
+      "sha256": "9a56178d295766672070285318ed12a7f59f56d716fbd40679160815de7fb5e7"
+    },
+    {
+      "path": "firmware/tests/test_faces.cpp",
+      "bytes": 1427,
+      "sha256": "61f7fd5fd52808c7307905f34fb6deda19010b95c4c9c4d27004d1de1fe31ec1"
+    },
+    {
+      "path": "firmware/tests/test_inbox.cpp",
+      "bytes": 1296,
+      "sha256": "084e57304ec8325b368f33feed7c46f07baf6048f58d86f7445e9c88acf3757f"
+    },
+    {
+      "path": "firmware/tests/test_interaction_flow.py",
+      "bytes": 6818,
+      "sha256": "2679d12379d45230cf2a7b6f0e796992ce0898f410c1ca7a70a9573ab3fcb065"
+    },
+    {
+      "path": "firmware/tests/test_logic.cpp",
+      "bytes": 1825,
+      "sha256": "fd4e402ecd1206d429b581026ae00416b666296300fb0d617e44094a36453fa7"
+    },
+    {
+      "path": "firmware/tests/test_message_canvas.js",
+      "bytes": 3306,
+      "sha256": "9c2baaf8e41d304a61ee90deea5f970df3c530e69d54ab9acb50dd62f865cd3c"
+    },
+    {
+      "path": "firmware/tests/test_oled.cpp",
+      "bytes": 2935,
+      "sha256": "fe2776adbefe1bfaa9363e0c6b9aedbd9baba58a524129bc80c4d6d022a40b3f"
+    },
+    {
+      "path": "firmware/tests/test_pairing_gesture.py",
+      "bytes": 2726,
+      "sha256": "cc56d7b8e2b99f27e61590d0e28a7ac91f4a481c857f28ee6110fe3b94e9c1b3"
+    },
+    {
+      "path": "firmware/tests/test_personality_storage.py",
+      "bytes": 1810,
+      "sha256": "58079e55e7be20b7d1a784cca5c48bafe6578c20c340aa4b51fea8444862ed63"
+    },
+    {
+      "path": "firmware/tests/test_setup_teardown.py",
+      "bytes": 3767,
+      "sha256": "f0d1a16c2aae6622e6b99a08fe2873f18511db4e52df4b16a127edaa81474516"
+    },
+    {
+      "path": "firmware/tests/test_sleep_flow.py",
+      "bytes": 7508,
+      "sha256": "9f56c3a2b5871f72ddd4d2e53cf25380e089281b52db8843d167c6b87732b17f"
+    },
+    {
+      "path": "firmware/tests/test_startup.py",
+      "bytes": 5003,
+      "sha256": "a08bbf31f55148ff194da882abce4bad195348313c0c6c8ca0f1f09a2b2efffb"
+    },
+    {
+      "path": "firmware/tests/test_web_ui.js",
+      "bytes": 4211,
+      "sha256": "bdf4c392c44032b3a4d502f5992db6d16de3aa5fde9710ba5a9cec09b77a562a"
+    },
+    {
+      "path": "firmware/tests/test_wifi_timing.py",
+      "bytes": 8650,
+      "sha256": "84a56791eefe8d1603b3ab369b16744aec3296a07b8b9e312eba7761bd3ca1e7"
+    },
+    {
+      "path": "firmware/validation/button.txt",
+      "bytes": 160,
+      "sha256": "4aba605e4f199e00d306b2988d62a3e7c2e91a812b467fb30e723e1f43278f46"
+    },
+    {
+      "path": "firmware/validation/button_compile.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware/validation/buzzer.txt",
+      "bytes": 105,
+      "sha256": "bbfb3c831522e81c5f6f8b871c83e081e6cf8ac95d0fad32b18bae7df8d7df1d"
+    },
+    {
+      "path": "firmware/validation/buzzer_compile.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware/validation/companion.txt",
+      "bytes": 119,
+      "sha256": "24c83b748f16150a729640df964b42bc21ad015b8797cddc003714665d66af5f"
+    },
+    {
+      "path": "firmware/validation/companion_compile.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware/validation/faces.txt",
+      "bytes": 104,
+      "sha256": "1f88a2682c47b44a2c902d0eb251cb0ea726a1c0b13047956614c1df7c24258e"
+    },
+    {
+      "path": "firmware/validation/faces_compile.txt",
+      "bytes": 627,
+      "sha256": "60f0fbdb187a2d1e715fa744ade348c3ed18e4276ef1e439c6f310f302d9f823"
+    },
+    {
+      "path": "firmware/validation/host_results.json",
+      "bytes": 1485,
+      "sha256": "62a9caf77fd06f87e97ee06a43ea33dfa971a7ac3c5cd72ca945a57d69dca214"
+    },
+    {
+      "path": "firmware/validation/inbox.txt",
+      "bytes": 115,
+      "sha256": "5be3ac24a6ff4d5bcce6ea3213789a61249963fd5da646ec7c60ac881794f1a0"
+    },
+    {
+      "path": "firmware/validation/inbox_compile.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware/validation/logic.txt",
+      "bytes": 112,
+      "sha256": "2a16e96e2eab69a65c629ff56eda67cc52353b9e0ff6ba2775c22641edd9e06c"
+    },
+    {
+      "path": "firmware/validation/logic_compile.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware/validation/test_digital_touch.txt",
+      "bytes": 272,
+      "sha256": "73d6b2412601931d95806182978408405ea2ada36b7d5908e62085f419e2e017"
+    },
+    {
+      "path": "firmware/validation/test_interaction_flow.txt",
+      "bytes": 322,
+      "sha256": "edd88ce6f950601c348bbbdddb96e692729e2077852976945a52dcd0c0271886"
+    },
+    {
+      "path": "firmware/validation/test_pairing_gesture.txt",
+      "bytes": 98,
+      "sha256": "d72d9b35a78594e13df9633ea9df484f54b77d36eac7e2b977740df3af3bcfa5"
+    },
+    {
+      "path": "firmware/validation/test_personality_storage.txt",
+      "bytes": 106,
+      "sha256": "17a2475b5299adcf390f3cb0fe25e47b4ebc9c3d225966961a9782ee0a70f9ed"
+    },
+    {
+      "path": "firmware/validation/test_setup_teardown.txt",
+      "bytes": 340,
+      "sha256": "991281e39d3ea07b90a7cb9e161ebb599aa0be177fd82034fdefe61553e84a3c"
+    },
+    {
+      "path": "firmware/validation/test_sleep_flow.txt",
+      "bytes": 267,
+      "sha256": "0fa674831fc89b335255ec39d184b5dd33a925958af6487a4d4081b0a3295beb"
+    },
+    {
+      "path": "firmware/validation/test_startup.txt",
+      "bytes": 173,
+      "sha256": "48cc7cb060ddcecab044b9bbc73f631d8bdbb7c143cc31aae885ce1132809976"
+    },
+    {
+      "path": "firmware/validation/test_wifi_timing.txt",
+      "bytes": 461,
+      "sha256": "ed7c9318961dbf0dba5635a20ddc14d6d95e036d1e57bb6af57cabe7c7e03f24"
+    },
+    {
+      "path": "firmware/validation/web_ui.txt",
+      "bytes": 125,
+      "sha256": "2fe688694e829e67e7c6f9037c344301eaa4362aa1e4657ae022670ffef7b26d"
+    },
+    {
+      "path": "lib/app.dart",
+      "bytes": 3359,
+      "sha256": "b1c0a9e197440b73bf5cb8874d4307c55731cac6a1744491d9b6d4b40236ab87"
+    },
+    {
+      "path": "lib/core/models.dart",
+      "bytes": 7239,
+      "sha256": "812df71501a3f4f71ddd13a0707fea51465c21ff2b69af1d9265e1cdb7f9de5d"
+    },
+    {
+      "path": "lib/core/storage.dart",
+      "bytes": 1275,
+      "sha256": "1f8061c3aed9aaac4b6c6d40ddf15cd21ce42c596776bdedbb003ba5686ec9a2"
+    },
+    {
+      "path": "lib/core/utils.dart",
+      "bytes": 3572,
+      "sha256": "9035a24af5b91e08816fe1255c4d2897fe31f3fc3f3a4ac6786fc6cacb516291"
+    },
+    {
+      "path": "lib/main.dart",
+      "bytes": 297,
+      "sha256": "7fa9edfae0cfadf94c6269cecc4abf991c8a382d262c95cf14e64c946294bae3"
+    },
+    {
+      "path": "lib/services/cloud_api.dart",
+      "bytes": 11122,
+      "sha256": "7c526d12258489d5a2b7d7946f263b3d3ed81c10855ea6ef8e2b6e797c41af6f"
+    },
+    {
+      "path": "lib/services/local_network_access.dart",
+      "bytes": 1346,
+      "sha256": "5364f79d96dc4e263d7861ab9f31468020fdd740ae32d603b68915ff4a0aaa4e"
+    },
+    {
+      "path": "lib/services/oled_renderer.dart",
+      "bytes": 5644,
+      "sha256": "f0cc6259a6b590329d76557d52c8ae49fe7c3832b4f3ea414a70a160ff99f566"
+    },
+    {
+      "path": "lib/services/provisioning_http.dart",
+      "bytes": 2850,
+      "sha256": "5b96397a35a3bc986ec11b7ea54c3c72356b169dfb0600ce6e53492c9abcab75"
+    },
+    {
+      "path": "lib/services/provisioning_security.dart",
+      "bytes": 5302,
+      "sha256": "515f71040464b2a1bb7a6b246490757f7019d652592d4bb0f97f9a86f84fb8bc"
+    },
+    {
+      "path": "lib/services/robot_api.dart",
+      "bytes": 6380,
+      "sha256": "ab484077383d6db7f883450d8ba8544c8a4a1e71a3de191bf9a5988f2f07c9a9"
+    },
+    {
+      "path": "lib/services/robot_discovery.dart",
+      "bytes": 2950,
+      "sha256": "cba63663b132961c2f9456a559a368f5122c511a2a9b7c50473b34c41193ce69"
+    },
+    {
+      "path": "lib/services/setup_models.dart",
+      "bytes": 341,
+      "sha256": "f1edac7dcce07b17b271a6cf38aefed1b27763d35e7ead01c716773fe4bf325d"
+    },
+    {
+      "path": "lib/services/setup_reachability.dart",
+      "bytes": 1298,
+      "sha256": "3c6622b2742d7404a338088a3922bedb96bc3cf6a114729454acd975853e6227"
+    },
+    {
+      "path": "lib/services/softap_setup.dart",
+      "bytes": 10658,
+      "sha256": "3166d1435ca0c69941dc98e181f09c51fa63b3ba43c1ff5e45120a82d231a5bb"
+    },
+    {
+      "path": "lib/services/wifi_setup_access.dart",
+      "bytes": 3268,
+      "sha256": "17639b09aa1335d07e429189dfea5013b826087bfb1003bc352fc3a536630785"
+    },
+    {
+      "path": "lib/state/app_controller.dart",
+      "bytes": 20431,
+      "sha256": "85e48a924ccc9fe946ae65b96ef00659ace90322b57fa2fd88f88d0f379c93b8"
+    },
+    {
+      "path": "lib/ui/screens/cloud_screen.dart",
+      "bytes": 11493,
+      "sha256": "1170a35f162eeb253a12b6aa5d31377a50643956302bbf5ec1e63fcde4ec5673"
+    },
+    {
+      "path": "lib/ui/screens/connection_screen.dart",
+      "bytes": 5114,
+      "sha256": "edb7c5ab8ee88c08a7983ade86cb70cd5f9f5e77be02bf130077cc4a7c4c4db1"
+    },
+    {
+      "path": "lib/ui/screens/focus_screen.dart",
+      "bytes": 6819,
+      "sha256": "1dcd9314b6fa98416be6b87dc0ab1a44aaedd9362fff8d7dd4eb37ab99c5e70b"
+    },
+    {
+      "path": "lib/ui/screens/home_screen.dart",
+      "bytes": 4603,
+      "sha256": "a2eafa097c2af3fe3a579e9eb1146060d4fbd97bb8155dcfabc26789277dd471"
+    },
+    {
+      "path": "lib/ui/screens/messages_screen.dart",
+      "bytes": 18432,
+      "sha256": "f5e07bb5df21e5316f20229573252abacacea1c683966b7a76f673cb38070969"
+    },
+    {
+      "path": "lib/ui/screens/pairing_screen.dart",
+      "bytes": 10781,
+      "sha256": "904109998a65f61bfb7a151d6d6449510ee448c80592db4535036061b9c963b7"
+    },
+    {
+      "path": "lib/ui/screens/robot_screen.dart",
+      "bytes": 9113,
+      "sha256": "98bc83cc67600a809ede8e889f6a71a143824b9992d20dd0b3bb98d0eea35064"
+    },
+    {
+      "path": "lib/ui/screens/routines_screen.dart",
+      "bytes": 7802,
+      "sha256": "b135d47ec2552f983b25f700765612b7c46555507068100b91c5a9fe820fef16"
+    },
+    {
+      "path": "lib/ui/theme.dart",
+      "bytes": 2241,
+      "sha256": "01b7bfaa5a64ebc9fea3b7da5812d83ce0f5b17981a6e54bfcbc2a205525f1ac"
+    },
+    {
+      "path": "lib/ui/widgets.dart",
+      "bytes": 9273,
+      "sha256": "326e371602f9850b259369c7085419f5bd2466debdc692c1f818b40488b7beb1"
+    },
+    {
+      "path": "pubspec.yaml",
+      "bytes": 532,
+      "sha256": "1082dc30a47f88d2a80442de339e562cc9aef84bf34903185a57d7f21cd9f312"
+    },
+    {
+      "path": "start.sh",
+      "bytes": 156,
+      "sha256": "31959ad6259f0ea7f0b8c50ba4cdac0cf9f60a8ccf106ae5b387f8997da4e64f"
+    },
+    {
+      "path": "test/brand_profile_test.dart",
+      "bytes": 933,
+      "sha256": "a25938d6c291cdafd9e41a4b00d4a28076dc2ad03a396f51078f829040ee303d"
+    },
+    {
+      "path": "test/companion_v150_test.dart",
+      "bytes": 1146,
+      "sha256": "fd29f0f9c301cab91c64a8dde820a1195560a9d694156d71f3441a79bb0be5ab"
+    },
+    {
+      "path": "test/core_test.dart",
+      "bytes": 3199,
+      "sha256": "f2397fcb21db8c5ede969297c6d9e377ab44c2d90d425938bde52bf339a14c16"
+    },
+    {
+      "path": "test/fixtures/security1.json",
+      "bytes": 844,
+      "sha256": "d6c46092e40cf8ab368b1786e755014131dbced46b7d937eacfc945a088da8ac"
+    },
+    {
+      "path": "test/oled_renderer_test.dart",
+      "bytes": 1371,
+      "sha256": "fd87ec40ca6051f36b7919b3e6173921bb6f70e0130c18290b7f97c19dbf1ac0"
+    },
+    {
+      "path": "test/provisioning_http_test.dart",
+      "bytes": 3317,
+      "sha256": "4b2ed4f8a86762b321bbaf54a6041d9663a7f473452b4f8a51830d50cb9ff08f"
+    },
+    {
+      "path": "test/provisioning_security_test.dart",
+      "bytes": 2450,
+      "sha256": "af252967300837a48e27f5701fd6087ae333b438398a2408b6f65de24cf1c679"
+    },
+    {
+      "path": "test/robot_api_test.dart",
+      "bytes": 2261,
+      "sha256": "de952aea2fda52fec99a71238dfa805de7234c9ab43872bf7f1cf9ace1e171a8"
+    },
+    {
+      "path": "test/setup_reachability_test.dart",
+      "bytes": 1006,
+      "sha256": "4723445621f341841523599112a99c01baa149b271ed37d02f9bd1a46ddda3da"
+    },
+    {
+      "path": "test/wifi_setup_access_test.dart",
+      "bytes": 2662,
+      "sha256": "b2e81a3e89d9d1324c1f50cf71ed7cbd36574691a47a1bb59183ba7eb2a66df6"
+    },
+    {
+      "path": "tests/native_bridge/make_stubs.py",
+      "bytes": 6684,
+      "sha256": "4898325d22369112614d7689463bd13f00b3f8ba36c4597c503d428e50074c0f"
+    },
+    {
+      "path": "tests/native_bridge/run.py",
+      "bytes": 976,
+      "sha256": "4a8046269795e0abedb48fff1f31f8bc7447dc031fa00a47221989b34824677c"
+    },
+    {
+      "path": "tool/android_bridge.dart",
+      "bytes": 6583,
+      "sha256": "f905bc77298c32edc11f0e841b3616a5337c1ccf7ab3aec51fdce206c7d485f3"
+    },
+    {
+      "path": "tool/branding.dart",
+      "bytes": 1880,
+      "sha256": "938b5a37a8438a5233741bd49756bef45ae1c7a29b1cc815dc2696f62415cbbf"
+    },
+    {
+      "path": "tool/check_android.dart",
+      "bytes": 495,
+      "sha256": "d762a776fcfb49d621764211f0503897e9bbf8a0c60d502b89301edde5c5f18e"
+    },
+    {
+      "path": "tool/native/MainActivity.kt",
+      "bytes": 8476,
+      "sha256": "b817663ccbdacb8812152e86666d0daa8ede9bd42a8a84cc13eb093c4ea7bffb"
+    },
+    {
+      "path": "tool/native/legacy/MainActivity_v140.kt.txt",
+      "bytes": 7945,
+      "sha256": "114e21d4d45711137a14fca88cbe4dc99cebc379f1c6018416e72f3c1d741abe"
+    },
+    {
+      "path": "tool/native/legacy/MainActivity_v141.kt.txt",
+      "bytes": 8476,
+      "sha256": "5263fb916180e8b0c235e20e2d64ae736bb1ea07e21593b869a7f339533d1da3"
+    },
+    {
+      "path": "tool/setup.dart",
+      "bytes": 7894,
+      "sha256": "1330a15439faebfb48e3d578923770fbb2f6ebf4d76897f9bf607cea308423dc"
+    },
+    {
+      "path": "tool/test_android_bridge.dart",
+      "bytes": 6697,
+      "sha256": "963263d4fd62c0be09c1b6162752f3a677cac89dc4cafa2ff76240f6a6a2c0c3"
+    },
+    {
+      "path": "tool/test_branding.dart",
+      "bytes": 3028,
+      "sha256": "0b2a0607e6a3cd05d9aa901abef5f83328e76eedbadb6e2189d73569ebcb9034"
+    },
+    {
+      "path": "tools/check_backend.mjs",
+      "bytes": 5802,
+      "sha256": "13930fde7d0ecb1e2ac2f6e10498a685a96a23b83635f6e199e51b05cf67eb23"
+    },
+    {
+      "path": "tools/check_branding.py",
+      "bytes": 4238,
+      "sha256": "b2cfd6c08239f5a337b2d12c0e4ee7b6459577ed59698c6f8f6703e5cf2a3dce"
+    },
+    {
+      "path": "tools/check_contracts.py",
+      "bytes": 4107,
+      "sha256": "9ad91ef21aaa4860b6e99abf57f4558a2b4c72b08cb2ca5779eaac1175e76ada"
+    },
+    {
+      "path": "tools/check_security_fixture.py",
+      "bytes": 2227,
+      "sha256": "a84509cbbbabc4aadf16ae3a40265a1152560c3e8e3242d8c22f6735edbff147"
+    },
+    {
+      "path": "tools/live_smoke.py",
+      "bytes": 4840,
+      "sha256": "653231e1fb481edc4e6d793a83c28991b5303ace4567d646cf10502573a69854"
+    },
+    {
+      "path": "tools/make_security_fixture.py",
+      "bytes": 1923,
+      "sha256": "0d34a1fa3a850d88b6fbc71a321346caf50c6ceb9ea59adbb4a4d261700ce2c4"
+    },
+    {
+      "path": "tools/package.json",
+      "bytes": 126,
+      "sha256": "3682019c2903ad7467504329185debb854e6e5047bd7356d408dd9a59691be90"
+    },
+    {
+      "path": "validation_v150/branding_checks.json",
+      "bytes": 1794,
+      "sha256": "0f4083b2701e4bbd3d0f6fca29973545ea0644091e80b893e4a57270b833e25f"
+    }
+  ]
+}

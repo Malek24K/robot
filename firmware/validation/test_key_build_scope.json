@@ -1,0 +1,8 @@
+{
+  "purpose": "Measure compiled OTA verification enabled using an isolated disposable RSA-2048 public key fixture. No private key was saved. No owner key was created, changed, flashed, or included in delivery.",
+  "changed_snapshot_files": [
+    "OtaSigningKey.h"
+  ],
+  "production_header_unchanged": true,
+  "binary_is_for_verification_only": true
+}

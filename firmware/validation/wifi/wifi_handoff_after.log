@@ -1,0 +1,4 @@
+PASS: actual WifiSetup process queues ACK before disconnect/begin
+PASS: callback/grace gate and real connectAt start preserve attempt timing
+PASS: duplicate request ID does not restart Wi-Fi; status preserves ID
+PASS: new attempt clears stale previous closeAt deadline

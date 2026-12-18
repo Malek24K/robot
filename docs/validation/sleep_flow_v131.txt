@@ -1,0 +1,4 @@
+PASS: actual sketch wake gate, short-wake rejection, held-wake consumption,
+      release-before-sleep, external touch wake, active-focus off, arm-error recovery.
+PASS: actual sketch wake gate, short-wake rejection, held-wake consumption,
+      release-before-sleep, external touch wake, active-focus off, arm-error recovery.

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "FaceAnimator.h",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "OledLayout.h",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "Logic.h",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "ButtonControls.h",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "Buzzer.h",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "WebUI.h",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "CloudRoots.h",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "backend/security_tests.sql",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "backend/supabase.sql",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "backend/INSTALL_ALL.sql",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "backend/email_otp_template.html",
+    "unchanged_from_attachment": true
+  },
+  {
+    "file": "backend/v12_couple.sql",
+    "unchanged_from_attachment": true
+  }
+]

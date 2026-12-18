@@ -1,0 +1,23 @@
+{
+  "scope": "Host-only; 4-hour policy scenario simulated in code; no physical-device/FPS/flash-endurance claim.",
+  "independent_vectors": "Python hashlib.pbkdf2_hmac and OpenSSL PKCS5_PBKDF2_HMAC",
+  "address_undefined_sanitizers": false,
+  "leak_sanitizer": false,
+  "results": [
+    {
+      "name": "policy",
+      "compile_exit": 0,
+      "run_exit": 0
+    },
+    {
+      "name": "records",
+      "compile_exit": 0,
+      "run_exit": 0
+    },
+    {
+      "name": "security",
+      "compile_exit": 0,
+      "run_exit": 0
+    }
+  ]
+}

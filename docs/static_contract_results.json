@@ -1,0 +1,85 @@
+{
+  "scope": "Static checks only",
+  "checks": [
+    {
+      "check": "All native local routes have firmware handlers",
+      "passed": true
+    },
+    {
+      "check": "All cloud RPCs exist in SQL",
+      "passed": true
+    },
+    {
+      "check": "TLS certificate verification enabled",
+      "passed": true
+    },
+    {
+      "check": "Cloud worker sleeps on its queue",
+      "passed": true
+    },
+    {
+      "check": "Setup uses Security 1 with no plaintext fallback",
+      "passed": true
+    },
+    {
+      "check": "SoftAP setup has bounded window and completion grace",
+      "passed": true
+    },
+    {
+      "check": "No API key printed on serial",
+      "passed": true
+    },
+    {
+      "check": "No runtime BLE dependency or transport",
+      "passed": true
+    },
+    {
+      "check": "HTTP provisioning endpoints and port match",
+      "passed": true
+    },
+    {
+      "check": "Protocol and request idempotency match",
+      "passed": true
+    },
+    {
+      "check": "Ordinary setup-AP authentication bypass removed",
+      "passed": true
+    },
+    {
+      "check": "Plaintext Wi-Fi write is disabled",
+      "passed": true
+    },
+    {
+      "check": "Setup window only auto-opens for unconfigured devices",
+      "passed": true
+    },
+    {
+      "check": "Secure temporary binding before Wi-Fi submission",
+      "passed": true
+    },
+    {
+      "check": "Six shared routine slots",
+      "passed": true
+    },
+    {
+      "check": "Messages agree on 672-byte body and 8-page limit",
+      "passed": true
+    },
+    {
+      "check": "Large routine settings use NVS blob",
+      "passed": true
+    },
+    {
+      "check": "Buzzer pin separated from existing wiring",
+      "passed": true
+    },
+    {
+      "check": "Relative Dart imports resolve",
+      "passed": true
+    },
+    {
+      "check": "Runtime has no simulated HTTP or seeded inbox",
+      "passed": true
+    }
+  ]
+}

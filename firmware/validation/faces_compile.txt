@@ -1,0 +1,7 @@
+/mnt/data/vimo_ota_work/VIMO_v160_Source/firmware/tests/test_faces.cpp: In function ‘int main()’:
+/mnt/data/vimo_ota_work/VIMO_v160_Source/firmware/tests/test_faces.cpp:23:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   23 |    if(t==12000)a.attention(base+t,false);if(t==20000)a.attention(base+t,true);
+      |    ^~
+/mnt/data/vimo_ota_work/VIMO_v160_Source/firmware/tests/test_faces.cpp:23:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   23 |    if(t==12000)a.attention(base+t,false);if(t==20000)a.attention(base+t,true);
+      |                                          ^~

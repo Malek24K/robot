@@ -1,0 +1,10 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/parents/parents_firmware_contract_test.dart
+00:00 +0: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/parents/parents_firmware_contract_test.dart: actual KidsRuntime status/settings JSON decodes in Flutter without adapted fields
+00:00 +1: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/parents/parents_firmware_contract_test.dart: actual pending/final auth responses complete one Flutter repository login
+00:00 +2: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/parents/parents_firmware_contract_test.dart: actual firmware errors retain wrong PIN, physical gate, expiry and cooldown meaning
+00:00 +3: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/pairing/provisioning_security_test.dart: Security1 matches independent Python reference through both handshake rounds and data
+00:00 +4: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/pairing/provisioning_security_test.dart: wrong proof cannot authenticate or use the data cipher
+00:00 +5: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/pairing/provisioning_security_test.dart: security downgrade and malformed protobuf are rejected
+00:00 +6: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/pairing/provisioning_security_test.dart: maximum base Wi-Fi payload fits the bounded firmware request
+00:05 +7: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/installed_namespace_smoke/test/vimo_wifi_fix/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +8: All tests passed!

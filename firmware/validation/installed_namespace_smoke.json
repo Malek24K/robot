@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "tests_passed": 8,
+  "tests_failed": 0,
+  "source_package": "vimo",
+  "installed_package": "vimo_existing_owner_app",
+  "installed_version_preserved": "9.8.7+321",
+  "application_id_preserved": "com.example.owner.vimo",
+  "payload_manifest_entries": 225,
+  "parent_fixture_installed": true,
+  "canonical_package_imports_rewritten": true,
+  "native_bridge_preflight_and_install": "passed",
+  "pub_get_offline": "passed",
+  "scope": [
+    "actual firmware JSON -> Flutter model/repository: 3",
+    "Security1 independent reference and request limits: 4",
+    "production bootstrap and Parents route: 1"
+  ],
+  "logs": [
+    "app/validation/installed_payload_final.log",
+    "app/validation/installed_native_apply.log",
+    "app/validation/installed_namespace_pub_get.log",
+    "app/validation/installed_namespace_tests.log"
+  ]
+}

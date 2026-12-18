@@ -1,0 +1,207 @@
+{
+  "uploaded_dart_count": 172,
+  "final_dart_count": 176,
+  "changed": [
+    {
+      "path": "bootstrap.dart",
+      "before": "2955ec6cea7b198840285bc31679bf1c7a03f2787357db5edd70363968202f40",
+      "after": "be32932d141717839236cbdf0d7a6a4135e373faea46ddf1b5f98114ab27a1b9"
+    },
+    {
+      "path": "features/cloud/data/datasources/cloud_api.dart",
+      "before": "e20e04c79e60a34842f3e96af7f75c3a0ecbbc2fc0646972441a28d39f14f2d9",
+      "after": "82b80158f8d61afafd6876399ce9e7ad120d8d0ad65eca3cbfed5de48329045c"
+    },
+    {
+      "path": "features/cloud/presentation/screens/cloud_screen.dart",
+      "before": "b90d9c9c6a9b36c49e70d2ecb5432ee1498e21de3c809b8e83a247e9138b875a",
+      "after": "b31073c617c2e28e048f651e52ed83b14d9d38a0b2e7259d96c6a49918973552"
+    },
+    {
+      "path": "features/connection/data/datasources/robot_api.dart",
+      "before": "9f8bdbad89dbcd283eae2e4490fbde9861265c874158fada0f70ce826123e1e4",
+      "after": "0c21e3771ef9617a855ffb85470c7b5f276d395a83ac5c86ba6a165c2bd9ec81"
+    },
+    {
+      "path": "features/robot/presentation/screens/robot_screen.dart",
+      "before": "52009a1c6cae752959e9f9390901936f2957cfcb31691bf0f5a90cb2826b4fc3",
+      "after": "f0d4f61d983d7486f2cf92354e6cb3b768f31749eb1f15256c28493969e8a4bd"
+    }
+  ],
+  "added": [
+    {
+      "path": "features/shop/data/datasources/cloud_shop_gateway.dart",
+      "sha256": "e8a6bf3d580132895358236fb2ea896a70da631c60ff81dba73696d2cf11e79a"
+    },
+    {
+      "path": "features/shop/data/datasources/shop_catalog.dart",
+      "sha256": "c222c012077e0ed2c9b672e9434d4b5f31e023d09d1dd0ed34bbc3b669e9d9e0"
+    },
+    {
+      "path": "features/shop/data/datasources/shop_gateway.dart",
+      "sha256": "3f939b49de80254fab80e4cb2644c669fb99d00b4c6a20bddbbee06326a02aab"
+    },
+    {
+      "path": "features/shop/data/datasources/shop_request_identity_store.dart",
+      "sha256": "23274663323b51e608ffe3f9af8bb32db3de75ef69e63fb5d6a692db9a919301"
+    },
+    {
+      "path": "features/shop/data/models/shop_order_model.dart",
+      "sha256": "375afaaa9fea48158969bb36a52e0e4b4c32cfd61fe3824fb0059ea5451a4189"
+    },
+    {
+      "path": "features/shop/data/repositories/shop_repository_impl.dart",
+      "sha256": "6091a9e1a2897bab62a6862beea7dfce6c218fcad30003663a8b7a7e9ac9a9fd"
+    },
+    {
+      "path": "features/shop/domain/entities/shop_models.dart",
+      "sha256": "a1d83a1b646bbbce711c94c41a12217b85e3826afed68ac65e5c08b54f6e6cfd"
+    },
+    {
+      "path": "features/shop/domain/repositories/shop_repository.dart",
+      "sha256": "c207a276f8392dd64ccff779b3e763ce9be4a96ae2c25dec4ef9a9677005f2a7"
+    },
+    {
+      "path": "features/shop/domain/usecases/shop_usecases.dart",
+      "sha256": "29c472e7747ca1d59e08565ddd880ffd5d0338529889142e849b68fd9c32836d"
+    },
+    {
+      "path": "features/shop/presentation/manager/shop_cubit.dart",
+      "sha256": "615d273e36e45d659c916898205361807f24f9eac66c176efafb2664ce3f650a"
+    },
+    {
+      "path": "features/shop/presentation/manager/shop_state.dart",
+      "sha256": "d2ee508868b0437bbaf17a04c071daab10997e0bf477905372fa3ae36c0ad8ee"
+    },
+    {
+      "path": "features/shop/presentation/screens/shop_screen.dart",
+      "sha256": "bbf9eeb017bcc3a28872e75a85f6f1535b1423319d65452a5d221ea69d83d262"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_accessory_tile.dart",
+      "sha256": "3c08c71c14553ab6a91ab786741cb09db58d9ea0decc966f73513cdc3cb8e120"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_account_notice.dart",
+      "sha256": "11c443c90ae5c1653e0fffa3fc809e0ff0a99b29e92cb2b4da51a6ed54f87e24"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_browse_content.dart",
+      "sha256": "66c0f944aa1e578a64ded71f911a5765c6ef1e0ad587b2880069d8b774a06a1a"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_customer_form.dart",
+      "sha256": "4a30a2ea8ee7c6f997c45c7d503eb21fb559bba6ea641eca9abb96f7e6ccb0be"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_customize_content.dart",
+      "sha256": "4cbe015d644916486961a034445cb45fb91334654d264dd2c0d912a8f72217d5"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_hero_card.dart",
+      "sha256": "d6c4903930f4be92d0d5b499918d3fee4b9a2a376888ec131e3d51ec6ac41b86"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_product_image.dart",
+      "sha256": "e57cc5d78c92497ab5cd4f8d679f49eb5cc4e3be5bc6445235a9075c46b77902"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_request_success.dart",
+      "sha256": "7c2ea90e26e84638c8939e2d981db4ff622faab60c019a8adf7211c1d03c6494"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_review_content.dart",
+      "sha256": "46e178f7086eb65e709601e7d104805faff0d413e50273dc61596ed9db846294"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_selection_summary.dart",
+      "sha256": "7be39c0ffe853b0cb000cd28c988ed77f65a613354fdbb75da020c388f2c9231"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_step_header.dart",
+      "sha256": "d36211e6eea86d569d8b6478fad22bd12cc92e1690ebdc2b23754f346614fd6c"
+    }
+  ],
+  "removed": [
+    {
+      "path": "features/parents/data/datasources/child_name_renderer.dart",
+      "sha256": "d6fcf53edf1a312ea11d9c62ae58bf6d37fefeb34d08b3b81a4e8c888b87664b"
+    },
+    {
+      "path": "features/parents/data/datasources/parents_device_source.dart",
+      "sha256": "cd353ec177b76a432148af15b14c0fee257fe1eab6131e1c58278e00450ff4bb"
+    },
+    {
+      "path": "features/parents/data/datasources/parents_remote_data_source.dart",
+      "sha256": "eb06dea3fdb870dbb428da9f86e75491d85a14d7ceffd62cef8aad6c3870c352"
+    },
+    {
+      "path": "features/parents/data/models/parents_models.dart",
+      "sha256": "a240b5d1a6b8263e53e5399ab94059cba4b03f6e1c45c02a0c5947da36e934c9"
+    },
+    {
+      "path": "features/parents/data/repositories/parents_repository_impl.dart",
+      "sha256": "c1c7353c7d216ae1365e6f3f4234a1d15f942e7fb8df42adf3bf0d284ecc1e79"
+    },
+    {
+      "path": "features/parents/domain/entities/parents_models.dart",
+      "sha256": "1011654b647ee4f7ba34bb2f41595c59d701457873726fd548ba4ed7b6f014ae"
+    },
+    {
+      "path": "features/parents/domain/repositories/parents_repository.dart",
+      "sha256": "dc3c378627ea3c4519395d7d7719eec4aa33f822e9309e7b674d895e1f24ad23"
+    },
+    {
+      "path": "features/parents/domain/usecases/parents_usecases.dart",
+      "sha256": "9bbfd901151e09abfc4785e76793ed031bc79adee8cf35e3567aee643e9808db"
+    },
+    {
+      "path": "features/parents/presentation/manager/parents_cubit.dart",
+      "sha256": "edfcadc3a0586f279ea28648c5efc02ed18df4eacc76d50011a84be39f09c4a6"
+    },
+    {
+      "path": "features/parents/presentation/screens/parents_screen.dart",
+      "sha256": "62d8028d58f30adfc96d79ae88307902e38534fef4cd99518b90a2df758400b0"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_access_forms.dart",
+      "sha256": "06fe915e660c12d68b3e5b3753a2d51b2623792e725ab20fc1bc413137e0f1ef"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_form_pair.dart",
+      "sha256": "41d89b3de434cb375fb46c9ed805ba859580a191662dd62706cf5056417211b0"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_overview_card.dart",
+      "sha256": "c7fb8e3aa3953a219fef7ee5afae269d5e0e00f69144122ecf6d2274891e44e8"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_pin_field.dart",
+      "sha256": "685ece7e94c4a6a3dfc454ae4f599a55065b34b0328ade5b995531aa47c5953e"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_pin_sheet.dart",
+      "sha256": "f86ad8db79b1eb500214bbdd472c5fa12ae9a092fb77ea8eaee1cb399f1d636a"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_profile_fields.dart",
+      "sha256": "f9cbb2d10c5ddfd5bc42dca4cfc66a58120a0021f664a02b5437cfa5d1b464d9"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_settings_form.dart",
+      "sha256": "c10c20ae8349d65068324f668d4c154b8180714c7f814e631d65133bd8bf56d7"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_time_fields.dart",
+      "sha256": "01057c5a4c872c7315fcfb490bcd23d9e55dbb782009aac95fb01898dd379a0e"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_unavailable_card.dart",
+      "sha256": "3343b9aaf40b7698adbb76c510ab409ab618a570026336185927eb94468470ce"
+    }
+  ],
+  "unchanged_count": 148,
+  "connection_change_scope": "robot_api.dart: one Arabic error message now points to local robot settings instead of the removed Parents page; no protocol or connection behavior change.",
+  "parents_feature_directory_exists": false,
+  "parents_test_directory_exists": false
+}

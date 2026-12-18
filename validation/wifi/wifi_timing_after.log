@@ -1,0 +1,7 @@
+PASS: delayed SoftAP start remains active, no unsigned timeout underflow
+PASS: Wi-Fi command gets its full timeout after the request is processed
+PASS: five-minute window expires at the correct boundary
+PASS: startup and pairing-window timers remain correct across millis rollover
+PASS: Wi-Fi timeout boundary and rollover
+PASS: cloud deferral and startup failure handling preserved
+PASS: finish deadline, successful-connect grace, and storage-failure rollback

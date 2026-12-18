@@ -1,0 +1,20 @@
+PASS All native local routes have firmware handlers
+PASS All cloud RPCs exist in SQL
+PASS TLS certificate verification enabled
+PASS Cloud worker sleeps on its queue
+PASS Setup uses Security 1 with no plaintext fallback
+PASS SoftAP setup has bounded window and completion grace
+PASS No API key printed on serial
+PASS No runtime BLE dependency or transport
+PASS HTTP provisioning endpoints and port match
+PASS Protocol and request idempotency match
+PASS Ordinary setup-AP authentication bypass removed
+PASS Plaintext Wi-Fi write is disabled
+PASS Setup window only auto-opens for unconfigured devices
+PASS Secure temporary binding before Wi-Fi submission
+PASS Six shared routine slots
+PASS Messages agree on 672-byte body and 8-page limit
+PASS Large routine settings use NVS blob
+PASS Buzzer pin separated from existing wiring
+PASS Relative Dart imports resolve
+PASS Runtime has no simulated HTTP or seeded inbox

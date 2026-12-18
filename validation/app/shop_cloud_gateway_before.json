@@ -1,0 +1,25 @@
+{
+  "baseline_result": {
+    "passed": 15,
+    "failed": 2
+  },
+  "failures": [
+    {
+      "test": "stale refresh401 must not erase a newly signed-in account",
+      "expected": "new CloudSession instance remains active",
+      "actual": "session was null after stale401"
+    },
+    {
+      "test": "refresh response from an old project cannot overwrite a replacement session even with token collision",
+      "expected": "new-project CloudSession remains unchanged",
+      "actual": "old project refresh replaced it"
+    }
+  ],
+  "command": "../../verification/flutter_ci.sh test --no-pub --reporter expanded test/shop/cloud_shop_gateway_test.dart",
+  "source_sha256": {
+    "lib/features/cloud/data/datasources/cloud_api.dart": "289366e93956f851f6b6ba87561ae7ce627b8696017004203fe9520d4cdf775f",
+    "lib/features/shop/data/datasources/cloud_shop_gateway.dart": "e8a6bf3d580132895358236fb2ea896a70da631c60ff81dba73696d2cf11e79a",
+    "test/shop/cloud_shop_gateway_test.dart": "47f4f24c9d4d7139c536fb6d14dd2fcf8111c2023fb9792f42fb5ca8b76b1ac1"
+  },
+  "source_note": "Executed against pre-fix root CloudApi; test file is the only source file edited by this agent in the gateway task."
+}

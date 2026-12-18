@@ -1,0 +1,8 @@
+In file included from /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/firmware/tests/kids/runtime_host.cpp:1,
+                 from /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/firmware/tests/kids/export_protocol_fixture.cpp:4:
+/workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/firmware/tests/kids/runtime_host.h:232:57: warning: ‘touchGestures’ defined but not used [-Wunused-variable]
+  232 | struct HostGestures{void reset(){}};static HostGestures touchGestures;
+      |                                                         ^~~~~~~~~~~~~
+/workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/firmware/tests/kids/runtime_host.h:231:53: warning: ‘focusEditor’ defined but not used [-Wunused-variable]
+  231 | struct HostEditor{void close(){}};static HostEditor focusEditor;
+      |                                                     ^~~~~~~~~~~

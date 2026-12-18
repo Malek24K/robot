@@ -1,0 +1,7 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/pairing/wifi_join_handoff_test.dart
+00:00 +0: accepted Wi-Fi with lost ACK and temporary AP gap resumes the same request
+00:00 +1: temporary status gap after acknowledged Wi-Fi does not abort committed network
+00:00 +2: finish reauthenticates after a lost session so the AP teardown is requested
+00:00 +3: wrong credentials retain failure and never report old home as success
+00:00 +4: closing during AP recovery cannot resume a credential write
+00:00 +5: All tests passed!

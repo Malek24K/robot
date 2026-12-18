@@ -1,0 +1,12 @@
+{
+  "generator": "tools/build_kids_assets.py",
+  "text_ids": 71,
+  "overlay_texts": 30,
+  "text_bitmap_bytes": 28301,
+  "icons": 21,
+  "webfont_bytes": 90432,
+  "html_bytes": 166309,
+  "arabic_shaping": "Pillow libraqm",
+  "pixel_format": "MSB-first row-major 1bpp; each row padded to whole byte",
+  "license": "SIL Open Font License 1.1; OFL.txt"
+}

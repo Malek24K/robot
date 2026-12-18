@@ -1,0 +1,51 @@
+{
+  "test_file": "test/shop/domain_data_cubit_test.dart",
+  "passed": 29,
+  "failed": 0,
+  "analyze": "No issues found",
+  "log": "shop_domain_data_cubit_tests.log",
+  "scope": "Domain validation, bundled catalog, production repository and Cubit with a deterministic simulated ShopGateway. No live purchase request or payment was sent.",
+  "contracts": {
+    "rpc": "create_shop_order_request",
+    "arguments": [
+      "p_request_id",
+      "p_product_ids",
+      "p_customer"
+    ],
+    "confirmed_status": "requested",
+    "required_acknowledgement": [
+      "ok=true",
+      "order_id UUID",
+      "request_id matching draft",
+      "reference bounded safe string",
+      "exact unique product ID set"
+    ],
+    "base": "vimo_robot",
+    "addons": [
+      "headset",
+      "camping_backpack",
+      "backpack",
+      "phone_holder",
+      "head_bow",
+      "necktie",
+      "boots_pink",
+      "boots_black"
+    ]
+  },
+  "privacy": "Customer PII is held in route memory and sent only through the authenticated RPC after submission. Persistent retry storage contains user_id, payload_sha256 and request_id only. No name, phone, city or note is persisted by the Shop feature.",
+  "retry": "The same normalized draft uses the same UUID after timeout. Persisted pending metadata can restore the same UUID across a route/app restart. Editing the draft produces a different canonical fingerprint. The stored pending identity is cleared only after a validated server acknowledgement. Concurrent storage operations across route instances sharing AppStorage are serialized.",
+  "auth": "Catalog browsing is offline and independent of robot connectivity. Submission requires a configured signed-in account. Logout/relogin or account changes invalidate in-flight confirmations and clear customer state.",
+  "sha256": {
+    "lib/features/shop/data/datasources/shop_catalog.dart": "c222c012077e0ed2c9b672e9434d4b5f31e023d09d1dd0ed34bbc3b669e9d9e0",
+    "lib/features/shop/data/datasources/shop_gateway.dart": "3f939b49de80254fab80e4cb2644c669fb99d00b4c6a20bddbbee06326a02aab",
+    "lib/features/shop/data/datasources/shop_request_identity_store.dart": "23274663323b51e608ffe3f9af8bb32db3de75ef69e63fb5d6a692db9a919301",
+    "lib/features/shop/data/models/shop_order_model.dart": "375afaaa9fea48158969bb36a52e0e4b4c32cfd61fe3824fb0059ea5451a4189",
+    "lib/features/shop/data/repositories/shop_repository_impl.dart": "6091a9e1a2897bab62a6862beea7dfce6c218fcad30003663a8b7a7e9ac9a9fd",
+    "lib/features/shop/domain/entities/shop_models.dart": "a1d83a1b646bbbce711c94c41a12217b85e3826afed68ac65e5c08b54f6e6cfd",
+    "lib/features/shop/domain/repositories/shop_repository.dart": "c207a276f8392dd64ccff779b3e763ce9be4a96ae2c25dec4ef9a9677005f2a7",
+    "lib/features/shop/domain/usecases/shop_usecases.dart": "29c472e7747ca1d59e08565ddd880ffd5d0338529889142e849b68fd9c32836d",
+    "lib/features/shop/presentation/manager/shop_cubit.dart": "615d273e36e45d659c916898205361807f24f9eac66c176efafb2664ce3f650a",
+    "lib/features/shop/presentation/manager/shop_state.dart": "d2ee508868b0437bbaf17a04c071daab10997e0bf477905372fa3ae36c0ad8ee",
+    "test/shop/domain_data_cubit_test.dart": "74c36896d7ff175cc0ca2a587c3ba07e1415348721a7afe4951deac155220f62"
+  }
+}

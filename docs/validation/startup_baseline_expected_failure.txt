@@ -1,0 +1,2 @@
+Expected v1.3 baseline failure; NOT a failure of v1.3.1:
+startup: /tmp/tmpdi15pt1q/startup.cpp:75: int main(): Assertion `!pairingActive()' failed.

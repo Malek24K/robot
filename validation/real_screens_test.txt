@@ -1,0 +1,13 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Visual_Refresh_20261128/project/test_visual/real_screens_test.dart
+00:00 +0: actual Arabic screens light and dark, mobile and narrow
+CAPTURE: mobile saved dark
+CAPTURE: narrow checked dark
+CAPTURE: tablet checked dark
+CAPTURE: disposing dark
+CAPTURE: done dark
+CAPTURE: mobile saved light
+CAPTURE: narrow checked light
+CAPTURE: tablet checked light
+CAPTURE: disposing light
+CAPTURE: done light
+00:09 +1: All tests passed!

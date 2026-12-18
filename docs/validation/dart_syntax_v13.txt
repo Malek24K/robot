@@ -1,0 +1,2 @@
+tree-sitter-dart: 28 Dart files parsed; syntax errors=0.
+Not Dart type analysis or Flutter compilation.

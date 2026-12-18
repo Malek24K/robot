@@ -1,0 +1,1 @@
+PASS: 23 Dart files parsed with tree-sitter-dart. Syntax only; not Flutter analyze or type checking.

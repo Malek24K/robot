@@ -1,0 +1,1 @@
+PASS: 30min + 60min semantics, one-shot alerts, mute/busy deferral, resets, no-repeat six-face selection and rollover.

@@ -1,0 +1,1 @@
+PASS: 7200 frames from real animator; all six faces, wink/sparkle/idle variants, clipping and rollover.

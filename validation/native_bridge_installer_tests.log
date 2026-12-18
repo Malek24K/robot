@@ -1,0 +1,18 @@
+PASS custom namespace patches the actually launched Activity
+PASS VIMO default package remains supported
+PASS fully qualified manifest Activity and non-MainActivity class
+PASS Groovy namespace and unqualified Activity name
+PASS known 1.4.0 host is upgraded without changing the application ID
+PASS known 1.4.1 host upgrades to VIMO while preserving application ID
+PASS known 1.4.2 host upgrades to bridge 179
+PASS custom native logic is never silently overwritten
+PASS unsupported Java host fails without changing source
+PASS a missing channel is detected before building an APK
+PASS a stale unused dev.nuno Activity cannot hide a broken active Activity
+PASS exact original178 bridge is recognized and upgraded safely
+PASS Wi-Fi install preserves SDK/appId/branding and unrelated permissions
+PASS native preflight has no side effects
+PASS invalid manifest fails before replacing a valid Activity
+PASS native cancellation source guard and SDK gate are retained (static)
+PASS package templates preflight an existing project before tools are copied
+17 Android installer fixture tests passed.

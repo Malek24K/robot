@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "updated_utc": "2026-11-25T14:12:25.182834+00:00",
+  "scope": "Remove Parents/KIDS Flutter feature; add the offline shop catalog and authenticated purchase-request workflow; preserve supplied firmware.",
+  "baseline": {
+    "app_dart_files": 172,
+    "flutter_tests_passed": 186,
+    "flutter_tests_failed": 0,
+    "analyzer": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 79,
+      "categories": {
+        "deprecated_member_use": 72,
+        "unnecessary_import": 7
+      }
+    },
+    "report": "baseline_results.json"
+  },
+  "final_source": {
+    "dart_files": 176,
+    "unchanged_existing_dart_files": 148,
+    "changed_existing_dart_files": 5,
+    "added_shop_dart_files": 23,
+    "removed_parents_dart_files": 19,
+    "removed_parent_test_and_fixture_files": 10,
+    "removed_parent_test_cases": 70,
+    "removed_feature_exists": false,
+    "stale_parent_imports": [],
+    "legacy_firmware_423_compatibility_retained": true,
+    "legacy_kids_api_reference_is_comment_only": true,
+    "firmware_files_modified": false,
+    "source_change_report": "source_changes.json",
+    "source_sha256_manifest": "app_source_sha256.json",
+    "preserved_features": {
+      "pairing": {
+        "file_count": 19,
+        "all_byte_identical": true
+      },
+      "focus": {
+        "file_count": 12,
+        "all_byte_identical": true
+      },
+      "routines": {
+        "file_count": 17,
+        "all_byte_identical": true
+      },
+      "firmware": {
+        "file_count": 15,
+        "all_byte_identical": true
+      },
+      "connection": {
+        "file_count": 13,
+        "byte_identical_count": 12,
+        "text_only_changes": [
+          "features/connection/data/datasources/robot_api.dart"
+        ],
+        "protocol_or_algorithm_changes": false
+      }
+    },
+    "dependency_lock_byte_unchanged": true
+  },
+  "flutter": {
+    "version": "3.50.0",
+    "dart_version": "3.14.0",
+    "full_suite": {
+      "passed": 174,
+      "failed": 0,
+      "log": "flutter_tests_final.log"
+    },
+    "analyzer": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 82,
+      "categories": {
+        "deprecated_member_use": 75,
+        "unnecessary_import": 7
+      }
+    },
+    "analyzer_log": "flutter_analyze_final.log",
+    "shop_subsets_in_full_suite": {
+      "domain_repository_cubit": 29,
+      "cloud_gateway": 17,
+      "widgets": 11,
+      "new_actual_shop_asset_bundle_test": 1
+    },
+    "dependency_resolution": "pub get --offline; test/analyze --no-pub",
+    "analytics_config": {
+      "CI": true,
+      "FLUTTER_SUPPRESS_ANALYTICS": true,
+      "DASH__SUPPRESS_ANALYTICS": true
+    }
+  },
+  "installer": {
+    "python_tests": {
+      "passed": 32,
+      "failed": 0,
+      "log": "project_installer_tests.log"
+    },
+    "native_bridge_fixture_tests": {
+      "passed": 17,
+      "failed": 0,
+      "log": "native_bridge_installer_tests.log"
+    },
+    "managed_test_namespace": "test/vimo_wifi_fix",
+    "full_lib_and_managed_test_replace_with_backup_and_restore": true,
+    "owner_tests_outside_namespace_preserved": true,
+    "manifest_entries": 231,
+    "manifest_sha256": "45dad0359fd02086c02707d4b3a2e5b1ecbe9b690cec15dc70b6ad73f48f0ad1",
+    "installed_smoke": {
+      "status": "passed",
+      "passed": 14,
+      "failed": 0,
+      "subset_of_final_174": true,
+      "source_package": "vimo",
+      "installed_package": "vimo_shop_owner_existing",
+      "installed_version_preserved": "9.8.7+321",
+      "application_id_preserved": "com.owner.vimo.preserved",
+      "native_namespace": "com.example.vimo.shopowner",
+      "native_preflight_and_install": "passed",
+      "offline_pub_get": "passed",
+      "parents_source_removed": true,
+      "parents_managed_tests_removed": true,
+      "shop_images_exact_bytes_and_registered": 9,
+      "protected_owner_file_hashes_preserved": {
+        "android/app/build.gradle.kts": "f743e9e9f97cf9e3e59c3dcb3dcb78718c9f110dc1dca4a1b5b5cc73e2e05768",
+        "android/key.properties": "50d70651e57831ca1e9d869415cc2c287e8eae97fb713e61124378b1b1cdab00",
+        "ios/Runner/OwnerBridge.swift": "cc64b10b7ae8a19927c7964671f133c49235e68e9c7845ffd2d522aed8913db4",
+        "test/owner_original_test.dart": "a49e3491786d1773dc71661ebbb91a74862adf7c7647c1dc6d286d839951ddd0",
+        "assets/owner/sentinel.txt": "00008830924984c5e2b5683377715990721da63323f00f80e32694bb7c9c6546"
+      },
+      "manifest_entries": 231,
+      "scope": {
+        "production_bootstrap_shop_route": 1,
+        "architecture_and_existing_feature_regressions": 7,
+        "bundled_fonts_branding_and_shop_assets": 2,
+        "security1_independent_reference_fixture": 4
+      },
+      "steps": [
+        {
+          "step": "installed_native_preflight",
+          "exit_code": 0,
+          "log": "installed_native_preflight.log"
+        },
+        {
+          "step": "installed_payload_apply",
+          "exit_code": 0,
+          "log": "installed_payload_apply.log"
+        },
+        {
+          "step": "installed_native_apply",
+          "exit_code": 0,
+          "log": "installed_native_apply.log"
+        },
+        {
+          "step": "installed_pub_get",
+          "exit_code": 0,
+          "log": "installed_pub_get.log"
+        },
+        {
+          "step": "installed_smoke_tests",
+          "exit_code": 0,
+          "log": "installed_smoke_tests.log"
+        }
+      ],
+      "native_fixture_is_full_android_build_project": false
+    }
+  },
+  "assets": {
+    "shop_image_count": 9,
+    "records": [
+      {
+        "path": "assets/shop/backpack.png",
+        "bytes": 1086977,
+        "sha256": "94958dfb40e31d8066bc9582d02529f779e3f165096a529bee0db05ced28f0f1"
+      },
+      {
+        "path": "assets/shop/boots_black.png",
+        "bytes": 1112110,
+        "sha256": "7314c08ac688aaffa11172ceea1b129e0b1d17c2df02dc7b82faf52d4350b870"
+      },
+      {
+        "path": "assets/shop/boots_pink.png",
+        "bytes": 1138030,
+        "sha256": "d3567e7b53701156c06f059697487b70cf721d9836f76d9d59a907012248a485"
+      },
+      {
+        "path": "assets/shop/camping_backpack.png",
+        "bytes": 1201641,
+        "sha256": "725ed0c942ba7d070b4239bbf369e1027de16b89cf167ac35b66d2210c8071eb"
+      },
+      {
+        "path": "assets/shop/head_bow.png",
+        "bytes": 1092601,
+        "sha256": "c3a6a65f4ec6019ef40fb4097abcea657945d332f1aa9d88aad314b6c2532b04"
+      },
+      {
+        "path": "assets/shop/headset.png",
+        "bytes": 1118261,
+        "sha256": "b51c8b0e8986c594a0098b1a04c30fab8b56c4d607493607dd23d21e31e087e4"
+      },
+      {
+        "path": "assets/shop/necktie.png",
+        "bytes": 1017367,
+        "sha256": "51296ae6b4634166cd93ec494fe6be492541d236707c6a2b2880efc37b2183ff"
+      },
+      {
+        "path": "assets/shop/phone_holder.png",
+        "bytes": 1168219,
+        "sha256": "63ceaf3945b4670056d5b4cb09f286b5b6e8b1a2587fc702e9a7cb5fbb376090"
+      },
+      {
+        "path": "assets/shop/vimo_robot.png",
+        "bytes": 1207160,
+        "sha256": "bec04f1de5b875c24d605f100e815bbe388760a4d44f151328115aed1827f88f"
+      }
+    ],
+    "actual_flutter_bundle_load_test_passed": true,
+    "public_owner_config_example_present": true
+  },
+  "backend": {
+    "passed": 30,
+    "failed": 0,
+    "engine": {
+      "package": "@electric-sql/pglite",
+      "tested_version": "0.6.0",
+      "postgres": "PostgreSQL 19.0 (PGlite 0.6.0) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+      "local_in_memory": true,
+      "connections": 1
+    },
+    "report": "backend/results.json",
+    "log": "backend_final.log",
+    "receipt_fixtures": "backend/receipt_fixtures.json",
+    "source_sha256": {
+      "migration_sha256": "797ff01a400ef633ca110b73bf9003c400c0d329723c562f5f881dbffe2154ab",
+      "harness_sha256": "495a42601613ef74b9df928608b938ce7e8407f311368be097ea5892da2780a3"
+    },
+    "live_project_migration_executed": false,
+    "live_purchase_requests_submitted": false,
+    "independent_multi_connection_race_test": false,
+    "rate_limits": {
+      "new_requests_per_rolling_hour": 3,
+      "new_requests_per_rolling_24h": 10,
+      "same_request_replays_count_again": false
+    }
+  },
+  "visual": {
+    "captures": 24,
+    "renderer": "actual Flutter widgets; bundled Vimo fonts",
+    "widths": [
+      320,
+      412,
+      1000
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "small_screen_2x_text_tested": true,
+    "capture_manifest": "shop_ui/capture_manifest.json",
+    "synthetic_data": true,
+    "live_requests": 0,
+    "review_result": "Passed after shortening the optional note label and keeping the optional hint on its own line."
+  },
+  "limits": {
+    "physical_phone_or_robot_test": false,
+    "full_android_apk_built": false,
+    "native_kotlin_recompiled_this_round": false,
+    "firmware_recompiled_or_flashed_this_round": false,
+    "hosted_supabase_auth_or_order_e2e_test": false,
+    "live_backend_mutations": false,
+    "multi_connection_database_load_test": false,
+    "payments_prices_stock_or_shipping_implemented": false,
+    "owner_ota_or_android_signing_keys_created_or_replaced": false
+  }
+}

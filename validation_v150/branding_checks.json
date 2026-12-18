@@ -1,0 +1,73 @@
+{
+  "scope": "Source/static checks only",
+  "checks": [
+    {
+      "check": "Flutter Arabic and English titles use VIMO / \u0641\u064a\u0645\u0648",
+      "passed": true
+    },
+    {
+      "check": "Firmware sketch and directory names match",
+      "passed": true
+    },
+    {
+      "check": "App release version is 1.5.0+9",
+      "passed": true
+    },
+    {
+      "check": "Firmware version is 1.5.0",
+      "passed": true
+    },
+    {
+      "check": "New robot ID and setup SSID prefix are consistent",
+      "passed": true
+    },
+    {
+      "check": "Native bridge revision is 142 on both sides",
+      "passed": true
+    },
+    {
+      "check": "Native channel names remain matched",
+      "passed": true
+    },
+    {
+      "check": "Legacy Android 140 and 141 sources preserved for safe upgrade",
+      "passed": true
+    },
+    {
+      "check": "Native installer applies Android and iOS display branding",
+      "passed": true
+    },
+    {
+      "check": "Existing Dart package, application ID and stored keys retained",
+      "passed": true
+    },
+    {
+      "check": "Old default profile migration exists on app and firmware",
+      "passed": true
+    },
+    {
+      "check": "mDNS host renamed without changing discovery service contract",
+      "passed": true
+    },
+    {
+      "check": "HMAC domain separator preserved on both endpoints",
+      "passed": true
+    },
+    {
+      "check": "Old and new setup networks excluded from home network picker",
+      "passed": true
+    },
+    {
+      "check": "Previous HTTP client factory fix retained",
+      "passed": true
+    },
+    {
+      "check": "No old visible branding remains outside explicit migration lines",
+      "passed": true
+    },
+    {
+      "check": "No new BLE runtime dependency",
+      "passed": true
+    }
+  ]
+}

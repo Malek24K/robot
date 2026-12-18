@@ -1,0 +1,189 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart
+00:00 +0: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: 12-hour conversion handles midnight/noon and every protocol minute
+00:00 +1: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: 12-hour domain rejects 0, 13, invalid minutes, and invalid protocol range
+00:00 +2: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: focus Cubit normalizes Arabic/Persian fields and validates draft limits
+00:00 +3: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: editor AM/PM creates correct canonical minute and guards incomplete days
+00:00 +4: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: editing an existing midnight routine preserves ID, action, days and disabled state
+00:00 +5: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: editor prevents duplicate writes and freezes edits until pending save finishes
+00:00 +6: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: editor exposes failure and retries without losing draft
+00:00 +7: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: filter/sheet Cubit guards duplicate editor navigation and closes safely
+00:00 +8: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_cubit_test.dart: feature selectors ignore timestamp-only polls; focus reacts to actual remaining time
+00:00 +9: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/device_feature_cubits_test.dart: pairing validates PIN before transport and normalizes Arabic numerals
+00:00 +10: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/device_feature_cubits_test.dart: pairing preserves recovery checkpoint and never infers verified success
+00:00 +11: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/device_feature_cubits_test.dart: failed Wi-Fi write retains checkpoint and leaves success false
+00:00 +12: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/device_feature_cubits_test.dart: robot selection remains local; errors do not set last successful expression
+00:00 +13: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/device_feature_cubits_test.dart: OTA manual guards update with device signing and app busy state
+00:00 +14: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/device_feature_cubits_test.dart: 100 percent upload is not success; cancel is disabled after commit stage
+00:00 +15: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/device_feature_cubits_test.dart: OTA success is emitted only when repository verifies installation
+00:00 +16: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: focus retry keeps request identity until confirmation
+00:00 +17: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: background confirmation and changed draft each end retry identity
+00:00 +18: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: focus confirmation survives a later session snapshot
+00:00 +19: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: focus confirmation survives a later idle snapshot
+00:00 +20: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: session cancels its feature listeners exactly once
+00:00 +21: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: profile and routine draft edits preserve their shared atomic record
+00:00 +22: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: cloud sign-in refreshes dashboard inside its exclusive transaction
+00:00 +23: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: cloud build metadata exists before init and survives an earlier storage failure
+00:00 +24: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: a failed dashboard still publishes the actual signed-in account
+00:00 +25: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: late cloud result cannot repopulate a signed-out session
+00:00 +26: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: late cloud error cannot repopulate a signed-out session
+00:00 +27: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/feature_repository_behavior_test.dart: home projection ignores polling timestamps and keeps absent stats unknown
+00:00 +28: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:01 +29: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:01 +30: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:01 +31: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:01 +32: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:01 +33: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:01 +34: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:01 +35: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:01 +36: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:02 +37: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:02 +38: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:02 +39: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:02 +40: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:02 +41: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:02 +42: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:02 +43: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:02 +44: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:02 +45: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:02 +46: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:02 +47: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:02 +48: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:02 +49: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:03 +50: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:03 +51: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:03 +52: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:03 +53: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +54: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +55: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +56: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +57: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +58: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +59: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +60: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +61: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +62: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +63: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +64: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +65: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +66: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +67: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +68: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +69: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +70: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +71: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +72: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +73: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +74: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +75: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +76: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +77: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +78: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +79: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +80: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +81: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +82: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +83: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +84: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +85: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +86: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +87: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +88: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +89: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +90: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:04 +91: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +92: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +93: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +94: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +95: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +96: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +97: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +98: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +99: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +100: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +101: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +102: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +103: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +104: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +105: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +106: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: PIN is obscured, short PIN rejected, valid submission clears field and waits
+00:05 +107: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: PIN is obscured, short PIN rejected, valid submission clears field and waits
+00:05 +108: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: wrong PIN shows error without retaining digits and allows retry
+00:05 +109: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: wrong PIN shows error without retaining digits and allows retry
+00:05 +110: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: wrong PIN shows error without retaining digits and allows retry
+00:05 +111: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: wrong PIN shows error without retaining digits and allows retry
+00:05 +112: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: wrong PIN shows error without retaining digits and allows retry
+00:05 +113: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: wrong PIN shows error without retaining digits and allows retry
+00:05 +114: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: first enrollment checks confirmation before sending physical code
+00:05 +115: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +116: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +117: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +118: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +119: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +120: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +121: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +122: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +123: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +124: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +125: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +126: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:05 +127: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:06 +128: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:06 +129: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:06 +130: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:06 +131: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:06 +132: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +133: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +134: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +135: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +136: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +137: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +138: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +139: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +140: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +141: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +142: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +143: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +144: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +145: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +146: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +147: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +148: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +149: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +150: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +151: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +152: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +153: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +154: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +155: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +156: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +157: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +158: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +159: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +160: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:06 +161: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/pairing/setup_reachability_test.dart: successful reachability check completes without any authentication data
+00:06 +162: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +163: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +164: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +165: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +166: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +167: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +168: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +169: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +170: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +171: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:07 +172: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:07 +173: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:07 +174: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:07 +175: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:07 +176: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:07 +177: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:07 +178: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:07 +179: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:07 +180: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:07 +181: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:07 +182: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:07 +183: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:07 +184: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:08 +185: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: light and dark parent screens fit 320px at doubled text size
+00:09 +186: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart: (tearDownAll)
+00:09 +186: All tests passed!

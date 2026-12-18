@@ -1,0 +1,60 @@
+{
+  "scope": "Actual KidsRuntime.h and production allowWrite/authorizeDevice; fake HTTP transport/NVS/clock/display; real ArduinoJson/OpenSSL HMAC. Power-cut simulation interrupts after an atomic NVS write; it does not reproduce ESP flash internals.",
+  "compile_exit": 0,
+  "sanitizers": false,
+  "sources": {
+    "VIMO_ESP32C3/kids/KidsRuntime.h": "a5b61f9d1e41cd58675f516c50b11979e6803e8eae77f58974c77ed64197827e",
+    "VIMO_ESP32C3/VIMO_ESP32C3.ino": "d7eaab917173c1238d8f47d26012aff6367a1762920cb5ed125a1c51a190d67d",
+    "VIMO_ESP32C3/Connected.h": "28a241293ee32cce0c6b3227bad0fd943aa65c6ff5d3b0e50cec173acd81e393",
+    "VIMO_ESP32C3/kids/KidsPolicy.h": "5d605a280c758ab2c8d78ee3a38802305a3ff5283b698881e790da0e4e5077ed",
+    "VIMO_ESP32C3/kids/KidsRecords.h": "41a8292277acd276b15ecba610c160457c2d9e07b553f46815a923cad9fee359",
+    "VIMO_ESP32C3/kids/KidsSecurity.h": "5144c1c32985f4b848a39502f24d955c7d1073ef41f960c268447c14c3ca8961",
+    "VIMO_ESP32C3/kids/KidsGames.h": "81ed9fb8f87ddccfd382c5671b6cbc82db9d7088d911840a81856c9dd72c92c7"
+  },
+  "results": [
+    {
+      "scenario": "startup",
+      "exit_code": 0
+    },
+    {
+      "scenario": "enroll",
+      "exit_code": 0
+    },
+    {
+      "scenario": "throttle",
+      "exit_code": 0
+    },
+    {
+      "scenario": "clock",
+      "exit_code": 0
+    },
+    {
+      "scenario": "quota",
+      "exit_code": 0
+    },
+    {
+      "scenario": "storage",
+      "exit_code": 0
+    },
+    {
+      "scenario": "pin_change",
+      "exit_code": 0
+    },
+    {
+      "scenario": "logout_pending",
+      "exit_code": 0
+    },
+    {
+      "scenario": "physical",
+      "exit_code": 0
+    },
+    {
+      "scenario": "power_loss",
+      "exit_code": 0
+    },
+    {
+      "scenario": "session",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+NUNO 1.2.0 — ESP32-C3 SuperMini, Arduino ESP32 2.0.17, 4MB Default partitions.
+Preserved base: NUNO_ESP32C3_OLED_v11(1).zip supplied by the user.
+
+Built successfully using arduino-cli and the ESP32-C3 RISC-V compiler.
+Exact compile output is in validation/esp32c3_compile.txt.
+Adafruit SSD1306 2.5.17 / Adafruit GFX 1.12.6 / BusIO 1.17.4 / ArduinoJson 7.4.3.
+TLS uses the verified CA bundle from the supplied Flutter firmware, never setInsecure.
+
+Host checks cover the unchanged focus/button logic, actual wake/sleep and touch
+parsers, personality persistence, web stale-response behavior, buzzer timing,
+and actual GFX rendered pixel margins/status area/compact Wi-Fi geometry.
+The cloud SQL was run in a local PGlite PostgreSQL instance, with an auth test
+schema; not on a deployed Supabase project. Results accompany the app package.
+
+Not tested on physical hardware: temperature, current, actual OLED, buzzer type,
+wake-up pins, Wi-Fi range, TLS service connectivity or device-to-device delivery.
+Flutter runtime could not initialize in this host (Failed to retrieve stack bounds).
+No Flutter analyze/test execution or APK build is claimed. Dart syntax and
+cross-file route/RPC/import checks are separate from compilation.

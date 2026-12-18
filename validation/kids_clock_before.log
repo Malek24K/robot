@@ -1,0 +1,19 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/kids_clock_connection_test.dart
+00:00 +0: reconnect to locked KIDS after reboot keeps authenticated state connected
+00:00 +0 -1: reconnect to locked KIDS after reboot keeps authenticated state connected [E]
+  رفض الروبوت الطلب (423).
+  package:vimo/features/connection/data/datasources/robot_api.dart 102:9  RobotApi._request
+  
+00:00 +0 -1: background refresh with clock not ready preserves KIDS read-only connectivity
+00:00 +0 -2: background refresh with clock not ready preserves KIDS read-only connectivity [E]
+  رفض الروبوت الطلب (423).
+  package:vimo/features/connection/data/datasources/robot_api.dart 102:9  RobotApi._request
+  
+00:00 +0 -2: time-sync401 still fails and cannot become a connected KIDS session
+00:00 +1 -2: other423 lock reasons are not silently swallowed
+00:00 +2 -2: identity mismatch remains fatal before attempting the clock
+00:00 +3 -2: Some tests failed.
+
+Failing tests:
+  /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/kids_clock_connection_test.dart: background refresh with clock not ready preserves KIDS read-only connectivity
+  /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/connection/kids_clock_connection_test.dart: reconnect to locked KIDS after reboot keeps authenticated state connected

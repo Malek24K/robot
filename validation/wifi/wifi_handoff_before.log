@@ -1,0 +1,2 @@
+FAIL: radio changed before encrypted request ACK could be sent
+PASS: original uploaded WifiSetup.h reproduces the exact ACK-order failure

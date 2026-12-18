@@ -1,0 +1,14 @@
+PASS All native local routes have firmware handlers
+PASS All cloud RPCs exist in SQL
+PASS TLS certificate verification enabled
+PASS Cloud worker sleeps on its queue
+PASS Setup uses Security 1 with no plaintext fallback
+PASS BLE setup closes after success and times out
+PASS No API key printed on serial
+PASS BLE endpoints match Flutter
+PASS Six shared routine slots
+PASS Messages agree on 672-byte body and 8-page limit
+PASS Large routine settings use NVS blob
+PASS Buzzer pin separated from existing wiring
+PASS Relative Dart imports resolve
+PASS Runtime has no simulated HTTP or seeded inbox

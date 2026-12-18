@@ -1,0 +1,24 @@
+Both SQL migrations applied.
+PASS pair request
+PASS requester cannot self-accept
+PASS outsider cannot accept
+PASS recipient accepts
+PASS mutual pair visible
+PASS Arabic couple message with frame
+PASS retry is idempotent
+PASS bad frame rejected
+PASS reused ID cannot change content
+PASS anon cannot manage pairs
+PASS direct table access denied
+PASS wrong robot secret rejected
+PASS only recipient robot gets correct frame
+PASS device response omits plaintext message
+PASS other robot cannot acknowledge
+PASS offered message ACK recorded
+PASS paired head touch sends heart
+PASS nudge retries do not duplicate
+PASS unlink
+PASS unlink preserves message history
+PASS unlink stops undelivered couple message
+PASS unlink stops device nudge
+All backend checks passed.

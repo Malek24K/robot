@@ -1,0 +1,9 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Shop_Repair_20261128/harness/test/shop_repair_test.dart
+00:00 +0: local catalog, color variants, quantities and exact WhatsApp order
+00:00 +1: invalid customer blocks handoff, Arabic digits normalize on valid order
+00:00 +2: preview bag slot changes without losing purchased variants
+00:00 +3: cancelled photos/share and failed launch keep the complete draft
+00:00 +4: double tap during a pending handoff cannot launch twice
+00:00 +5: real platform gateway routes only the exact merchant and injected effects
+00:00 +6: real image gateway rejects malformed input and bounds image count
+00:00 +7: All tests passed!

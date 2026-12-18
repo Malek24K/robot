@@ -1,0 +1,1385 @@
+{
+  "generated_utc": "2026-11-28T13:19:41.707655+00:00",
+  "scope": "Static source comparison of user lib (9).zip against edited lib; no hardware/runtime claims.",
+  "conclusion": "PASS: inspected changes are presentation styling/layout only; no missing original files or removed callback/validation expressions were found.",
+  "inventory": {
+    "original_files": 194,
+    "current_files": 194,
+    "byte_identical_files": 166,
+    "changed_files": 28,
+    "missing_files": [],
+    "added_files": [],
+    "changed_paths": [
+      "core/presentation/components/pro_components.dart",
+      "core/theme/app_colors.dart",
+      "core/theme/app_theme.dart",
+      "features/focus/presentation/widgets/focus_ring_painter.dart",
+      "features/focus/presentation/widgets/focus_session_actions.dart",
+      "features/focus/presentation/widgets/focus_session_form.dart",
+      "features/focus/presentation/widgets/focus_timer_card.dart",
+      "features/home/presentation/screens/home_screen.dart",
+      "features/home/presentation/widgets/achievement_panel.dart",
+      "features/home/presentation/widgets/home_hero_card.dart",
+      "features/home/presentation/widgets/home_quick_actions.dart",
+      "features/robot/presentation/screens/robot_screen.dart",
+      "features/robot/presentation/widgets/robot_expression_picker.dart",
+      "features/robot/presentation/widgets/robot_message_dialog.dart",
+      "features/robot/presentation/widgets/robot_preview_card.dart",
+      "features/routines/presentation/widgets/routine_card.dart",
+      "features/routines/presentation/widgets/routine_time_label.dart",
+      "features/routines/presentation/widgets/routines_summary.dart",
+      "features/session/presentation/screens/vimo_app.dart",
+      "features/session/presentation/widgets/vimo_app_bar.dart",
+      "features/session/presentation/widgets/vimo_navigation.dart",
+      "features/shop/presentation/screens/shop_screen.dart",
+      "features/shop/presentation/widgets/shop_accessory_sheet.dart",
+      "features/shop/presentation/widgets/shop_catalog_content.dart",
+      "features/shop/presentation/widgets/shop_entry_card.dart",
+      "features/shop/presentation/widgets/shop_review_content.dart",
+      "features/shop/presentation/widgets/shop_step_header.dart",
+      "features/shop/presentation/widgets/shop_ui_components.dart"
+    ]
+  },
+  "protected_source": {
+    "distinct_files": 148,
+    "all_byte_identical": true,
+    "groups": {
+      "data": {
+        "files": 57,
+        "byte_identical": 57,
+        "changed": [],
+        "missing": []
+      },
+      "domain": {
+        "files": 35,
+        "byte_identical": 35,
+        "changed": [],
+        "missing": []
+      },
+      "presentation_managers": {
+        "files": 20,
+        "byte_identical": 20,
+        "changed": [],
+        "missing": []
+      },
+      "bootstrap_main": {
+        "files": 2,
+        "byte_identical": 2,
+        "changed": [],
+        "missing": []
+      },
+      "storage_rendering_utilities": {
+        "files": 3,
+        "byte_identical": 3,
+        "changed": [],
+        "missing": []
+      },
+      "connection": {
+        "files": 13,
+        "byte_identical": 13,
+        "changed": [],
+        "missing": []
+      },
+      "pairing": {
+        "files": 19,
+        "byte_identical": 19,
+        "changed": [],
+        "missing": []
+      },
+      "firmware_ota": {
+        "files": 15,
+        "byte_identical": 15,
+        "changed": [],
+        "missing": []
+      },
+      "appearance": {
+        "files": 9,
+        "byte_identical": 9,
+        "changed": [],
+        "missing": []
+      },
+      "cloud": {
+        "files": 14,
+        "byte_identical": 14,
+        "changed": [],
+        "missing": []
+      },
+      "parents_legacy_source": {
+        "files": 19,
+        "byte_identical": 19,
+        "changed": [],
+        "missing": []
+      },
+      "shop_actual_renderer": {
+        "files": 1,
+        "byte_identical": 1,
+        "changed": [],
+        "missing": []
+      },
+      "core_widgets_actual_robot": {
+        "files": 1,
+        "byte_identical": 1,
+        "changed": [],
+        "missing": []
+      }
+    }
+  },
+  "callbacks_and_validation": {
+    "method": "Token comparison of named callback, enabled/busy, validation and input arguments within every changed Dart file, plus manual diff inspection. This is a targeted lexical audit, not a Dart compiler or runtime proof.",
+    "argument_names": [
+      "onPressed",
+      "onTap",
+      "onChanged",
+      "validator",
+      "keyboardType",
+      "inputFormatters",
+      "enabled",
+      "readOnly",
+      "maxLength",
+      "maxLines",
+      "textInputAction",
+      "onSubmitted",
+      "onFieldSubmitted",
+      "canPop",
+      "buildWhen",
+      "listenWhen",
+      "listener",
+      "selectedIndex",
+      "onTabChange",
+      "onDestinationSelected",
+      "onConnect",
+      "onFocus",
+      "onMessages",
+      "onRoutines",
+      "onSelected",
+      "busy",
+      "onCancel",
+      "onToggle",
+      "onStart",
+      "onStep",
+      "onAdd",
+      "onRemove",
+      "onEdit"
+    ],
+    "original_expressions_checked": 125,
+    "removed_or_changed_expressions": [],
+    "added_forwarding_expressions": [
+      {
+        "path": "features/home/presentation/widgets/home_quick_actions.dart",
+        "name": "onTap",
+        "expression": "onTap",
+        "count": 1
+      },
+      {
+        "path": "features/robot/presentation/widgets/robot_preview_card.dart",
+        "name": "onConnect",
+        "expression": "onConnect",
+        "count": 1
+      }
+    ],
+    "forwarding_review": "Only two added forwards: Home _QuickAction passes its existing onTap, and extracted _PreviewHeader passes the existing onConnect. Both preserve original actions."
+  },
+  "robot_integrity": {
+    "core_widgets_byte_identical": true,
+    "core_widgets_sha256": "acfb2f3d0d1735bd7b9c682290d26922f8213249e53066e9800e18e1dde8d144",
+    "RobotAvatar_RobotPainter_and_motion": "Contained in byte-identical core/presentation/widgets.dart.",
+    "robot_and_expression_color_constants": 20,
+    "robot_and_expression_color_constants_identical": true,
+    "animated_expression_painter_token_identical": true,
+    "expression_catalog_byte_identical": true,
+    "shop_renderer_byte_identical": true,
+    "shop_renderer_sha256": "a213e45f4752bb76c2b662a10c2d6e042ff7f58b7177854023cfe96aa0dd0413",
+    "call_sites_review": "Home RobotAvatar retains original height conditional, personality and sleeping bindings; My Robot retains height 212, personality, selected expression and sleeping false. Added halos/stages are outside robot rendering."
+  },
+  "specific_review": {
+    "achievement_stats_source_preserved": true,
+    "focus_duration_time_status_derivations_preserved": true,
+    "focus_forms": "Manual numeric TextFormFields, controllers, validators, duration bounds and submit callbacks retained. No clock picker introduced.",
+    "routine_forms": "12-hour conversion, AM/PM selection, editor screens, fields and managers byte-identical; changed routine widgets only add decoration/icons/typography.",
+    "navigation": "Original four tabs, RTL physical index mapping, destination callbacks, connection route, IndexedStack and TickerMode preserved. No tab added/removed.",
+    "theme_and_language": "Arabic Locale(ar), light/dark/system selection via existing AppearanceCubit and both themes retained. No forced dark mode.",
+    "shop": "Catalog, color palette/custom color validation, quantities, cart/customer form, upload/custom request, WhatsApp recipient/order generation, sharing and route retained; all Data/Domain/Managers and actual preview renderer unchanged.",
+    "existing_controls": "Connected/disabled/busy gates and feedback handling preserved across robot, focus, shop and navigation.",
+    "fabricated_content": "No fabricated price, battery level, network name, fake completion metrics, profile tab or poster-only feature introduced. Achievement values still come from AchievementData. Existing price/availability confirmation wording retained.",
+    "visual_changes": "Shared palette/surfaces/fields/buttons/navigation chrome; home cards and two-tile quick actions; circular timer drawing; My Robot stage/expression tiles/message dialog; shop display stages and checkout chrome; routine card/time-pill decoration."
+  },
+  "limitations": [
+    "This is an independent static audit, not a real-device Wi-Fi/OTA/robot/WhatsApp test.",
+    "User supplied only lib; native project, dependency lockfile and binary assets are outside this source comparison.",
+    "Layout, ordering and sizing intentionally change; runtime screenshot/responsive tests remain necessary and are handled by the root agent.",
+    "Report describes source snapshot at generated_utc; rerun source counts if lib changes after this report."
+  ],
+  "files": [
+    {
+      "path": "bootstrap.dart",
+      "status": "unchanged",
+      "original_sha256": "8e718d71216f7807c21e5ef6d9cb03aa010b8fb916e24bbb35b0e1c3a49cd6bb",
+      "current_sha256": "8e718d71216f7807c21e5ef6d9cb03aa010b8fb916e24bbb35b0e1c3a49cd6bb"
+    },
+    {
+      "path": "core/assets.dart",
+      "status": "unchanged",
+      "original_sha256": "757a3c509556f3497c785602765b25574e3937b3e7f44bc90dc56132b4b7c09c",
+      "current_sha256": "757a3c509556f3497c785602765b25574e3937b3e7f44bc90dc56132b4b7c09c"
+    },
+    {
+      "path": "core/constants/app_fonts.dart",
+      "status": "unchanged",
+      "original_sha256": "90720967d940876665e881557bfcaad1ce26cb409f1cba74113a2b43832c04a0",
+      "current_sha256": "90720967d940876665e881557bfcaad1ce26cb409f1cba74113a2b43832c04a0"
+    },
+    {
+      "path": "core/domain/entities/robot_models.dart",
+      "status": "unchanged",
+      "original_sha256": "51dc565a4f6339d321c3ee4130dac1cd464b493f8a0510d8c6fe43e74a7d1224",
+      "current_sha256": "51dc565a4f6339d321c3ee4130dac1cd464b493f8a0510d8c6fe43e74a7d1224"
+    },
+    {
+      "path": "core/domain/value_objects/routine_time.dart",
+      "status": "unchanged",
+      "original_sha256": "403016fd9d3d8ae793681cc6dead750bf535274b7d2ecce90324c207cda19775",
+      "current_sha256": "403016fd9d3d8ae793681cc6dead750bf535274b7d2ecce90324c207cda19775"
+    },
+    {
+      "path": "core/presentation/action_runner.dart",
+      "status": "unchanged",
+      "original_sha256": "a8f9248fc3e33615d639d55fb01bc8b0f217231012702b37a38150655c72d6b4",
+      "current_sha256": "a8f9248fc3e33615d639d55fb01bc8b0f217231012702b37a38150655c72d6b4"
+    },
+    {
+      "path": "core/presentation/components/brand_mark.dart",
+      "status": "unchanged",
+      "original_sha256": "fc5fe6348971c911a5ec5b1d76f05aa76fcfcf40bf2bc1c5027e7f6b47f5229c",
+      "current_sha256": "fc5fe6348971c911a5ec5b1d76f05aa76fcfcf40bf2bc1c5027e7f6b47f5229c"
+    },
+    {
+      "path": "core/presentation/components/pro_components.dart",
+      "status": "changed",
+      "original_sha256": "f4e9e91101695c400108cc011a3dbd99bd56b00e8dc654827b783355ae881a0e",
+      "current_sha256": "7b5a28ff5925d6406ac5e1208096d598a2465ea6cb1f989df7476fffaf1840fd"
+    },
+    {
+      "path": "core/presentation/widgets.dart",
+      "status": "unchanged",
+      "original_sha256": "acfb2f3d0d1735bd7b9c682290d26922f8213249e53066e9800e18e1dde8d144",
+      "current_sha256": "acfb2f3d0d1735bd7b9c682290d26922f8213249e53066e9800e18e1dde8d144"
+    },
+    {
+      "path": "core/rendering/oled_renderer.dart",
+      "status": "unchanged",
+      "original_sha256": "f84087c58de7eb2899523238721db4b5ab3bc90bf74fdd2638a6a8532b65a1e3",
+      "current_sha256": "f84087c58de7eb2899523238721db4b5ab3bc90bf74fdd2638a6a8532b65a1e3"
+    },
+    {
+      "path": "core/storage/app_storage.dart",
+      "status": "unchanged",
+      "original_sha256": "8a62028e1a056fb6b0527272b96c376aec3cc12fd5bf47d1d7100f76868863f7",
+      "current_sha256": "8a62028e1a056fb6b0527272b96c376aec3cc12fd5bf47d1d7100f76868863f7"
+    },
+    {
+      "path": "core/theme/app_colors.dart",
+      "status": "changed",
+      "original_sha256": "15a9018419d8fed3317b68ceef791b1fe8abef8d8cdbdee015131b895b7f850b",
+      "current_sha256": "73eb195910102711c515c6a06823b75fab5c4eb43f95a2aab6c6c0b6fa6b3a20"
+    },
+    {
+      "path": "core/theme/app_theme.dart",
+      "status": "changed",
+      "original_sha256": "7037f15b153e099e40f6a47f666dbfe50a2056c0d5a4ab56aa16208d91f0a49a",
+      "current_sha256": "56fbe80779d61652060baa8f95b66ada2ef471acbec6e3347039995eb9ae3267"
+    },
+    {
+      "path": "core/theme/app_typography.dart",
+      "status": "unchanged",
+      "original_sha256": "09b74c24c195fad70b3c4ad4995eb3a3b7e155c59adaf2f8638bb07d2584f173",
+      "current_sha256": "09b74c24c195fad70b3c4ad4995eb3a3b7e155c59adaf2f8638bb07d2584f173"
+    },
+    {
+      "path": "core/utils.dart",
+      "status": "unchanged",
+      "original_sha256": "b264ca390980ecabb1af6db5f8578fb905256991ede58de070fa5e2899ac41dc",
+      "current_sha256": "b264ca390980ecabb1af6db5f8578fb905256991ede58de070fa5e2899ac41dc"
+    },
+    {
+      "path": "features/appearance/data/datasources/appearance_local_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "28c7dfd0a5e548368cba55efc996eaf7448a639c2afc3a6ecf41a587f315818c",
+      "current_sha256": "28c7dfd0a5e548368cba55efc996eaf7448a639c2afc3a6ecf41a587f315818c"
+    },
+    {
+      "path": "features/appearance/data/models/theme_preference_model.dart",
+      "status": "unchanged",
+      "original_sha256": "160cacbe78b94d7e2e1e5c2b8cabcaadf4cff8e7442a508fc55e527c751f54e9",
+      "current_sha256": "160cacbe78b94d7e2e1e5c2b8cabcaadf4cff8e7442a508fc55e527c751f54e9"
+    },
+    {
+      "path": "features/appearance/data/repositories/preferences_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "807008c8b0a6200c2ea29e77bc1c1391d35db3c8576d3dc583077b38884e4cf2",
+      "current_sha256": "807008c8b0a6200c2ea29e77bc1c1391d35db3c8576d3dc583077b38884e4cf2"
+    },
+    {
+      "path": "features/appearance/domain/entities/theme_preference.dart",
+      "status": "unchanged",
+      "original_sha256": "866547bf8908997dea8e2ab721f6a5cfaf9461c2dd9da4c046b008f5e48b420d",
+      "current_sha256": "866547bf8908997dea8e2ab721f6a5cfaf9461c2dd9da4c046b008f5e48b420d"
+    },
+    {
+      "path": "features/appearance/domain/repositories/preferences_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "bf304b0d0eb3588b073821d61b0cc1a00eaa89f7b12fce8fb9ae2746e4b1e472",
+      "current_sha256": "bf304b0d0eb3588b073821d61b0cc1a00eaa89f7b12fce8fb9ae2746e4b1e472"
+    },
+    {
+      "path": "features/appearance/domain/usecases/appearance_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "ce7402e1609b44feaef4dcad9f15d2141832e7eea374bff54ac133fde68d595e",
+      "current_sha256": "ce7402e1609b44feaef4dcad9f15d2141832e7eea374bff54ac133fde68d595e"
+    },
+    {
+      "path": "features/appearance/presentation/manager/appearance_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "cb6423e77b170de4196715f9be35be5062135a8ce59b4b8772078c06219d4b3e",
+      "current_sha256": "cb6423e77b170de4196715f9be35be5062135a8ce59b4b8772078c06219d4b3e"
+    },
+    {
+      "path": "features/appearance/presentation/screens/appearance_sheet.dart",
+      "status": "unchanged",
+      "original_sha256": "ca98efa29079ce36f9853a2a0c473c2464c59c8ec94eb431237e47f3c3bbd0fa",
+      "current_sha256": "ca98efa29079ce36f9853a2a0c473c2464c59c8ec94eb431237e47f3c3bbd0fa"
+    },
+    {
+      "path": "features/appearance/presentation/widgets/appearance_option.dart",
+      "status": "unchanged",
+      "original_sha256": "4b3bfcdbe0479e25b9b2d057e36f4632e5db1050c08f16b155fb59918d8a68b7",
+      "current_sha256": "4b3bfcdbe0479e25b9b2d057e36f4632e5db1050c08f16b155fb59918d8a68b7"
+    },
+    {
+      "path": "features/cloud/data/datasources/cloud_api.dart",
+      "status": "unchanged",
+      "original_sha256": "82b80158f8d61afafd6876399ce9e7ad120d8d0ad65eca3cbfed5de48329045c",
+      "current_sha256": "82b80158f8d61afafd6876399ce9e7ad120d8d0ad65eca3cbfed5de48329045c"
+    },
+    {
+      "path": "features/cloud/data/datasources/cloud_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "9a8ad7cc0cc920b9b321ddc290696c2327013817cf5ff166d488e39dbaad0c39",
+      "current_sha256": "9a8ad7cc0cc920b9b321ddc290696c2327013817cf5ff166d488e39dbaad0c39"
+    },
+    {
+      "path": "features/cloud/data/models/cloud_session.dart",
+      "status": "unchanged",
+      "original_sha256": "c8e94ed9b04d9dec6e11e6d2e8d5290cf8199e5cff0d13cf445a5430ed3b30e3",
+      "current_sha256": "c8e94ed9b04d9dec6e11e6d2e8d5290cf8199e5cff0d13cf445a5430ed3b30e3"
+    },
+    {
+      "path": "features/cloud/data/models/cloud_status_cache.dart",
+      "status": "unchanged",
+      "original_sha256": "1719fbebafaece61486ee7cff622e262db50c40e4b38ffbe2fc495b7a0851160",
+      "current_sha256": "1719fbebafaece61486ee7cff622e262db50c40e4b38ffbe2fc495b7a0851160"
+    },
+    {
+      "path": "features/cloud/data/repositories/cloud_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "d1de0f15703e834ab20003056230aa0f48b626420b1cd6e05d3497953f937128",
+      "current_sha256": "d1de0f15703e834ab20003056230aa0f48b626420b1cd6e05d3497953f937128"
+    },
+    {
+      "path": "features/cloud/domain/repositories/cloud_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "cb1809a5412bd105ec23e6f8d2418536c383e3e44742309aec19e654505c0565",
+      "current_sha256": "cb1809a5412bd105ec23e6f8d2418536c383e3e44742309aec19e654505c0565"
+    },
+    {
+      "path": "features/cloud/domain/usecases/cloud_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "bba96f2ba10ad9c8986f22bb2b1bfb97126cab893abcc3368734040dca75d047",
+      "current_sha256": "bba96f2ba10ad9c8986f22bb2b1bfb97126cab893abcc3368734040dca75d047"
+    },
+    {
+      "path": "features/cloud/presentation/manager/cloud_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "4fd9bd81e15610ac6cde75f292b977ca55f9f705c370e5e895defbe0db40d46e",
+      "current_sha256": "4fd9bd81e15610ac6cde75f292b977ca55f9f705c370e5e895defbe0db40d46e"
+    },
+    {
+      "path": "features/cloud/presentation/models/cloud_view_data.dart",
+      "status": "unchanged",
+      "original_sha256": "f95ad57f8f7a731a3f8701463aefc122486366057ee1ad1b9e1b1db111dc000a",
+      "current_sha256": "f95ad57f8f7a731a3f8701463aefc122486366057ee1ad1b9e1b1db111dc000a"
+    },
+    {
+      "path": "features/cloud/presentation/screens/cloud_screen.dart",
+      "status": "unchanged",
+      "original_sha256": "b31073c617c2e28e048f651e52ed83b14d9d38a0b2e7259d96c6a49918973552",
+      "current_sha256": "b31073c617c2e28e048f651e52ed83b14d9d38a0b2e7259d96c6a49918973552"
+    },
+    {
+      "path": "features/cloud/presentation/widgets/cloud_account_panel.dart",
+      "status": "unchanged",
+      "original_sha256": "89c3126df0d8b2ff2ede2e3ccee5681c16f6443c6a87e9ad4e3ee7afb1ad935b",
+      "current_sha256": "89c3126df0d8b2ff2ede2e3ccee5681c16f6443c6a87e9ad4e3ee7afb1ad935b"
+    },
+    {
+      "path": "features/cloud/presentation/widgets/cloud_auth_form.dart",
+      "status": "unchanged",
+      "original_sha256": "804647c51b07afe85bd91c259cf4511911dd8fbf7b953f8dde40652f35bdecf4",
+      "current_sha256": "804647c51b07afe85bd91c259cf4511911dd8fbf7b953f8dde40652f35bdecf4"
+    },
+    {
+      "path": "features/cloud/presentation/widgets/cloud_project_settings.dart",
+      "status": "unchanged",
+      "original_sha256": "85dd70d070bc961ed0b769e3f5a4967c905debf4fefb97bbb1854e1d0c0324fd",
+      "current_sha256": "85dd70d070bc961ed0b769e3f5a4967c905debf4fefb97bbb1854e1d0c0324fd"
+    },
+    {
+      "path": "features/cloud/presentation/widgets/cloud_robot_panel.dart",
+      "status": "unchanged",
+      "original_sha256": "3f7ee314584bfea19e797a1336e444d8ce438ddbf9870a62d055b2b061dacc9f",
+      "current_sha256": "3f7ee314584bfea19e797a1336e444d8ce438ddbf9870a62d055b2b061dacc9f"
+    },
+    {
+      "path": "features/connection/data/datasources/connection_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "80c6a0e98d44fb8534e33670ea992b0f8908433dc0eb000c1e64c332863d9aea",
+      "current_sha256": "80c6a0e98d44fb8534e33670ea992b0f8908433dc0eb000c1e64c332863d9aea"
+    },
+    {
+      "path": "features/connection/data/datasources/local_network_access.dart",
+      "status": "unchanged",
+      "original_sha256": "f7e21e84aed418ebf1742ee5b928e47980e4ad0a1b3a485788a10747103b8434",
+      "current_sha256": "f7e21e84aed418ebf1742ee5b928e47980e4ad0a1b3a485788a10747103b8434"
+    },
+    {
+      "path": "features/connection/data/datasources/robot_api.dart",
+      "status": "unchanged",
+      "original_sha256": "0c21e3771ef9617a855ffb85470c7b5f276d395a83ac5c86ba6a165c2bd9ec81",
+      "current_sha256": "0c21e3771ef9617a855ffb85470c7b5f276d395a83ac5c86ba6a165c2bd9ec81"
+    },
+    {
+      "path": "features/connection/data/datasources/robot_discovery.dart",
+      "status": "unchanged",
+      "original_sha256": "86b26e97377799de44208d503f1b2307e83f648ea1f170d98170ccab53811dd3",
+      "current_sha256": "86b26e97377799de44208d503f1b2307e83f648ea1f170d98170ccab53811dd3"
+    },
+    {
+      "path": "features/connection/data/models/connection_cache.dart",
+      "status": "unchanged",
+      "original_sha256": "22115779e92de21a55136eb561db5d1004d6029d410a2701a3363251518e6c44",
+      "current_sha256": "22115779e92de21a55136eb561db5d1004d6029d410a2701a3363251518e6c44"
+    },
+    {
+      "path": "features/connection/data/models/robot_snapshot_model.dart",
+      "status": "unchanged",
+      "original_sha256": "a67ddefc882eefabe47a52d8738b850eb95220dbc48eb864bf55f7acfc546df2",
+      "current_sha256": "a67ddefc882eefabe47a52d8738b850eb95220dbc48eb864bf55f7acfc546df2"
+    },
+    {
+      "path": "features/connection/data/repositories/connection_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "5e3a145196b610671c27d2cb9154ea702d42bbe6e36579d5939438d8d2efe54e",
+      "current_sha256": "5e3a145196b610671c27d2cb9154ea702d42bbe6e36579d5939438d8d2efe54e"
+    },
+    {
+      "path": "features/connection/domain/repositories/connection_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "aba1e919abc4469c7edac6c510b2c6caefd1cb9802e5195e88ac1552a1844513",
+      "current_sha256": "aba1e919abc4469c7edac6c510b2c6caefd1cb9802e5195e88ac1552a1844513"
+    },
+    {
+      "path": "features/connection/domain/usecases/connection_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "352ae942d32ad5618d107c5e4c11e5c1d73be98ed690dafbda72a274c1a39c4f",
+      "current_sha256": "352ae942d32ad5618d107c5e4c11e5c1d73be98ed690dafbda72a274c1a39c4f"
+    },
+    {
+      "path": "features/connection/presentation/manager/connection_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "60a76c6e74084cb35cc5de31f1d34e6569e70682121676153f4b4dbafa03bc7e",
+      "current_sha256": "60a76c6e74084cb35cc5de31f1d34e6569e70682121676153f4b4dbafa03bc7e"
+    },
+    {
+      "path": "features/connection/presentation/screens/connection_screen.dart",
+      "status": "unchanged",
+      "original_sha256": "f815d7e866d3be1c97f5d5ee86ad0f9b5a02bd7dd1273a4c2c88d7518b8e07be",
+      "current_sha256": "f815d7e866d3be1c97f5d5ee86ad0f9b5a02bd7dd1273a4c2c88d7518b8e07be"
+    },
+    {
+      "path": "features/connection/presentation/widgets/connection_hint_chip.dart",
+      "status": "unchanged",
+      "original_sha256": "1368ed3e0296efeda4aa2f17739d90c8f8aef844925faac42e23a95182c302e4",
+      "current_sha256": "1368ed3e0296efeda4aa2f17739d90c8f8aef844925faac42e23a95182c302e4"
+    },
+    {
+      "path": "features/connection/presentation/widgets/legacy_connection_form.dart",
+      "status": "unchanged",
+      "original_sha256": "3d2acf8610a030d3ed6c161e824af2aca8d718e9db839f9c45e8bfe9dfb6bff2",
+      "current_sha256": "3d2acf8610a030d3ed6c161e824af2aca8d718e9db839f9c45e8bfe9dfb6bff2"
+    },
+    {
+      "path": "features/firmware/data/datasources/firmware_update.dart",
+      "status": "unchanged",
+      "original_sha256": "2d3151c05305eeaec02efe70b4b996f8053a369e81323ef58f7a3d1cc400c37d",
+      "current_sha256": "2d3151c05305eeaec02efe70b4b996f8053a369e81323ef58f7a3d1cc400c37d"
+    },
+    {
+      "path": "features/firmware/data/datasources/update_catalog.dart",
+      "status": "unchanged",
+      "original_sha256": "e7ae3845ef4fad6abf59c160f56556258423d14ba7cb64d21274fec1f9b3ee08",
+      "current_sha256": "e7ae3845ef4fad6abf59c160f56556258423d14ba7cb64d21274fec1f9b3ee08"
+    },
+    {
+      "path": "features/firmware/data/models/firmware_package.dart",
+      "status": "unchanged",
+      "original_sha256": "6b691ed036e3e2b5a568d96e3919d7efdd97b773a4d84ab907849bc4b74af44f",
+      "current_sha256": "6b691ed036e3e2b5a568d96e3919d7efdd97b773a4d84ab907849bc4b74af44f"
+    },
+    {
+      "path": "features/firmware/data/models/ota_models.dart",
+      "status": "unchanged",
+      "original_sha256": "9cb851cc2f34ff81da7fc0f22c55b46139171e664d09ced00428f34f54b1184f",
+      "current_sha256": "9cb851cc2f34ff81da7fc0f22c55b46139171e664d09ced00428f34f54b1184f"
+    },
+    {
+      "path": "features/firmware/data/models/update_listing_model.dart",
+      "status": "unchanged",
+      "original_sha256": "6b82bf3366ef4226697a96070342a18fc2bb34ef849aead8dc7c086678d14646",
+      "current_sha256": "6b82bf3366ef4226697a96070342a18fc2bb34ef849aead8dc7c086678d14646"
+    },
+    {
+      "path": "features/firmware/data/repositories/firmware_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "4c2dc151bdef8c877ef0fce658fdca8c4ee55c5e30fd5728eae44d6da8d473cc",
+      "current_sha256": "4c2dc151bdef8c877ef0fce658fdca8c4ee55c5e30fd5728eae44d6da8d473cc"
+    },
+    {
+      "path": "features/firmware/domain/entities/firmware_models.dart",
+      "status": "unchanged",
+      "original_sha256": "ef2cab44534cd54b41562003caca602e01cff9409d2689d5547af1e87144cf22",
+      "current_sha256": "ef2cab44534cd54b41562003caca602e01cff9409d2689d5547af1e87144cf22"
+    },
+    {
+      "path": "features/firmware/domain/repositories/firmware_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "e11670b34bc2d3730f78f5790edd96cf0f331f5ac6966546d006016869f5571c",
+      "current_sha256": "e11670b34bc2d3730f78f5790edd96cf0f331f5ac6966546d006016869f5571c"
+    },
+    {
+      "path": "features/firmware/domain/usecases/firmware_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "af9f33cd7a6c214646d638fba4389dc36a8e07a3a6b511392e051487c8c06b6c",
+      "current_sha256": "af9f33cd7a6c214646d638fba4389dc36a8e07a3a6b511392e051487c8c06b6c"
+    },
+    {
+      "path": "features/firmware/presentation/manager/firmware_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "08a183f9768a04f5b6f1d600b4a13876588697de3d81a11ab00e41ac13ea59e8",
+      "current_sha256": "08a183f9768a04f5b6f1d600b4a13876588697de3d81a11ab00e41ac13ea59e8"
+    },
+    {
+      "path": "features/firmware/presentation/manager/firmware_state.dart",
+      "status": "unchanged",
+      "original_sha256": "28e60cd2501fa7a1aaeff7616f3ca7f8a96c377368b9d9e39d60527863cc2786",
+      "current_sha256": "28e60cd2501fa7a1aaeff7616f3ca7f8a96c377368b9d9e39d60527863cc2786"
+    },
+    {
+      "path": "features/firmware/presentation/screens/firmware_screen.dart",
+      "status": "unchanged",
+      "original_sha256": "c78f8e448d8e506aed7fec1176c30043a2098cf17da0b59337241cbdaa6fc0da",
+      "current_sha256": "c78f8e448d8e506aed7fec1176c30043a2098cf17da0b59337241cbdaa6fc0da"
+    },
+    {
+      "path": "features/firmware/presentation/widgets/firmware_manual_panel.dart",
+      "status": "unchanged",
+      "original_sha256": "c31f69a40f60edc643a908c18335b77ef244dd21a0381300666e02dbf11cb0b3",
+      "current_sha256": "c31f69a40f60edc643a908c18335b77ef244dd21a0381300666e02dbf11cb0b3"
+    },
+    {
+      "path": "features/firmware/presentation/widgets/firmware_online_panel.dart",
+      "status": "unchanged",
+      "original_sha256": "079286eb0c7a01384719651561ba84b27a8284467f903b5be4951d3a276facb9",
+      "current_sha256": "079286eb0c7a01384719651561ba84b27a8284467f903b5be4951d3a276facb9"
+    },
+    {
+      "path": "features/firmware/presentation/widgets/firmware_progress_panel.dart",
+      "status": "unchanged",
+      "original_sha256": "f5e252436f953c9127e9b00afba9f5469a38c11a137aa79cf4dab9cd2e16787d",
+      "current_sha256": "f5e252436f953c9127e9b00afba9f5469a38c11a137aa79cf4dab9cd2e16787d"
+    },
+    {
+      "path": "features/focus/data/datasources/focus_remote_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "05dc4234f91c65e9b01edc8e912179e54b92bfef04823e14b93d6993ccd1c8bf",
+      "current_sha256": "05dc4234f91c65e9b01edc8e912179e54b92bfef04823e14b93d6993ccd1c8bf"
+    },
+    {
+      "path": "features/focus/data/models/focus_model.dart",
+      "status": "unchanged",
+      "original_sha256": "93452d4c4345307c01feaf855d139a679334a4a6af97f345d11dc92d7f8d8859",
+      "current_sha256": "93452d4c4345307c01feaf855d139a679334a4a6af97f345d11dc92d7f8d8859"
+    },
+    {
+      "path": "features/focus/data/repositories/focus_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "b823bd1b78685809ef1e7142227184bb361747c267b6010b2c9c469228db8a5a",
+      "current_sha256": "b823bd1b78685809ef1e7142227184bb361747c267b6010b2c9c469228db8a5a"
+    },
+    {
+      "path": "features/focus/domain/repositories/focus_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "1220014ae7e838424ff39eda33628c24973d1b2e8f51a3e32713760e6e575ffb",
+      "current_sha256": "1220014ae7e838424ff39eda33628c24973d1b2e8f51a3e32713760e6e575ffb"
+    },
+    {
+      "path": "features/focus/domain/usecases/focus_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "75e9996709943208fbb15ee7a8827b2355192701c702c7f064b9afb308914740",
+      "current_sha256": "75e9996709943208fbb15ee7a8827b2355192701c702c7f064b9afb308914740"
+    },
+    {
+      "path": "features/focus/presentation/manager/focus_draft_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "ddbd9928923f4a870e75c73e7fcb454d3ac6daebb41a312ef9d9ef82f01eb923",
+      "current_sha256": "ddbd9928923f4a870e75c73e7fcb454d3ac6daebb41a312ef9d9ef82f01eb923"
+    },
+    {
+      "path": "features/focus/presentation/manager/focus_view_data.dart",
+      "status": "unchanged",
+      "original_sha256": "5eed1684f9fd6bca3cac53bfa920d4d835798f0f1126a493f4117ffdf17ebd0f",
+      "current_sha256": "5eed1684f9fd6bca3cac53bfa920d4d835798f0f1126a493f4117ffdf17ebd0f"
+    },
+    {
+      "path": "features/focus/presentation/screens/focus_screen.dart",
+      "status": "unchanged",
+      "original_sha256": "1fa3737c4dfef17064a6117b01d2acd3c6c3ace91f5d6184a4dabc687a2bc6a5",
+      "current_sha256": "1fa3737c4dfef17064a6117b01d2acd3c6c3ace91f5d6184a4dabc687a2bc6a5"
+    },
+    {
+      "path": "features/focus/presentation/widgets/focus_ring_painter.dart",
+      "status": "changed",
+      "original_sha256": "88ffa5ed2c8350e245b6b02d508671272b89aa0f1b34e2dbc46fea69cddfc23f",
+      "current_sha256": "de3b5942121cd0969edf00f87154750bab6e5a8e43b4eba59806fed0caf69912"
+    },
+    {
+      "path": "features/focus/presentation/widgets/focus_session_actions.dart",
+      "status": "changed",
+      "original_sha256": "b31a3d0969a7c07c6c037eec9c82afac0be62e4dc5231be64263273a3a41df65",
+      "current_sha256": "26a76faaacb882918e91239006f3f5c09a5b3de48513ead402f3623951caff23"
+    },
+    {
+      "path": "features/focus/presentation/widgets/focus_session_form.dart",
+      "status": "changed",
+      "original_sha256": "759cea1f020bfc6fdc5947bebecf3f27628d794729313ba0cb387db88716c99d",
+      "current_sha256": "ab7cf9ba883fa6e143e6668a8971b7bad5354ddca025c7dfa69d4a956895cf55"
+    },
+    {
+      "path": "features/focus/presentation/widgets/focus_timer_card.dart",
+      "status": "changed",
+      "original_sha256": "c54696ba1c59026c127231fe15884c22cf6423d14181ac6fdef733ad0efd7243",
+      "current_sha256": "61ca6d5d6703a7cd2b5c3966e845e5c00fe51a2c001645fe72c8204b530c05c6"
+    },
+    {
+      "path": "features/home/data/datasources/home_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "037d909a3aca08bdac68d3efe69f29eaeeff46f0e12e7671c516035a2433a714",
+      "current_sha256": "037d909a3aca08bdac68d3efe69f29eaeeff46f0e12e7671c516035a2433a714"
+    },
+    {
+      "path": "features/home/data/models/home_summary_model.dart",
+      "status": "unchanged",
+      "original_sha256": "ce81a123ffae47e8f825b7550f421a58c7236fa9239a05f741e6b2acf5d377f5",
+      "current_sha256": "ce81a123ffae47e8f825b7550f421a58c7236fa9239a05f741e6b2acf5d377f5"
+    },
+    {
+      "path": "features/home/data/repositories/home_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "677e2038cd8266bbecff04e0e79c299054c0c4331ec30bb48bd0d2f4d131369d",
+      "current_sha256": "677e2038cd8266bbecff04e0e79c299054c0c4331ec30bb48bd0d2f4d131369d"
+    },
+    {
+      "path": "features/home/domain/entities/home_summary.dart",
+      "status": "unchanged",
+      "original_sha256": "cbb7916725de7315529d69b2139a66b797bd19788d5ccbcf20075a45ab84e953",
+      "current_sha256": "cbb7916725de7315529d69b2139a66b797bd19788d5ccbcf20075a45ab84e953"
+    },
+    {
+      "path": "features/home/domain/repositories/home_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "d19e9d545a30da9d46e0a3365bfe5e487a51d57faf43164ed0ab77b1b59647f9",
+      "current_sha256": "d19e9d545a30da9d46e0a3365bfe5e487a51d57faf43164ed0ab77b1b59647f9"
+    },
+    {
+      "path": "features/home/domain/usecases/home_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "6f5ea0ccaf9cd2075c34f86c9a7c5188e90ef3d272709d9dd4c9930832bcbd53",
+      "current_sha256": "6f5ea0ccaf9cd2075c34f86c9a7c5188e90ef3d272709d9dd4c9930832bcbd53"
+    },
+    {
+      "path": "features/home/presentation/manager/home_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "79977ccffccd25b3eae51f5e0cc30b7ab544fa2d3aa8b69a9289578b75e35b40",
+      "current_sha256": "79977ccffccd25b3eae51f5e0cc30b7ab544fa2d3aa8b69a9289578b75e35b40"
+    },
+    {
+      "path": "features/home/presentation/models/home_view_data.dart",
+      "status": "unchanged",
+      "original_sha256": "0ffd0e61610516a16de37940c2d965f72326b5558bda335d11fa072fa48cb683",
+      "current_sha256": "0ffd0e61610516a16de37940c2d965f72326b5558bda335d11fa072fa48cb683"
+    },
+    {
+      "path": "features/home/presentation/screens/home_screen.dart",
+      "status": "changed",
+      "original_sha256": "6f000a08482d8afe00220daff8c066d7f4317f08e0b840ed13c1e4b52efc75f7",
+      "current_sha256": "901d814343b3bb358e7c516b38b93280719b7af4d56489aa664d1d7aea2f2b66"
+    },
+    {
+      "path": "features/home/presentation/widgets/achievement_panel.dart",
+      "status": "changed",
+      "original_sha256": "01446601e5df3f258ad0ce50f1ce64d1997737ffb8acc6e58069a45dd80255a2",
+      "current_sha256": "227873b1a2b8bc9cd076aea34f3538540364c68e29530a99a356026b4017d7e2"
+    },
+    {
+      "path": "features/home/presentation/widgets/focus_resume_card.dart",
+      "status": "unchanged",
+      "original_sha256": "cc3a2bd399c744e2056134d50c481f89de7f99b27d800589b3af289426858671",
+      "current_sha256": "cc3a2bd399c744e2056134d50c481f89de7f99b27d800589b3af289426858671"
+    },
+    {
+      "path": "features/home/presentation/widgets/home_hero_card.dart",
+      "status": "changed",
+      "original_sha256": "949ee238b2d75bc91d85a20ee0097614b65bac2a054323c9dfa1f93105a45a69",
+      "current_sha256": "950506a6865a6b77c0d7c1df53566ed7a281d7380006100cd1a749f5d2731165"
+    },
+    {
+      "path": "features/home/presentation/widgets/home_quick_actions.dart",
+      "status": "changed",
+      "original_sha256": "eba60e78a630292a7a4ee0ff31085646f8304057d38e107d7a5ec148dbf2c9bf",
+      "current_sha256": "5540ba674c23950ee75dd510455cdafe0665cc67fd394fe80416932a6e476c59"
+    },
+    {
+      "path": "features/pairing/data/datasources/ble_setup.dart",
+      "status": "unchanged",
+      "original_sha256": "eb04f1fd31a4bf354ecf84a5317af2ddbb968895bd7b4df75dc46080f5f8e811",
+      "current_sha256": "eb04f1fd31a4bf354ecf84a5317af2ddbb968895bd7b4df75dc46080f5f8e811"
+    },
+    {
+      "path": "features/pairing/data/datasources/provisioning_http.dart",
+      "status": "unchanged",
+      "original_sha256": "b0388a33334b3d24412bacf6a8f63399a9229e578e266f2f4e09bc49fcdf5e5d",
+      "current_sha256": "b0388a33334b3d24412bacf6a8f63399a9229e578e266f2f4e09bc49fcdf5e5d"
+    },
+    {
+      "path": "features/pairing/data/datasources/provisioning_security.dart",
+      "status": "unchanged",
+      "original_sha256": "864a88432f128e99cb82fbafde1dc9ffb602e14b5ce4cb643de96a26c62df56a",
+      "current_sha256": "864a88432f128e99cb82fbafde1dc9ffb602e14b5ce4cb643de96a26c62df56a"
+    },
+    {
+      "path": "features/pairing/data/datasources/setup_reachability.dart",
+      "status": "unchanged",
+      "original_sha256": "92bd029aa452d9785b2dbf8c57fec22dc21e865f4c61903be2f687f77452435c",
+      "current_sha256": "92bd029aa452d9785b2dbf8c57fec22dc21e865f4c61903be2f687f77452435c"
+    },
+    {
+      "path": "features/pairing/data/datasources/softap_setup.dart",
+      "status": "unchanged",
+      "original_sha256": "4f9bb292455d6f7d3b73067bfb6ae6cb96c90e016760d6939a60d6cbd11e7c01",
+      "current_sha256": "4f9bb292455d6f7d3b73067bfb6ae6cb96c90e016760d6939a60d6cbd11e7c01"
+    },
+    {
+      "path": "features/pairing/data/datasources/wifi_network_scanner.dart",
+      "status": "unchanged",
+      "original_sha256": "ff99df1d9bf03b1d812fc65a677c5c6c534c44bed0be80b1bce2da0ae9c5bdaa",
+      "current_sha256": "ff99df1d9bf03b1d812fc65a677c5c6c534c44bed0be80b1bce2da0ae9c5bdaa"
+    },
+    {
+      "path": "features/pairing/data/datasources/wifi_setup_access.dart",
+      "status": "unchanged",
+      "original_sha256": "7fa155545f7573944aca8c7e0b56d5cf5286c3ab07f6dfa525211fdd54767bc5",
+      "current_sha256": "7fa155545f7573944aca8c7e0b56d5cf5286c3ab07f6dfa525211fdd54767bc5"
+    },
+    {
+      "path": "features/pairing/data/models/paired_robot_model.dart",
+      "status": "unchanged",
+      "original_sha256": "5914d9e64ac2a03b6febb784f3001dd95b1a433cd7a62052bf79037436b1f573",
+      "current_sha256": "5914d9e64ac2a03b6febb784f3001dd95b1a433cd7a62052bf79037436b1f573"
+    },
+    {
+      "path": "features/pairing/data/repositories/softap_pairing_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "a94e6723142dbdfef72e9aca74ed945de61240ab59c9938aa2b8a35306a4b9b5",
+      "current_sha256": "a94e6723142dbdfef72e9aca74ed945de61240ab59c9938aa2b8a35306a4b9b5"
+    },
+    {
+      "path": "features/pairing/domain/entities/pairing_session.dart",
+      "status": "unchanged",
+      "original_sha256": "cf49ac5e3d8b7b79013e4853f0126542d31c35047dc2348392cfd12e3a0aaf64",
+      "current_sha256": "cf49ac5e3d8b7b79013e4853f0126542d31c35047dc2348392cfd12e3a0aaf64"
+    },
+    {
+      "path": "features/pairing/domain/entities/setup_models.dart",
+      "status": "unchanged",
+      "original_sha256": "e5747797dbe257464770181c8a213c278d322e91eff2ec40bce67d2ef606bbaa",
+      "current_sha256": "e5747797dbe257464770181c8a213c278d322e91eff2ec40bce67d2ef606bbaa"
+    },
+    {
+      "path": "features/pairing/domain/repositories/pairing_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "2095d0e3f5b093d6d700de390c65925cc32b669f0f2b0d2d26a76e0031f3d8ec",
+      "current_sha256": "2095d0e3f5b093d6d700de390c65925cc32b669f0f2b0d2d26a76e0031f3d8ec"
+    },
+    {
+      "path": "features/pairing/domain/usecases/pairing_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "b2a4c9b6442cdd9626d3b86d0f4c79dbc6b27b7f05d848d573243bb6292d6edb",
+      "current_sha256": "b2a4c9b6442cdd9626d3b86d0f4c79dbc6b27b7f05d848d573243bb6292d6edb"
+    },
+    {
+      "path": "features/pairing/presentation/manager/pairing_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "936df787f83591d5c223a59f40203c719f51149e60701118ea63af0e16807c64",
+      "current_sha256": "936df787f83591d5c223a59f40203c719f51149e60701118ea63af0e16807c64"
+    },
+    {
+      "path": "features/pairing/presentation/manager/pairing_state.dart",
+      "status": "unchanged",
+      "original_sha256": "803ddd56a0d67385db834695397f2966f3b28de8cd81463bcedf22b0179db43d",
+      "current_sha256": "803ddd56a0d67385db834695397f2966f3b28de8cd81463bcedf22b0179db43d"
+    },
+    {
+      "path": "features/pairing/presentation/screens/pairing_screen.dart",
+      "status": "unchanged",
+      "original_sha256": "ad3d77091cf1ff5400cb3a407b678f2b65c4652539dc6704851f60da38e2084f",
+      "current_sha256": "ad3d77091cf1ff5400cb3a407b678f2b65c4652539dc6704851f60da38e2084f"
+    },
+    {
+      "path": "features/pairing/presentation/widgets/pairing_instruction.dart",
+      "status": "unchanged",
+      "original_sha256": "f412ee08a19e856734a93d1ca95621ddac223e247c1509a55a464492f04dbe13",
+      "current_sha256": "f412ee08a19e856734a93d1ca95621ddac223e247c1509a55a464492f04dbe13"
+    },
+    {
+      "path": "features/pairing/presentation/widgets/pairing_step_progress.dart",
+      "status": "unchanged",
+      "original_sha256": "68fcb8fae425214260177d5a6bc7776710656cfd38f69c33d0d8f93cbf87c147",
+      "current_sha256": "68fcb8fae425214260177d5a6bc7776710656cfd38f69c33d0d8f93cbf87c147"
+    },
+    {
+      "path": "features/pairing/presentation/widgets/setup_network_list.dart",
+      "status": "unchanged",
+      "original_sha256": "66de0220388f07f1451128efc9b785aa85d1806bf86af58fed044c2a696352be",
+      "current_sha256": "66de0220388f07f1451128efc9b785aa85d1806bf86af58fed044c2a696352be"
+    },
+    {
+      "path": "features/parents/data/datasources/child_name_renderer.dart",
+      "status": "unchanged",
+      "original_sha256": "d6fcf53edf1a312ea11d9c62ae58bf6d37fefeb34d08b3b81a4e8c888b87664b",
+      "current_sha256": "d6fcf53edf1a312ea11d9c62ae58bf6d37fefeb34d08b3b81a4e8c888b87664b"
+    },
+    {
+      "path": "features/parents/data/datasources/parents_device_source.dart",
+      "status": "unchanged",
+      "original_sha256": "cd353ec177b76a432148af15b14c0fee257fe1eab6131e1c58278e00450ff4bb",
+      "current_sha256": "cd353ec177b76a432148af15b14c0fee257fe1eab6131e1c58278e00450ff4bb"
+    },
+    {
+      "path": "features/parents/data/datasources/parents_remote_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "eb06dea3fdb870dbb428da9f86e75491d85a14d7ceffd62cef8aad6c3870c352",
+      "current_sha256": "eb06dea3fdb870dbb428da9f86e75491d85a14d7ceffd62cef8aad6c3870c352"
+    },
+    {
+      "path": "features/parents/data/models/parents_models.dart",
+      "status": "unchanged",
+      "original_sha256": "a240b5d1a6b8263e53e5399ab94059cba4b03f6e1c45c02a0c5947da36e934c9",
+      "current_sha256": "a240b5d1a6b8263e53e5399ab94059cba4b03f6e1c45c02a0c5947da36e934c9"
+    },
+    {
+      "path": "features/parents/data/repositories/parents_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "c1c7353c7d216ae1365e6f3f4234a1d15f942e7fb8df42adf3bf0d284ecc1e79",
+      "current_sha256": "c1c7353c7d216ae1365e6f3f4234a1d15f942e7fb8df42adf3bf0d284ecc1e79"
+    },
+    {
+      "path": "features/parents/domain/entities/parents_models.dart",
+      "status": "unchanged",
+      "original_sha256": "1011654b647ee4f7ba34bb2f41595c59d701457873726fd548ba4ed7b6f014ae",
+      "current_sha256": "1011654b647ee4f7ba34bb2f41595c59d701457873726fd548ba4ed7b6f014ae"
+    },
+    {
+      "path": "features/parents/domain/repositories/parents_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "dc3c378627ea3c4519395d7d7719eec4aa33f822e9309e7b674d895e1f24ad23",
+      "current_sha256": "dc3c378627ea3c4519395d7d7719eec4aa33f822e9309e7b674d895e1f24ad23"
+    },
+    {
+      "path": "features/parents/domain/usecases/parents_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "9bbfd901151e09abfc4785e76793ed031bc79adee8cf35e3567aee643e9808db",
+      "current_sha256": "9bbfd901151e09abfc4785e76793ed031bc79adee8cf35e3567aee643e9808db"
+    },
+    {
+      "path": "features/parents/presentation/manager/parents_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "edfcadc3a0586f279ea28648c5efc02ed18df4eacc76d50011a84be39f09c4a6",
+      "current_sha256": "edfcadc3a0586f279ea28648c5efc02ed18df4eacc76d50011a84be39f09c4a6"
+    },
+    {
+      "path": "features/parents/presentation/screens/parents_screen.dart",
+      "status": "unchanged",
+      "original_sha256": "62d8028d58f30adfc96d79ae88307902e38534fef4cd99518b90a2df758400b0",
+      "current_sha256": "62d8028d58f30adfc96d79ae88307902e38534fef4cd99518b90a2df758400b0"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_access_forms.dart",
+      "status": "unchanged",
+      "original_sha256": "06fe915e660c12d68b3e5b3753a2d51b2623792e725ab20fc1bc413137e0f1ef",
+      "current_sha256": "06fe915e660c12d68b3e5b3753a2d51b2623792e725ab20fc1bc413137e0f1ef"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_form_pair.dart",
+      "status": "unchanged",
+      "original_sha256": "41d89b3de434cb375fb46c9ed805ba859580a191662dd62706cf5056417211b0",
+      "current_sha256": "41d89b3de434cb375fb46c9ed805ba859580a191662dd62706cf5056417211b0"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_overview_card.dart",
+      "status": "unchanged",
+      "original_sha256": "c7fb8e3aa3953a219fef7ee5afae269d5e0e00f69144122ecf6d2274891e44e8",
+      "current_sha256": "c7fb8e3aa3953a219fef7ee5afae269d5e0e00f69144122ecf6d2274891e44e8"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_pin_field.dart",
+      "status": "unchanged",
+      "original_sha256": "685ece7e94c4a6a3dfc454ae4f599a55065b34b0328ade5b995531aa47c5953e",
+      "current_sha256": "685ece7e94c4a6a3dfc454ae4f599a55065b34b0328ade5b995531aa47c5953e"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_pin_sheet.dart",
+      "status": "unchanged",
+      "original_sha256": "f86ad8db79b1eb500214bbdd472c5fa12ae9a092fb77ea8eaee1cb399f1d636a",
+      "current_sha256": "f86ad8db79b1eb500214bbdd472c5fa12ae9a092fb77ea8eaee1cb399f1d636a"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_profile_fields.dart",
+      "status": "unchanged",
+      "original_sha256": "f9cbb2d10c5ddfd5bc42dca4cfc66a58120a0021f664a02b5437cfa5d1b464d9",
+      "current_sha256": "f9cbb2d10c5ddfd5bc42dca4cfc66a58120a0021f664a02b5437cfa5d1b464d9"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_settings_form.dart",
+      "status": "unchanged",
+      "original_sha256": "c10c20ae8349d65068324f668d4c154b8180714c7f814e631d65133bd8bf56d7",
+      "current_sha256": "c10c20ae8349d65068324f668d4c154b8180714c7f814e631d65133bd8bf56d7"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_time_fields.dart",
+      "status": "unchanged",
+      "original_sha256": "01057c5a4c872c7315fcfb490bcd23d9e55dbb782009aac95fb01898dd379a0e",
+      "current_sha256": "01057c5a4c872c7315fcfb490bcd23d9e55dbb782009aac95fb01898dd379a0e"
+    },
+    {
+      "path": "features/parents/presentation/widgets/parents_unavailable_card.dart",
+      "status": "unchanged",
+      "original_sha256": "3343b9aaf40b7698adbb76c510ab409ab618a570026336185927eb94468470ce",
+      "current_sha256": "3343b9aaf40b7698adbb76c510ab409ab618a570026336185927eb94468470ce"
+    },
+    {
+      "path": "features/robot/data/datasources/robot_remote_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "14b487ce9b0636a7957a2c13d49385ff86f3861f4aadd6d734ed294f02a5ae73",
+      "current_sha256": "14b487ce9b0636a7957a2c13d49385ff86f3861f4aadd6d734ed294f02a5ae73"
+    },
+    {
+      "path": "features/robot/data/models/robot_profile_model.dart",
+      "status": "unchanged",
+      "original_sha256": "3968e7eb3f46c02d216f9f1a4798a211e70e1ad3e73fd652c39ab2a9535ace04",
+      "current_sha256": "3968e7eb3f46c02d216f9f1a4798a211e70e1ad3e73fd652c39ab2a9535ace04"
+    },
+    {
+      "path": "features/robot/data/repositories/robot_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "3f55ae91276e2e59418e697380a0f167d46b323cb465cd535ab2b165e4be7ca6",
+      "current_sha256": "3f55ae91276e2e59418e697380a0f167d46b323cb465cd535ab2b165e4be7ca6"
+    },
+    {
+      "path": "features/robot/domain/catalogs/expression_catalog.dart",
+      "status": "unchanged",
+      "original_sha256": "4734a9fb314e11ade52d4945c9c648024b555ff7cdb774faedaf519f768356e8",
+      "current_sha256": "4734a9fb314e11ade52d4945c9c648024b555ff7cdb774faedaf519f768356e8"
+    },
+    {
+      "path": "features/robot/domain/repositories/robot_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "932b25e6ffd01c9b9fd900d8b2497e470beebd0baee619720b22a0b890b6d988",
+      "current_sha256": "932b25e6ffd01c9b9fd900d8b2497e470beebd0baee619720b22a0b890b6d988"
+    },
+    {
+      "path": "features/robot/domain/usecases/robot_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "60862255eadffcaf659c99b927c86b9babc4001a1597243b80e16a5b3d1d595e",
+      "current_sha256": "60862255eadffcaf659c99b927c86b9babc4001a1597243b80e16a5b3d1d595e"
+    },
+    {
+      "path": "features/robot/presentation/manager/robot_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "a41b8a9584c291724157286beee5b71788902b9b49305bd6ab59404a79865995",
+      "current_sha256": "a41b8a9584c291724157286beee5b71788902b9b49305bd6ab59404a79865995"
+    },
+    {
+      "path": "features/robot/presentation/screens/robot_screen.dart",
+      "status": "changed",
+      "original_sha256": "82f42efb36726645baca7ac137bae026cc918ed7772e632d8d2863183b0b1df6",
+      "current_sha256": "2e63916feca891077cfae61ec61bc45b9635069bf3b2b8243dbcea0ce353109d"
+    },
+    {
+      "path": "features/robot/presentation/widgets/robot_expression_picker.dart",
+      "status": "changed",
+      "original_sha256": "953d9d5164178228e24b66ba6d76bd23316bce52685d45807204a92be6be4720",
+      "current_sha256": "c51ec2f9a64fa5525f121577239526fdfffe2ad3232bbfafb48ee6aac74cb901"
+    },
+    {
+      "path": "features/robot/presentation/widgets/robot_message_dialog.dart",
+      "status": "changed",
+      "original_sha256": "8f2470a5ea44fa40c3b034d19013c8f0a291ca29c31d092c35ab73a95aec7884",
+      "current_sha256": "05bf7918829c748d726d6dcd3fcfa066c168202b28683f0e4af877506bfc7520"
+    },
+    {
+      "path": "features/robot/presentation/widgets/robot_preview_card.dart",
+      "status": "changed",
+      "original_sha256": "5ad423455e895397494d9e009786336ae840c4fc209a8e6a8ea3ef8debff97a6",
+      "current_sha256": "c523048533af11e319fd7c0724b7924323fd5c054d711b57cc7028076a7ee68f"
+    },
+    {
+      "path": "features/routines/data/datasources/routines_remote_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "50950ade8955960b45912fc87e0a32dcd1f33c977148a99602251a72bec74676",
+      "current_sha256": "50950ade8955960b45912fc87e0a32dcd1f33c977148a99602251a72bec74676"
+    },
+    {
+      "path": "features/routines/data/models/routine_model.dart",
+      "status": "unchanged",
+      "original_sha256": "f7babe5cedb67d412464a4f619b077aba662e3140fcb6f18731eb9a0e2db0493",
+      "current_sha256": "f7babe5cedb67d412464a4f619b077aba662e3140fcb6f18731eb9a0e2db0493"
+    },
+    {
+      "path": "features/routines/data/repositories/routines_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "1832dde9579a6d3fafae0ac655b203b5785f2d16ce8ac883cc3274e28d42c2bf",
+      "current_sha256": "1832dde9579a6d3fafae0ac655b203b5785f2d16ce8ac883cc3274e28d42c2bf"
+    },
+    {
+      "path": "features/routines/domain/repositories/routines_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "3cd0e9d03f8247f2f726a33de5a2ef1392ca8929168dd42e8c4cbf4aed17c1a1",
+      "current_sha256": "3cd0e9d03f8247f2f726a33de5a2ef1392ca8929168dd42e8c4cbf4aed17c1a1"
+    },
+    {
+      "path": "features/routines/domain/usecases/routines_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "7d977866b4d9368a3a3863f480e0e2ec9a4ac895aab3ca4a206cedbacf17e003",
+      "current_sha256": "7d977866b4d9368a3a3863f480e0e2ec9a4ac895aab3ca4a206cedbacf17e003"
+    },
+    {
+      "path": "features/routines/presentation/manager/routine_editor_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "c62be624e1454a3f9bead506296766070190c170f38fc1e62b67cecf0e06f805",
+      "current_sha256": "c62be624e1454a3f9bead506296766070190c170f38fc1e62b67cecf0e06f805"
+    },
+    {
+      "path": "features/routines/presentation/manager/routines_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "a7ea1e4055c72158093d1406570fcd7a2d25cd6bd3213929b9537511ab7fa9d7",
+      "current_sha256": "a7ea1e4055c72158093d1406570fcd7a2d25cd6bd3213929b9537511ab7fa9d7"
+    },
+    {
+      "path": "features/routines/presentation/manager/routines_view_data.dart",
+      "status": "unchanged",
+      "original_sha256": "4dda1a46887818d07c94c1b3566b33061d0b1d4276735e7bc5ba23f064fc152c",
+      "current_sha256": "4dda1a46887818d07c94c1b3566b33061d0b1d4276735e7bc5ba23f064fc152c"
+    },
+    {
+      "path": "features/routines/presentation/screens/routine_editor.dart",
+      "status": "unchanged",
+      "original_sha256": "dce8e2af5b15b0307264af64a963ddb69d124eda5701bf11ffd4971dbea030cb",
+      "current_sha256": "dce8e2af5b15b0307264af64a963ddb69d124eda5701bf11ffd4971dbea030cb"
+    },
+    {
+      "path": "features/routines/presentation/screens/routines_screen.dart",
+      "status": "unchanged",
+      "original_sha256": "82fbcfc8077fbba92fd9723bf9ba6886206335a1bbae74bbb41a7179bdb34621",
+      "current_sha256": "82fbcfc8077fbba92fd9723bf9ba6886206335a1bbae74bbb41a7179bdb34621"
+    },
+    {
+      "path": "features/routines/presentation/widgets/routine_card.dart",
+      "status": "changed",
+      "original_sha256": "86cd93b4ba07c926903902cf82238c1c3698e8047071b0ab6e5ad011c5b730b2",
+      "current_sha256": "5fb7a49c9116633570cc0649670db43372e0cd00f81c1b016cd05343c7f9bac0"
+    },
+    {
+      "path": "features/routines/presentation/widgets/routine_icon.dart",
+      "status": "unchanged",
+      "original_sha256": "2b5b38ceb696c4bcc46e6cc97fce20f66a1424c69a32b15ec853361e57e25cac",
+      "current_sha256": "2b5b38ceb696c4bcc46e6cc97fce20f66a1424c69a32b15ec853361e57e25cac"
+    },
+    {
+      "path": "features/routines/presentation/widgets/routine_kind_selector.dart",
+      "status": "unchanged",
+      "original_sha256": "f5b89b11b38bb659a0575c05ae6c023126d1fabd209296a3313953ce04963dc8",
+      "current_sha256": "f5b89b11b38bb659a0575c05ae6c023126d1fabd209296a3313953ce04963dc8"
+    },
+    {
+      "path": "features/routines/presentation/widgets/routine_repeat_days.dart",
+      "status": "unchanged",
+      "original_sha256": "ce8e134c031e9ee1679e46c83578748dc9748198179f648394a90671d3d844a3",
+      "current_sha256": "ce8e134c031e9ee1679e46c83578748dc9748198179f648394a90671d3d844a3"
+    },
+    {
+      "path": "features/routines/presentation/widgets/routine_time_fields.dart",
+      "status": "unchanged",
+      "original_sha256": "c7c061ee43db38ff0ccfc027f28e0d416c3279e06a90d3e2948c8d3bc4d72886",
+      "current_sha256": "c7c061ee43db38ff0ccfc027f28e0d416c3279e06a90d3e2948c8d3bc4d72886"
+    },
+    {
+      "path": "features/routines/presentation/widgets/routine_time_label.dart",
+      "status": "changed",
+      "original_sha256": "522e5b452c2dc21097fd7b3fc75507df10dc837e3bec38a54f70ec648c4cb3ee",
+      "current_sha256": "02801af8c1020724e6d9311006eba791d745f0a63d29c4de015cd9efe3b9e928"
+    },
+    {
+      "path": "features/routines/presentation/widgets/routines_summary.dart",
+      "status": "changed",
+      "original_sha256": "32c4517a70a039199d6951d51edea9c4f2755915fd0192629d21de016f723f58",
+      "current_sha256": "072fa7f5ceaa5e7bcc42b63245f704f2cd27c088c0c8fba36d0cf5d89e0a4d6a"
+    },
+    {
+      "path": "features/session/data/datasources/local_robot_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "249c34396132a21c7d8dd816016e7f78d4b5bd75b9e808651bc8c569513e05fe",
+      "current_sha256": "249c34396132a21c7d8dd816016e7f78d4b5bd75b9e808651bc8c569513e05fe"
+    },
+    {
+      "path": "features/session/data/datasources/session_coordinator.dart",
+      "status": "unchanged",
+      "original_sha256": "7cfe0a0621dc1fa3020c54c813b15f1a9b037212330b8410e2456bd3f3f97f4a",
+      "current_sha256": "7cfe0a0621dc1fa3020c54c813b15f1a9b037212330b8410e2456bd3f3f97f4a"
+    },
+    {
+      "path": "features/session/data/datasources/session_data_source.dart",
+      "status": "unchanged",
+      "original_sha256": "0a283f0461de23dc64969365f3b3f8169df34a1f85b5541d8dae42227e12b0f5",
+      "current_sha256": "0a283f0461de23dc64969365f3b3f8169df34a1f85b5541d8dae42227e12b0f5"
+    },
+    {
+      "path": "features/session/data/models/local_robot_record.dart",
+      "status": "unchanged",
+      "original_sha256": "758032add4e529dea1c8df4df83bdfedfd68d02c5b36363d623e08937cc863fa",
+      "current_sha256": "758032add4e529dea1c8df4df83bdfedfd68d02c5b36363d623e08937cc863fa"
+    },
+    {
+      "path": "features/session/data/repositories/app_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "e97fbb78f966012b2ddbb7829d02d2d39f91b81e48cabca84a8dc848bebe94c3",
+      "current_sha256": "e97fbb78f966012b2ddbb7829d02d2d39f91b81e48cabca84a8dc848bebe94c3"
+    },
+    {
+      "path": "features/session/domain/entities/app_session.dart",
+      "status": "unchanged",
+      "original_sha256": "0e6ed6191a47029ba939f228da1c5e337455eac4453766a51e3e28dde3243088",
+      "current_sha256": "0e6ed6191a47029ba939f228da1c5e337455eac4453766a51e3e28dde3243088"
+    },
+    {
+      "path": "features/session/domain/repositories/app_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "c3912b871839b74e5808c6058ae3cb2848e6165bc68267f35a1c2302e38d8a23",
+      "current_sha256": "c3912b871839b74e5808c6058ae3cb2848e6165bc68267f35a1c2302e38d8a23"
+    },
+    {
+      "path": "features/session/domain/usecases/app_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "96e1384af0a57c25a191a555b0b972e9c5609b402b7417bca8435bd8565d9408",
+      "current_sha256": "96e1384af0a57c25a191a555b0b972e9c5609b402b7417bca8435bd8565d9408"
+    },
+    {
+      "path": "features/session/presentation/manager/app_bloc.dart",
+      "status": "unchanged",
+      "original_sha256": "7a796beb771293d73dc1a418e464d9b9bdd8235c57463ebfc2a0ad2ae1ec9ae7",
+      "current_sha256": "7a796beb771293d73dc1a418e464d9b9bdd8235c57463ebfc2a0ad2ae1ec9ae7"
+    },
+    {
+      "path": "features/session/presentation/manager/app_state.dart",
+      "status": "unchanged",
+      "original_sha256": "17c0eb92cb611dadd5f39beb4a6b0a52f08a234aa3a81cb2fd10da7d314d8cc9",
+      "current_sha256": "17c0eb92cb611dadd5f39beb4a6b0a52f08a234aa3a81cb2fd10da7d314d8cc9"
+    },
+    {
+      "path": "features/session/presentation/manager/navigation_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "8d122abc3a74bdf745237720e376e639e4d75998875a31db11d2c3ebdc89aa77",
+      "current_sha256": "8d122abc3a74bdf745237720e376e639e4d75998875a31db11d2c3ebdc89aa77"
+    },
+    {
+      "path": "features/session/presentation/screens/vimo_app.dart",
+      "status": "changed",
+      "original_sha256": "8cb34865b7110c9423a99e07df6feafe19f2e77fd60b976098a9285da3c44604",
+      "current_sha256": "8de6a5be3b34c3f8fa6793e1257bfd5ebf489161bda8b15a5dd4d1efa574d2ec"
+    },
+    {
+      "path": "features/session/presentation/widgets/vimo_app_bar.dart",
+      "status": "changed",
+      "original_sha256": "c3a4a7fc05892b291e18c9b90adf1cd8c75b1eeaf0e90d5f5bbf3a310fdfc3e5",
+      "current_sha256": "93be24bcab7fe3ce7425567e17bb36a2830b5f98a6373f1bca0c371a9d955cc8"
+    },
+    {
+      "path": "features/session/presentation/widgets/vimo_navigation.dart",
+      "status": "changed",
+      "original_sha256": "35614ff931898afcc51406075aa27e63f7a4c5c60df9b77762d34a536b0e795e",
+      "current_sha256": "66dd8ff4d3f87fe46ca3b2f95af5576aa2b3fa795168acc87e47ca406213b0ec"
+    },
+    {
+      "path": "features/shop/data/datasources/platform_shop_gateway.dart",
+      "status": "unchanged",
+      "original_sha256": "51a4c2c7eff300b4ada92ad1a7dc9003352abf7ada7ce77cfe368030eab6eaf5",
+      "current_sha256": "51a4c2c7eff300b4ada92ad1a7dc9003352abf7ada7ce77cfe368030eab6eaf5"
+    },
+    {
+      "path": "features/shop/data/datasources/shop_catalog.dart",
+      "status": "unchanged",
+      "original_sha256": "70f6569af6d1c234aa7e8eedbeb55924f5f1f62c97c43d6a336947ee29e40247",
+      "current_sha256": "70f6569af6d1c234aa7e8eedbeb55924f5f1f62c97c43d6a336947ee29e40247"
+    },
+    {
+      "path": "features/shop/data/datasources/shop_gateway.dart",
+      "status": "unchanged",
+      "original_sha256": "fcb069ead0c8d9c7fa4fe580b8eefd46f8aaabde56d7c4ddc631cf6746a72ed6",
+      "current_sha256": "fcb069ead0c8d9c7fa4fe580b8eefd46f8aaabde56d7c4ddc631cf6746a72ed6"
+    },
+    {
+      "path": "features/shop/data/models/shop_order_model.dart",
+      "status": "unchanged",
+      "original_sha256": "8ee831c6031402dc9ea2f5cf34f74386bc81538c92bb3c34d5e184c44a721a03",
+      "current_sha256": "8ee831c6031402dc9ea2f5cf34f74386bc81538c92bb3c34d5e184c44a721a03"
+    },
+    {
+      "path": "features/shop/data/repositories/shop_repository_impl.dart",
+      "status": "unchanged",
+      "original_sha256": "6d73c99ca98da37bb76cd8ae5314ffa2da59adc8108dbe35483a805b9b2c045d",
+      "current_sha256": "6d73c99ca98da37bb76cd8ae5314ffa2da59adc8108dbe35483a805b9b2c045d"
+    },
+    {
+      "path": "features/shop/domain/entities/shop_models.dart",
+      "status": "unchanged",
+      "original_sha256": "f6bd4dde61cf2b70264791dc225b84cb80cf0f9dea38b5fd1782d4afa8870ea8",
+      "current_sha256": "f6bd4dde61cf2b70264791dc225b84cb80cf0f9dea38b5fd1782d4afa8870ea8"
+    },
+    {
+      "path": "features/shop/domain/repositories/shop_repository.dart",
+      "status": "unchanged",
+      "original_sha256": "e17ef1eeac658d29a85ffc88ed7ce8984d24cf7744aacce8dd411d8a4ae0d101",
+      "current_sha256": "e17ef1eeac658d29a85ffc88ed7ce8984d24cf7744aacce8dd411d8a4ae0d101"
+    },
+    {
+      "path": "features/shop/domain/usecases/shop_usecases.dart",
+      "status": "unchanged",
+      "original_sha256": "d8a939ef71ea285f555b664cb2098e43d743458e2cf9ba02bc92fc4cfd379458",
+      "current_sha256": "d8a939ef71ea285f555b664cb2098e43d743458e2cf9ba02bc92fc4cfd379458"
+    },
+    {
+      "path": "features/shop/presentation/manager/shop_cubit.dart",
+      "status": "unchanged",
+      "original_sha256": "c6e70ccc9176a2a0fde90be8b43ab13f0394ef342452c1c3d051ce40791a8a83",
+      "current_sha256": "c6e70ccc9176a2a0fde90be8b43ab13f0394ef342452c1c3d051ce40791a8a83"
+    },
+    {
+      "path": "features/shop/presentation/manager/shop_state.dart",
+      "status": "unchanged",
+      "original_sha256": "33b61c605b625da87b60037c94e2a7d6b89d011c141ce861613cc47ad91d40fb",
+      "current_sha256": "33b61c605b625da87b60037c94e2a7d6b89d011c141ce861613cc47ad91d40fb"
+    },
+    {
+      "path": "features/shop/presentation/screens/shop_screen.dart",
+      "status": "changed",
+      "original_sha256": "534206be97d5d7dcaa4c516a85d02da50eadd9b59c4e2e02f9a88a58e271775e",
+      "current_sha256": "ec4ad3c3acc5744f299b7557bb11ef8567a5a3f0abaf3da17fe0bf070ab8066a"
+    },
+    {
+      "path": "features/shop/presentation/shop_route.dart",
+      "status": "unchanged",
+      "original_sha256": "83774fd91200f746b7f272bf30bb18244fd88b556e68a51748731c53e8a482bb",
+      "current_sha256": "83774fd91200f746b7f272bf30bb18244fd88b556e68a51748731c53e8a482bb"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_accessory_sheet.dart",
+      "status": "changed",
+      "original_sha256": "25a126245531f53173ad9990391128832ea2b11cd583308481c7813556f0f314",
+      "current_sha256": "7455da77bbf73757c400eb26df877bf71001d1ffddbdad3df781d4aac826ef8c"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_cart_panel.dart",
+      "status": "unchanged",
+      "original_sha256": "77136e245d931b4665af057fd092c83974ed63eaabff52b761308bb6007d3ca6",
+      "current_sha256": "77136e245d931b4665af057fd092c83974ed63eaabff52b761308bb6007d3ca6"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_catalog_content.dart",
+      "status": "changed",
+      "original_sha256": "4064b628a5151faedc93981d4a5ca4f4813da42fc5e7fecebc1cd3f7e8743457",
+      "current_sha256": "7f8d66f2b13de1318022ad65c155fb7cdd23600a5dbe84fea2da2fa436450cb4"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_custom_request.dart",
+      "status": "unchanged",
+      "original_sha256": "50b67ca8791812143bfad5b13cbfb6be6aa821c49c33056b43c67ed3673e91ce",
+      "current_sha256": "50b67ca8791812143bfad5b13cbfb6be6aa821c49c33056b43c67ed3673e91ce"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_customer_form.dart",
+      "status": "unchanged",
+      "original_sha256": "beb5dd7efc20abb4cd672ce9980f591ca587e1297e9635b9f98ea64f6a92cf69",
+      "current_sha256": "beb5dd7efc20abb4cd672ce9980f591ca587e1297e9635b9f98ea64f6a92cf69"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_entry_card.dart",
+      "status": "changed",
+      "original_sha256": "3494b50d6016673ce2a08b41aa1d0abf900a29ea7f5642b9c68bbdd5afb3544b",
+      "current_sha256": "234c1389545e31f1094ae49842fac4e6844a3be6ca90f9d33e8326d3b11f6401"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_review_content.dart",
+      "status": "changed",
+      "original_sha256": "6d6a7afc53843adc17242fd5112361f6ce7a50395695b67256df457b00e99c82",
+      "current_sha256": "a0e8ab48eddc1680a30c30ad0a568f6620824f0ddc02defaac018d0246e6f5c1"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_robot_preview.dart",
+      "status": "unchanged",
+      "original_sha256": "a213e45f4752bb76c2b662a10c2d6e042ff7f58b7177854023cfe96aa0dd0413",
+      "current_sha256": "a213e45f4752bb76c2b662a10c2d6e042ff7f58b7177854023cfe96aa0dd0413"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_step_header.dart",
+      "status": "changed",
+      "original_sha256": "fcef0185ba0982496be3d576294dbdd9a8b267ac57f7be284edee3ce896cd931",
+      "current_sha256": "3b6007304ef6ac144c8198403147f3e0de294229f37e41da58d2c893ca04e02a"
+    },
+    {
+      "path": "features/shop/presentation/widgets/shop_ui_components.dart",
+      "status": "changed",
+      "original_sha256": "3327e7a2dc8c54e97b919b6399f3544d2ff40bf58359a304b4610a1282250394",
+      "current_sha256": "4493bf106e4b40db4a014aa78716cdf6dcb0222fc8ef7eee937c494594fea4ea"
+    },
+    {
+      "path": "main.dart",
+      "status": "unchanged",
+      "original_sha256": "0c14bd1a2036f02ffed5db23a33b9e31ae3eb211d224bf7c04a074e6df497c6b",
+      "current_sha256": "0c14bd1a2036f02ffed5db23a33b9e31ae3eb211d224bf7c04a074e6df497c6b"
+    }
+  ],
+  "final_recheck": {
+    "all_194_files_present": true,
+    "changed_since_independent_audit": [
+      "features/focus/presentation/widgets/focus_session_form.dart"
+    ],
+    "review": "focus_session_form caption wrapped in Expanded for 320px/2x text; no input validation or callback changes. Covered by passing focus tests."
+  }
+}

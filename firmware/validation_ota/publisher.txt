@@ -1,0 +1,22 @@
+Owner key created locally. BACK UP this private file; NEVER send it to users: /tmp/tmp0gcn14id/.private/owner.pem
+test_01_round_trip_signature_hash_checksum (__main__.ReleaseTests.test_01_round_trip_signature_hash_checksum) ... ok
+test_02_signature_tamper_rejected (__main__.ReleaseTests.test_02_signature_tamper_rejected) ... ok
+test_03_payload_tamper_rejected (__main__.ReleaseTests.test_03_payload_tamper_rejected) ... ok
+test_04_truncation_and_extra_data_rejected (__main__.ReleaseTests.test_04_truncation_and_extra_data_rejected) ... ok
+test_05_wrong_publisher_rejected (__main__.ReleaseTests.test_05_wrong_publisher_rejected) ... ok
+test_06_wrong_board_layout_version_rejected (__main__.ReleaseTests.test_06_wrong_board_layout_version_rejected) ... ok
+test_07_bad_esp_header_checksum_rejected_before_signing (__main__.ReleaseTests.test_07_bad_esp_header_checksum_rejected_before_signing) ... ok
+test_08_marker_version_mismatch_rejected (__main__.ReleaseTests.test_08_marker_version_mismatch_rejected) ... ok
+test_09_oversize_rejected (__main__.ReleaseTests.test_09_oversize_rejected) ... ok
+test_10_local_key_initialization_and_no_silent_rotation (__main__.ReleaseTests.test_10_local_key_initialization_and_no_silent_rotation) ... ok
+test_11_first_key_requires_explicit_owner_action (__main__.ReleaseTests.test_11_first_key_requires_explicit_owner_action) ... ok
+test_12_versions_numeric_not_lexical (__main__.ReleaseTests.test_12_versions_numeric_not_lexical) ... ok
+test_13_wrong_compiled_key_rejected (__main__.ReleaseTests.test_13_wrong_compiled_key_rejected) ... ok
+test_14_partition_table (__main__.ReleaseTests.test_14_partition_table) ... ok
+test_15_duplicate_manifest_key_rejected (__main__.ReleaseTests.test_15_duplicate_manifest_key_rejected) ... ok
+test_16_cross_language_canonical_fixture (__main__.ReleaseTests.test_16_cross_language_canonical_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.292s
+
+OK

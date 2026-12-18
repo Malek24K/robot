@@ -1,0 +1,23 @@
+.dart_tool/
+.packages
+build/
+android/.gradle/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+*.jks
+*.keystore
+.env
+__pycache__/
+*.pyc
+.DS_Store
+
+# Backups of native source before bridge integration
+.nuno-native-backups/
+
+# Publisher secrets and generated firmware files
+**/.private/
+**/*private*.pem
+firmware/build_ota/
+firmware/releases/
+**/__pycache__/

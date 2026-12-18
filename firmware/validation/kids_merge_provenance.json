@@ -1,0 +1,27 @@
+{
+  "normal_source": "firmware (3).zip / VIMO_ESP32C3 / declared 1.6.0",
+  "kids_source_archive": "VIMO_KIDS_P1_Source_v1.8.0.zip",
+  "kids_source_sha256": "99e5d2d4cd0b30c7bfdf7f16a9c206ae31218d113df8138ee56936a5a57a87a0",
+  "result_version": "1.8.1",
+  "kids_files_byte_identical": 24,
+  "kids_files_adapted": [
+    "VIMO_ESP32C3/kids/KidsRuntime.h"
+  ],
+  "normal_headers_byte_identical": {
+    "Logic.h": true,
+    "ButtonControls.h": true,
+    "FaceAnimator.h": true,
+    "OledLayout.h": true,
+    "Buzzer.h": true,
+    "Companion.h": true,
+    "Inbox.h": true,
+    "WebUI.h": true,
+    "OtaUpdate.h": true,
+    "CloudRoots.h": true
+  },
+  "ota_signing_header_unchanged": true,
+  "runtime_host_scenarios": 11,
+  "runtime_host_checks": 224,
+  "physical_device_tested": false,
+  "scope": "KIDS integration only; Wi-Fi changes and actual ESP32 build tracked separately."
+}

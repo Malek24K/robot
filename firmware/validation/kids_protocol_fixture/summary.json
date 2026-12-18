@@ -1,0 +1,7 @@
+{
+  "compile_exit": 0,
+  "run_exit": 0,
+  "cases": 11,
+  "fixture_sha256": "2c25d6bbb138e51f4319d333875026c754d5d1d3b4af2b401ae509de31df2b5f",
+  "scope": "Actual firmware routes; simulated HTTP/NVS/clock/display, real ArduinoJson/OpenSSL. Synthetic test credentials only; no physical radio."
+}

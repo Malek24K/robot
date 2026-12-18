@@ -1,0 +1,266 @@
+{
+  "application": {
+    "unchanged_files": 147,
+    "changed": [
+      {
+        "path": "bootstrap.dart",
+        "before_sha256": "b8e6fb7050c2e5e51632bda62ea466e5452e04acf5646f4449eba52a02554bf2",
+        "after_sha256": "2955ec6cea7b198840285bc31679bf1c7a03f2787357db5edd70363968202f40"
+      },
+      {
+        "path": "features/connection/data/datasources/connection_data_source.dart",
+        "before_sha256": "e8c614c443f993a85ce9d7af293178ad11ce0cfb9b5fa4c10d84bae112a2cf9b",
+        "after_sha256": "80c6a0e98d44fb8534e33670ea992b0f8908433dc0eb000c1e64c332863d9aea"
+      },
+      {
+        "path": "features/connection/data/datasources/robot_api.dart",
+        "before_sha256": "faa4e9e892f69215c2e6b84f27494fdcc02d11e2cbbb4de7b407690cc8115a20",
+        "after_sha256": "9f8bdbad89dbcd283eae2e4490fbde9861265c874158fada0f70ce826123e1e4"
+      },
+      {
+        "path": "features/pairing/data/datasources/provisioning_http.dart",
+        "before_sha256": "d427ab8af8ac845cd17fd6a2b20cb6bf6e704b9f15f498d71335e17012722620",
+        "after_sha256": "b0388a33334b3d24412bacf6a8f63399a9229e578e266f2f4e09bc49fcdf5e5d"
+      },
+      {
+        "path": "features/pairing/data/datasources/softap_setup.dart",
+        "before_sha256": "82b194507ef676df1a496e8486b3a10132ceef082ef70342ea94c287e578901e",
+        "after_sha256": "4f9bb292455d6f7d3b73067bfb6ae6cb96c90e016760d6939a60d6cbd11e7c01"
+      },
+      {
+        "path": "features/robot/presentation/screens/robot_screen.dart",
+        "before_sha256": "aad7c83f3be36834c1ac61c193f568877e733583d160d4e50306c38838070a2e",
+        "after_sha256": "52009a1c6cae752959e9f9390901936f2957cfcb31691bf0f5a90cb2826b4fc3"
+      }
+    ],
+    "added": [
+      {
+        "path": "features/parents/data/datasources/child_name_renderer.dart",
+        "sha256": "d6fcf53edf1a312ea11d9c62ae58bf6d37fefeb34d08b3b81a4e8c888b87664b"
+      },
+      {
+        "path": "features/parents/data/datasources/parents_device_source.dart",
+        "sha256": "cd353ec177b76a432148af15b14c0fee257fe1eab6131e1c58278e00450ff4bb"
+      },
+      {
+        "path": "features/parents/data/datasources/parents_remote_data_source.dart",
+        "sha256": "eb06dea3fdb870dbb428da9f86e75491d85a14d7ceffd62cef8aad6c3870c352"
+      },
+      {
+        "path": "features/parents/data/models/parents_models.dart",
+        "sha256": "a240b5d1a6b8263e53e5399ab94059cba4b03f6e1c45c02a0c5947da36e934c9"
+      },
+      {
+        "path": "features/parents/data/repositories/parents_repository_impl.dart",
+        "sha256": "c1c7353c7d216ae1365e6f3f4234a1d15f942e7fb8df42adf3bf0d284ecc1e79"
+      },
+      {
+        "path": "features/parents/domain/entities/parents_models.dart",
+        "sha256": "1011654b647ee4f7ba34bb2f41595c59d701457873726fd548ba4ed7b6f014ae"
+      },
+      {
+        "path": "features/parents/domain/repositories/parents_repository.dart",
+        "sha256": "dc3c378627ea3c4519395d7d7719eec4aa33f822e9309e7b674d895e1f24ad23"
+      },
+      {
+        "path": "features/parents/domain/usecases/parents_usecases.dart",
+        "sha256": "9bbfd901151e09abfc4785e76793ed031bc79adee8cf35e3567aee643e9808db"
+      },
+      {
+        "path": "features/parents/presentation/manager/parents_cubit.dart",
+        "sha256": "edfcadc3a0586f279ea28648c5efc02ed18df4eacc76d50011a84be39f09c4a6"
+      },
+      {
+        "path": "features/parents/presentation/screens/parents_screen.dart",
+        "sha256": "62d8028d58f30adfc96d79ae88307902e38534fef4cd99518b90a2df758400b0"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_access_forms.dart",
+        "sha256": "06fe915e660c12d68b3e5b3753a2d51b2623792e725ab20fc1bc413137e0f1ef"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_form_pair.dart",
+        "sha256": "41d89b3de434cb375fb46c9ed805ba859580a191662dd62706cf5056417211b0"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_overview_card.dart",
+        "sha256": "c7fb8e3aa3953a219fef7ee5afae269d5e0e00f69144122ecf6d2274891e44e8"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_pin_field.dart",
+        "sha256": "685ece7e94c4a6a3dfc454ae4f599a55065b34b0328ade5b995531aa47c5953e"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_pin_sheet.dart",
+        "sha256": "f86ad8db79b1eb500214bbdd472c5fa12ae9a092fb77ea8eaee1cb399f1d636a"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_profile_fields.dart",
+        "sha256": "f9cbb2d10c5ddfd5bc42dca4cfc66a58120a0021f664a02b5437cfa5d1b464d9"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_settings_form.dart",
+        "sha256": "c10c20ae8349d65068324f668d4c154b8180714c7f814e631d65133bd8bf56d7"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_time_fields.dart",
+        "sha256": "01057c5a4c872c7315fcfb490bcd23d9e55dbb782009aac95fb01898dd379a0e"
+      },
+      {
+        "path": "features/parents/presentation/widgets/parents_unavailable_card.dart",
+        "sha256": "3343b9aaf40b7698adbb76c510ab409ab618a570026336185927eb94468470ce"
+      }
+    ],
+    "removed": []
+  },
+  "firmware_active_sketch": {
+    "unchanged_files": 13,
+    "changed": [
+      {
+        "path": "Config.h",
+        "before_sha256": "bdf46f4ecee9e93343224632e22d01f41205dbf0bdc5a04890386427b04462d7",
+        "after_sha256": "1acca377ac8bb4e04357140732e6df029b207f319722767d6f473acfa60c0beb"
+      },
+      {
+        "path": "Connected.h",
+        "before_sha256": "eb615e2bcfc452bff8e4a67f2fc39a7b2e79bdd60478df674da11a8e6912433d",
+        "after_sha256": "28a241293ee32cce0c6b3227bad0fd943aa65c6ff5d3b0e50cec173acd81e393"
+      },
+      {
+        "path": "VIMO_ESP32C3.ino",
+        "before_sha256": "44e4ae1289c80d05847683e602a5ec8ad53a870869098216c06caa31da64a327",
+        "after_sha256": "41137936cee7582a88a79bcf506138e72e6758140450b36596a0f25ca54362e1"
+      },
+      {
+        "path": "WifiSetup.h",
+        "before_sha256": "b6964ca4f348df654216c1ba799069a9fbb1f428769f310d9877db88733a57a3",
+        "after_sha256": "3ca2f455640f69334107c9b5cf8fa7085da888d6bf01222a0697ecfb808a6a54"
+      }
+    ],
+    "added": [
+      {
+        "path": "kids/KidsDisplay.h",
+        "sha256": "315f1e3e5f18daed9c6d444acf893681946d60748b07ab4fab0bb1ddea150373"
+      },
+      {
+        "path": "kids/KidsGameTypes.h",
+        "sha256": "75e6d1db4f488a62b37bcaaf0c2cad63d66a0a45e092b2bd407d0b34a86d72de"
+      },
+      {
+        "path": "kids/KidsGames.h",
+        "sha256": "81ed9fb8f87ddccfd382c5671b6cbc82db9d7088d911840a81856c9dd72c92c7"
+      },
+      {
+        "path": "kids/KidsPolicy.h",
+        "sha256": "5d605a280c758ab2c8d78ee3a38802305a3ff5283b698881e790da0e4e5077ed"
+      },
+      {
+        "path": "kids/KidsRecords.h",
+        "sha256": "41a8292277acd276b15ecba610c160457c2d9e07b553f46815a923cad9fee359"
+      },
+      {
+        "path": "kids/KidsRuntime.h",
+        "sha256": "a5b61f9d1e41cd58675f516c50b11979e6803e8eae77f58974c77ed64197827e"
+      },
+      {
+        "path": "kids/KidsSecurity.h",
+        "sha256": "5144c1c32985f4b848a39502f24d955c7d1073ef41f960c268447c14c3ca8961"
+      },
+      {
+        "path": "kids/KidsTextAssets.h",
+        "sha256": "823a8d882197858ba15e6f679d9bc03154a848e94506963079ad0ae5a97da60a"
+      },
+      {
+        "path": "kids/KidsWebPage.h",
+        "sha256": "002986d0c07abbcc150f2c16867dc6310d3d670ea3b80c796f9d2ad4b022fc12"
+      },
+      {
+        "path": "kids/assets/NotoSans-Regular.ttf",
+        "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5"
+      },
+      {
+        "path": "kids/assets/NotoSansArabic-Bold.ttf",
+        "sha256": "ed2711b387750ae991b6a980b8dd16fdd65e6702b97e9f52adf3a8edf09ef4df"
+      },
+      {
+        "path": "kids/assets/NotoSansArabic-Regular.ttf",
+        "sha256": "ceea25b464a656dc3b26849bab9356740401af62aedf1bfa8b7f0d9b75925b1b"
+      },
+      {
+        "path": "kids/assets/OFL.txt",
+        "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+      },
+      {
+        "path": "kids/assets/SOURCES.json",
+        "sha256": "06571c63716dd474aae7b16b9c1d2c2934bf80bbf0f698bdc996747d49cdda78"
+      },
+      {
+        "path": "kids/assets/asset-manifest.json",
+        "sha256": "cfbf803c21a0691eac802613d32b152809b77da88f86647597b6f19a7ede5597"
+      },
+      {
+        "path": "kids/assets/parent-font.woff",
+        "sha256": "bc263d1ae9ebb2ab6a95403e3905eec82c571de2b7d9d85e4d63f0367daf5a67"
+      },
+      {
+        "path": "kids/assets/parent_page.html",
+        "sha256": "2b7c74ff6831b59c8b6ff8be51a65e758164a61df609df3b22b364f0d32038f9"
+      },
+      {
+        "path": "kids/assets/text-proof.png",
+        "sha256": "65c418d6f70e5162ce459ac1468054eec16fbff8e052536cfba94de6137cd218"
+      },
+      {
+        "path": "kids/assets/ui-proof-ar.png",
+        "sha256": "de42336b355a941bc7e6d911a820cfe7f83b25116a89ae589564711e49a9e5b3"
+      },
+      {
+        "path": "kids/assets/ui-proof-en.png",
+        "sha256": "99600b7fb089662ee3811caccd27379d47595aa8642f41ec579e3163b84a71c4"
+      },
+      {
+        "path": "kids/assets/ui-proof.png",
+        "sha256": "24c6cd7e3cb299fafde25fd3ee50c7d6971d9e55d36d5737cb2a4e634890ef65"
+      },
+      {
+        "path": "kids/games/ExplorerGame.h",
+        "sha256": "206620909321efb29bbdc3bcf6745a68facb7a93805a96ffdc2cdbd716ee5066"
+      },
+      {
+        "path": "kids/games/GameContext.h",
+        "sha256": "c2f9183c980c7a0cd3d188506ff6b2ba2239889be8478f008a0665dcfc77f75f"
+      },
+      {
+        "path": "kids/games/PetGame.h",
+        "sha256": "1c7cba93ea69d3e8351d7effeb8f4074bd86bdc01e95a61e4c0410033041cab8"
+      },
+      {
+        "path": "kids/games/SimonGame.h",
+        "sha256": "deaeb121ba46e19db240d3cf93fe2f3b6a0fa42f54aab5ddb96df315068305e4"
+      }
+    ],
+    "removed": []
+  },
+  "backend": {
+    "unchanged_files": 5,
+    "changed": [],
+    "added": [],
+    "removed": []
+  },
+  "assets_unchanged_from_preceding_verified_delivery": true,
+  "total_dart_files": 172,
+  "features": [
+    "appearance",
+    "cloud",
+    "connection",
+    "firmware",
+    "focus",
+    "home",
+    "pairing",
+    "parents",
+    "robot",
+    "routines",
+    "session"
+  ],
+  "ota_signing_header_unchanged": true
+}

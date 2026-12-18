@@ -1,0 +1,10 @@
+test_different_publisher_key_rejected (__main__.FeedTests.test_different_publisher_key_rejected) ... ok
+test_modified_data_rejected (__main__.FeedTests.test_modified_data_rejected) ... ok
+test_oversized_notes_rejected (__main__.FeedTests.test_oversized_notes_rejected) ... ok
+test_publish_verified_and_newer_version_only (__main__.FeedTests.test_publish_verified_and_newer_version_only) ... ok
+test_wrong_filename_rejected (__main__.FeedTests.test_wrong_filename_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.244s
+
+OK

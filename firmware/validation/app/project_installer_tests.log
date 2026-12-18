@@ -1,0 +1,29 @@
+test_apply_is_idempotent (__main__.InstallerTests.test_apply_is_idempotent) ... ok
+test_checksum_rejected_before_any_mutation (__main__.InstallerTests.test_checksum_rejected_before_any_mutation) ... ok
+test_custom_required_dependency_and_overrides_refused (__main__.InstallerTests.test_custom_required_dependency_and_overrides_refused) ... ok
+test_incomplete_font_payload_rejected (__main__.InstallerTests.test_incomplete_font_payload_rejected) ... ok
+test_missing_native_project_shape_rejected (__main__.InstallerTests.test_missing_native_project_shape_rejected) ... ok
+test_native_helpers_and_security_fixture_install_and_restore (__main__.InstallerTests.test_native_helpers_and_security_fixture_install_and_restore) ... ok
+test_preserved_package_name_rewrites_new_test_imports (__main__.InstallerTests.test_preserved_package_name_rewrites_new_test_imports) ... ok
+test_replace_entire_lib_and_preserve_native_identity (__main__.InstallerTests.test_replace_entire_lib_and_preserve_native_identity) ... ok
+test_restore_refuses_corrupted_original_backup (__main__.InstallerTests.test_restore_refuses_corrupted_original_backup) ... ok
+test_restore_refuses_later_asset_or_pubspec_edits (__main__.InstallerTests.test_restore_refuses_later_asset_or_pubspec_edits) ... ok
+test_restore_refuses_later_lib_edits (__main__.InstallerTests.test_restore_refuses_later_lib_edits) ... ok
+test_restore_rolls_back_if_a_file_write_fails (__main__.InstallerTests.test_restore_rolls_back_if_a_file_write_fails) ... ok
+test_rolls_back_after_full_lib_swap_and_partial_file_writes (__main__.InstallerTests.test_rolls_back_after_full_lib_swap_and_partial_file_writes) ... ok
+test_round_trip_restores_exact_file_set_and_bytes (__main__.InstallerTests.test_round_trip_restores_exact_file_set_and_bytes) ... ok
+test_separate_override_file_refused (__main__.InstallerTests.test_separate_override_file_refused) ... ok
+test_symlink_asset_folder_refused (__main__.InstallerTests.test_symlink_asset_folder_refused) ... ok
+test_symlink_in_lib_refused_without_touching_external_file (__main__.InstallerTests.test_symlink_in_lib_refused_without_touching_external_file) ... ok
+test_unsafe_paths_rejected (__main__.InstallerTests.test_unsafe_paths_rejected) ... ok
+test_crlf_bom_preserved (__main__.PubspecTests.test_crlf_bom_preserved) ... ok
+test_dependencies_assets_and_fonts_are_merged_once (__main__.PubspecTests.test_dependencies_assets_and_fonts_are_merged_once) ... ok
+test_empty_asset_and_font_lists (__main__.PubspecTests.test_empty_asset_and_font_lists) ... ok
+test_empty_flutter_header_without_trailing_newline (__main__.PubspecTests.test_empty_flutter_header_without_trailing_newline) ... ok
+test_existing_vimo_families_replaced_and_other_fonts_preserved (__main__.PubspecTests.test_existing_vimo_families_replaced_and_other_fonts_preserved) ... ok
+test_unsupported_yaml_is_refused_not_corrupted (__main__.PubspecTests.test_unsupported_yaml_is_refused_not_corrupted) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.136s
+
+OK

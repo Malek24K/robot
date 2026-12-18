@@ -1,0 +1,265 @@
+{
+  "release": "VIMO Wi-Fi + Parents KIDS / firmware1.8.1",
+  "generated_at_utc": "2026-11-22T11:38:10.545366+00:00",
+  "overall": "Passed software validation and real firmware cross-compilation; physical release validation not performed.",
+  "source": {
+    "uploaded_app_dart_files": 153,
+    "final_app_dart_files": 172,
+    "final_app_sha256_manifest": "app_source_sha256.json",
+    "uploaded_firmware_version": "1.6.0",
+    "integrated_firmware_version": "1.8.1",
+    "compiled_current_firmware_file_count": 42,
+    "current_source_matches_blank_header_compile": true,
+    "production_signing_header_byte_unchanged": true,
+    "partition_csv_byte_unchanged": true,
+    "backend_files_byte_unchanged": true,
+    "backend_sql_executed": false,
+    "existing_app_dart_files_changed": 6,
+    "app_dart_files_added": 19,
+    "existing_app_dart_files_unchanged": 147,
+    "feature_count": 11,
+    "assets_unchanged_from_preceding_verified_delivery": true,
+    "comparison_report": "source_changes.json"
+  },
+  "flutter": {
+    "toolchain": {
+      "flutter": "3.50.0",
+      "dart": "3.14.0"
+    },
+    "baseline": {
+      "passed": 101,
+      "failed": 0,
+      "log": "app/baseline_tests.log"
+    },
+    "full_suite": {
+      "passed": 186,
+      "failed": 0,
+      "exit_code": 0,
+      "log": "app/flutter_tests_final.log"
+    },
+    "subsets_not_additional": {
+      "parents": 70,
+      "parents_widget": 9,
+      "parents_device_ttl": 17,
+      "wifi_pairing_connection": 60,
+      "actual_firmware_contract_tests": 3
+    },
+    "analysis": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 81,
+      "info_codes": {
+        "deprecated_member_use": 74,
+        "unnecessary_import": 7
+      },
+      "command": "flutter analyze --no-pub --no-fatal-infos",
+      "log": "app/flutter_analyze_final.log"
+    }
+  },
+  "firmware": {
+    "toolchain": {
+      "arduino_cli": "1.6.0",
+      "esp32_core": "2.0.17",
+      "libraries": {
+        "ArduinoJson": "7.4.3",
+        "Adafruit BusIO": "1.17.4",
+        "Adafruit GFX Library": "1.12.6",
+        "Adafruit SSD1306": "2.5.17"
+      },
+      "library_install_no_deps": true
+    },
+    "builds": [
+      {
+        "name": "original_v160",
+        "version": "1.6.0",
+        "exit_code": 0,
+        "application_bin_bytes": 1193984,
+        "application_sha256": "ab5f3f81f538485c80094acb75a1ae3dbbe787b12ebb94460d7afd28b399a7f2",
+        "elf_bytes": 17574728,
+        "map_bytes": 13389828,
+        "arduino_flash_bytes": 1145878,
+        "static_ram_bytes": 72484,
+        "ota_app_slot_bytes": 1966080,
+        "free_ota_slot_bytes": 772096,
+        "signing_header_empty_literal": true,
+        "source_unchanged_during_compile": true,
+        "compiler_warning_lines": 0,
+        "report": "firmware_builds/original_v160/build_results.json"
+      },
+      {
+        "name": "integrated_v181_probe",
+        "version": "1.8.1",
+        "exit_code": 0,
+        "application_bin_bytes": 1431840,
+        "application_sha256": "4e5c6d0ef484ae0575b8a6b1567b606c8c0edcda1ef68b876ab341f57ed17901",
+        "elf_bytes": 18086124,
+        "map_bytes": 13602156,
+        "arduino_flash_bytes": 1377712,
+        "static_ram_bytes": 73764,
+        "ota_app_slot_bytes": 1966080,
+        "free_ota_slot_bytes": 534240,
+        "signing_header_empty_literal": true,
+        "source_unchanged_during_compile": true,
+        "compiler_warning_lines": 0,
+        "report": "firmware_builds/integrated_v181_probe/build_results.json"
+      },
+      {
+        "name": "integrated_v181_test_public_key",
+        "version": "1.8.1",
+        "exit_code": 0,
+        "application_bin_bytes": 1438880,
+        "application_sha256": "692b4a2d04817f3976c7d2cd6a3952323d929849ccbd37a4fe1b5e64716db9fe",
+        "elf_bytes": 18097988,
+        "map_bytes": 13701533,
+        "arduino_flash_bytes": 1379926,
+        "static_ram_bytes": 73764,
+        "ota_app_slot_bytes": 1966080,
+        "free_ota_slot_bytes": 527200,
+        "signing_header_empty_literal": false,
+        "source_unchanged_during_compile": true,
+        "compiler_warning_lines": 0,
+        "report": "firmware_builds/integrated_v181_test_public_key/build_results.json"
+      }
+    ],
+    "compiled_partition_checks": {
+      "each_app_slot_bytes": 1966080,
+      "slots": 2,
+      "flash_setting": "4M",
+      "partition_csv_preserved": true
+    },
+    "size_deltas": {
+      "integrated_blank_header_minus_original_blank_header_bytes": 237856,
+      "test_public_key_minus_blank_header_bytes": 7040
+    },
+    "build_fixture_scope": "test_key_build_scope.json",
+    "binaries_delivered": false,
+    "flashed": false,
+    "host_regression": {
+      "passed_steps": 21,
+      "failed_steps": 0,
+      "executable_suites": 15,
+      "compile_steps": 6,
+      "report": "firmware_host_results.json"
+    },
+    "ota_host": {
+      "passed_steps": 5,
+      "failed_steps": 0,
+      "scope": "Host OpenSSL adapter/simulated platform, not ESP runtime",
+      "report": "firmware_ota_results.json"
+    },
+    "kids_runtime": {
+      "passed_scenarios": 11,
+      "checks": 224,
+      "report": "kids_runtime_integration/summary.json",
+      "sanitizers_used": false
+    },
+    "kids_policy_records_security": {
+      "passed_executables": 3,
+      "report": "kids_policy_integration/summary.json",
+      "policy_duration_simulated_hours": 4,
+      "physical_duration_claim": false
+    },
+    "kids_games": {
+      "passed_executables": 1,
+      "reported_by": "focus_routines agent; current integration execution"
+    },
+    "kids_parent_web": {
+      "passed_scenarios": 16,
+      "reported_by": "focus_routines agent; current integration execution"
+    },
+    "actual_protocol_fixture": {
+      "response_cases": 11,
+      "flutter_bridge_tests": 3,
+      "summary": "kids_protocol_fixture/summary.json",
+      "fixture": "kids_protocol_fixture/runtime_v181.json"
+    },
+    "host_adapter_warnings": {
+      "runtime_fixture_unused_stub_warning_count": 2,
+      "scope": "Host fixture adapter only, separate from ESP32 compiler and Flutter analyzer."
+    }
+  },
+  "installers": {
+    "project_overlay": {
+      "passed": 24,
+      "failed": 0,
+      "log": "app/project_installer_tests.log"
+    },
+    "native_bridge_installer": {
+      "passed": 17,
+      "failed": 0,
+      "log": "app/native_bridge_installer_tests.log"
+    },
+    "installed_namespace_smoke": {
+      "passed": 8,
+      "failed": 0,
+      "subset_of_full_186": true,
+      "scope": "Actual payload apply, native preflight/install, offlinepubget, package rename, Security1 fixture4 +actualKidsRuntime fixture3 +productionbootstrap/Parentsroute1.",
+      "report": "installed_namespace_smoke.json",
+      "details": {
+        "status": "passed",
+        "tests_passed": 8,
+        "tests_failed": 0,
+        "source_package": "vimo",
+        "installed_package": "vimo_existing_owner_app",
+        "installed_version_preserved": "9.8.7+321",
+        "application_id_preserved": "com.example.owner.vimo",
+        "payload_manifest_entries": 225,
+        "parent_fixture_installed": true,
+        "canonical_package_imports_rewritten": true,
+        "native_bridge_preflight_and_install": "passed",
+        "pub_get_offline": "passed",
+        "scope": [
+          "actual firmware JSON -> Flutter model/repository: 3",
+          "Security1 independent reference and request limits: 4",
+          "production bootstrap and Parents route: 1"
+        ],
+        "logs": [
+          "app/validation/installed_payload_final.log",
+          "app/validation/installed_native_apply.log",
+          "app/validation/installed_namespace_pub_get.log",
+          "app/validation/installed_namespace_tests.log"
+        ]
+      }
+    }
+  },
+  "visual": {
+    "capture_harness_passed": true,
+    "actual_flutter_pngs": 22,
+    "widths": [
+      320,
+      412,
+      1000
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widget_text_scale_2_at_320_passed": true,
+    "qa_review": "focus_routines visual review: login/enrollment/overview/manualtime/PINsheet PASS; no production layout changes required.",
+    "manifest": "parents_ui/capture_manifest.json",
+    "capture_log": "app/parents_capture.log",
+    "name_bitmap": {
+      "bytes": 256,
+      "width": 128,
+      "height": 16,
+      "order": "row-major MSB-first",
+      "font_source": "Bundled Noto fonts; no runtime downloads",
+      "actual_ink_heights": {
+        "ليان": 14,
+        "Adam": 14,
+        "عبد الرحمن": 14
+      },
+      "evidence": "name_bitmaps/child_name_bitmaps.json"
+    }
+  },
+  "limits": {
+    "physical_phone_robot_wifi_flow": false,
+    "actual_android_build_apk": false,
+    "flashed_robot": false,
+    "real_battery_power_fps_heap_endurance_test": false,
+    "remote_backend_or_migrations_executed": false,
+    "owner_ota_key_generated_or_changed": false,
+    "production_ota_ready": "Not asserted: uploaded blank OtaSigningKey.h is byte-unchanged; owner must build using the existing private signing key and its matching public key. Measurement key is isolated and not delivered. Firmware is supplied as full source in a separate directory; no firmware overlay installer is shipped."
+  }
+}

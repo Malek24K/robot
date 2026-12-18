@@ -1,0 +1,38 @@
+{
+  "before": {
+    "passed": 15,
+    "failed": 2,
+    "report": "shop_cloud_gateway_before.json"
+  },
+  "after": {
+    "passed": 17,
+    "failed": 0,
+    "log": "shop_cloud_gateway_tests.log"
+  },
+  "analysis": "cloud_shop_gateway_test.dart: No issues found",
+  "implementation": "Production CloudShopGateway and CloudApi.rpcForUser, with injected MockClient and in-memory session/storage fixtures.",
+  "regressions_fixed_by_root": [
+    "stale400/401 refresh cannot clear a replacement account session",
+    "old project refresh success cannot replace current-project session, even with identical user and refresh token"
+  ],
+  "coverage": [
+    "configured/authenticated prerequisites",
+    "Bearer and public-key headers; request content and UUID",
+    "raw Shop errors while old non-Shop application errors still decode",
+    "proactive same-account token refresh",
+    "single401 retry with identical body and UUID",
+    "bounded401 retry",
+    "account/project change during request or refresh",
+    "missing RPC",
+    "transport uncertainty without automatic mutation retry",
+    "route disposal preserves shared API",
+    "account stream independent of robot connection",
+    "two actual local PostgreSQL synthetic receipts through HTTP gateway and ShopOrderModel"
+  ],
+  "limits": "No real Supabase project was contacted; no purchase request or payment was sent. Two inline synthetic backend receipt fixtures keep the installed app test self-contained.",
+  "sha256": {
+    "lib/features/cloud/data/datasources/cloud_api.dart": "82b80158f8d61afafd6876399ce9e7ad120d8d0ad65eca3cbfed5de48329045c",
+    "lib/features/shop/data/datasources/cloud_shop_gateway.dart": "e8a6bf3d580132895358236fb2ea896a70da631c60ff81dba73696d2cf11e79a",
+    "test/shop/cloud_shop_gateway_test.dart": "47f4f24c9d4d7139c536fb6d14dd2fcf8111c2023fb9792f42fb5ca8b76b1ac1"
+  }
+}

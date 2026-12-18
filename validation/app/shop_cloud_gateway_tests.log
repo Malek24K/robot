@@ -1,0 +1,19 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/cloud_shop_gateway_test.dart
+00:00 +0: unconfigured and signed-out accounts cannot send a purchase request
+00:00 +1: authenticated request uses the scoped RPC and retains raw application errors
+00:00 +2: existing non-Shop cloud RPC still decodes its application error
+00:00 +3: an expired session refreshes the same user before sending one order
+00:00 +4: 401 refresh retry preserves the exact request body and UUID
+00:00 +5: a second401 does not start an unbounded refresh or purchase loop
+00:00 +6: rpcForUser rejects a mismatched caller before network or refresh
+00:00 +7: account change during the order request rejects its old response
+00:00 +8: project change during the order request rejects its old response
+00:00 +9: account change during proactive refresh does not send under the new user
+00:00 +10: stale refresh401 must not erase a newly signed-in account
+00:00 +11: refresh response from an old project cannot overwrite a replacement session even with token collision
+00:00 +12: missing installed RPC is a store unavailable state
+00:00 +13: transport loss stays unconfirmed and never automatically resends an order
+00:00 +14: disposing the route leaves the shared API and account usable
+00:00 +15: account stream and lifecycle refresh work with no robot configured
+00:00 +16: actual local Postgres receipts decode through the production HTTP gateway and receipt mapper
+00:00 +17: All tests passed!

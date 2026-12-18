@@ -1,0 +1,183 @@
+{
+  "renderer": "actual Flutter widgets; bundled Vimo fonts",
+  "live_requests": 0,
+  "synthetic_data": true,
+  "captures": [
+    {
+      "file": "shop_320_light_browse.png",
+      "width": 320,
+      "theme": "light",
+      "stage": "browse",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_320_light_customize.png",
+      "width": 320,
+      "theme": "light",
+      "stage": "customize",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_320_light_review.png",
+      "width": 320,
+      "theme": "light",
+      "stage": "review",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_320_light_review_2x_form.png",
+      "width": 320,
+      "theme": "light",
+      "stage": "review",
+      "data": "synthetic",
+      "section": "customer_form",
+      "text_scale": 2
+    },
+    {
+      "file": "shop_320_dark_browse.png",
+      "width": 320,
+      "theme": "dark",
+      "stage": "browse",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_320_dark_customize.png",
+      "width": 320,
+      "theme": "dark",
+      "stage": "customize",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_320_dark_review.png",
+      "width": 320,
+      "theme": "dark",
+      "stage": "review",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_320_dark_review_2x_form.png",
+      "width": 320,
+      "theme": "dark",
+      "stage": "review",
+      "data": "synthetic",
+      "section": "customer_form",
+      "text_scale": 2
+    },
+    {
+      "file": "shop_412_light_browse.png",
+      "width": 412,
+      "theme": "light",
+      "stage": "browse",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_412_light_customize.png",
+      "width": 412,
+      "theme": "light",
+      "stage": "customize",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_412_light_customize_addons.png",
+      "width": 412,
+      "theme": "light",
+      "stage": "customize",
+      "data": "synthetic",
+      "section": "accessories"
+    },
+    {
+      "file": "shop_412_light_review.png",
+      "width": 412,
+      "theme": "light",
+      "stage": "review",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_412_light_review_form.png",
+      "width": 412,
+      "theme": "light",
+      "stage": "review",
+      "data": "synthetic",
+      "section": "customer_form"
+    },
+    {
+      "file": "shop_412_dark_browse.png",
+      "width": 412,
+      "theme": "dark",
+      "stage": "browse",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_412_dark_customize.png",
+      "width": 412,
+      "theme": "dark",
+      "stage": "customize",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_412_dark_customize_addons.png",
+      "width": 412,
+      "theme": "dark",
+      "stage": "customize",
+      "data": "synthetic",
+      "section": "accessories"
+    },
+    {
+      "file": "shop_412_dark_review.png",
+      "width": 412,
+      "theme": "dark",
+      "stage": "review",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_412_dark_review_form.png",
+      "width": 412,
+      "theme": "dark",
+      "stage": "review",
+      "data": "synthetic",
+      "section": "customer_form"
+    },
+    {
+      "file": "shop_1000_light_browse.png",
+      "width": 1000,
+      "theme": "light",
+      "stage": "browse",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_1000_light_customize.png",
+      "width": 1000,
+      "theme": "light",
+      "stage": "customize",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_1000_light_review.png",
+      "width": 1000,
+      "theme": "light",
+      "stage": "review",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_1000_dark_browse.png",
+      "width": 1000,
+      "theme": "dark",
+      "stage": "browse",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_1000_dark_customize.png",
+      "width": 1000,
+      "theme": "dark",
+      "stage": "customize",
+      "data": "synthetic"
+    },
+    {
+      "file": "shop_1000_dark_review.png",
+      "width": 1000,
+      "theme": "dark",
+      "stage": "review",
+      "data": "synthetic"
+    }
+  ]
+}

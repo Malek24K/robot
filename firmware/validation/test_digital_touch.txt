@@ -1,0 +1,2 @@
+PASS: actual short-touch-per-contact, rapid taps, debounce, long screen toggle, focus preservation, held-boot suppression and rollover.
+PASS: actual short-touch-per-contact, rapid taps, debounce, long screen toggle, focus preservation, held-boot suppression and rollover.

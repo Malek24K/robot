@@ -1,0 +1,44 @@
+{
+  "final_pub_get": {
+    "exit_code": 0,
+    "seconds": 1.0,
+    "command": [
+      "pub",
+      "get",
+      "--offline"
+    ],
+    "log": "final_pub_get.log"
+  },
+  "flutter_tests_final": {
+    "exit_code": 0,
+    "seconds": 20.92,
+    "command": [
+      "test",
+      "--no-pub",
+      "--reporter",
+      "expanded"
+    ],
+    "log": "flutter_tests_final.log"
+  },
+  "flutter_analyze_final": {
+    "exit_code": 0,
+    "seconds": 4.52,
+    "command": [
+      "analyze",
+      "--no-pub",
+      "--no-fatal-infos"
+    ],
+    "log": "flutter_analyze_final.log"
+  },
+  "tests_passed": 174,
+  "tests_failed": 0,
+  "analysis": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 82,
+    "categories": {
+      "deprecated_member_use": 75,
+      "unnecessary_import": 7
+    }
+  }
+}

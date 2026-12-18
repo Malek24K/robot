@@ -1,0 +1,20 @@
+{
+  "flutter_tests_passed": 184,
+  "flutter_success": true,
+  "flutter_errors": 0,
+  "visual_tests_passed": 2,
+  "ui_captures": 15,
+  "installer_tests_passed": 35,
+  "analyzer": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 82
+  },
+  "runtime": {
+    "flutter": "3.50.0",
+    "dart": "3.14.0"
+  },
+  "native_apk_built": false,
+  "real_device_tested": false,
+  "actual_whatsapp_messages_sent": 0
+}

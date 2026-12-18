@@ -1,0 +1,1 @@
+PASS: screen sleep keeps main loop/network/focus alive; setup only when unconfigured, private saved-network boot, normal UI resumes on close, explicit setup guards retained

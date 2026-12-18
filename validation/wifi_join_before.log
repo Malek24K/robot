@@ -1,0 +1,34 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/pairing/wifi_join_handoff_test.dart
+00:00 +0: accepted Wi-Fi with lost ACK and temporary AP gap resumes the same request
+00:00 +0 -1: accepted Wi-Fi with lost ACK and temporary AP gap resumes the same request [E]
+  Expected: '192.168.10.20'
+    Actual: <null>
+     Which: not an <Instance of 'String'>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/pairing/wifi_join_handoff_test.dart 157:7      main.<fn>
+  
+00:00 +0 -1: temporary status gap after acknowledged Wi-Fi does not abort committed network
+00:00 +0 -2: temporary status gap after acknowledged Wi-Fi does not abort committed network [E]
+  Expected: 'aabbcc'
+    Actual: <null>
+     Which: not an <Instance of 'String'>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/pairing/wifi_join_handoff_test.dart 174:7      main.<fn>
+  
+00:00 +0 -2: finish reauthenticates after a lost session so the AP teardown is requested
+00:00 +0 -3: finish reauthenticates after a lost session so the AP teardown is requested [E]
+  Instance of 'SetupLinkLost'
+  package:vimo/features/pairing/data/datasources/softap_setup.dart 180:7  SoftApSetup._rpc
+  
+00:00 +0 -3: wrong credentials retain failure and never report old home as success
+00:00 +1 -3: closing during AP recovery cannot resume a credential write
+00:00 +2 -3: Some tests failed.
+
+Failing tests:
+  /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/pairing/wifi_join_handoff_test.dart: accepted Wi-Fi with lost ACK and temporary AP gap resumes the same request
+  /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/pairing/wifi_join_handoff_test.dart: finish reauthenticates after a lost session so the AP teardown is requested
+  /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/pairing/wifi_join_handoff_test.dart: temporary status gap after acknowledged Wi-Fi does not abort committed network

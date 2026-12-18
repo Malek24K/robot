@@ -1,0 +1,35 @@
+/workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/arduino_builds/original_v160/output/VIMO_ESP32C3.ino.elf  :
+section                    size         addr
+.rtc.text                    20   1342177280
+.rtc.force_fast               4   1342177300
+.rtc.data                     1   1342177304
+.rtc_noinit                  16   1342177312
+.rtc.force_slow               0   1342177328
+.iram0.text               60718   1077411840
+.dram0.dummy              60928   1070071808
+.dram0.data               15572   1070132736
+.noinit                       0   1070148308
+.dram0.bss                56912   1070148320
+.flash.text              881356   1107296288
+.flash_rodata_dummy      917504   1006632992
+.flash.appdesc              256   1007550496
+.flash.rodata            188232   1007550752
+.eh_frame                 47704   1007738984
+.flash.rodata_noload      16695   1007786688
+.iram0.text_end             210   1077472558
+.iram0.data                   0   1077472768
+.iram0.bss                    0   1077472768
+.dram0.heap_start             0   1070205232
+.debug_info             7692004            0
+.debug_abbrev            631743            0
+.debug_loc              1867300            0
+.debug_aranges            73408            0
+.debug_ranges            234920            0
+.debug_line             3321408            0
+.debug_str               978064            0
+.comment                     93            0
+.riscv.attributes            55            0
+.debug_frame             190620            0
+Total                  17235743
+
+

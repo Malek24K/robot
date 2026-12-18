@@ -1,0 +1,15 @@
+PASS test_brand_profile
+PASS test_wifi_timing
+PASS test_startup
+PASS test_pairing_gesture
+PASS test_setup_teardown
+PASS test_personality_storage
+PASS test_digital_touch
+PASS test_sleep_flow
+PASS button_compile
+PASS button
+PASS buzzer_compile
+PASS buzzer
+PASS logic_compile
+PASS logic
+PASS web_ui

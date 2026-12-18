@@ -1,0 +1,128 @@
+[
+  {
+    "id": "vimo_robot",
+    "asset": "assets/shop/vimo_robot.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-feb937dd-6bbc-4c18-9e74-846c968ca4da.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1207160,
+    "sha256": "bec04f1de5b875c24d605f100e815bbe388760a4d44f151328115aed1827f88f",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "headset",
+    "asset": "assets/shop/headset.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-c1bc4416-b128-4e20-8656-d519a4c4de08.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1118261,
+    "sha256": "b51c8b0e8986c594a0098b1a04c30fab8b56c4d607493607dd23d21e31e087e4",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "camping_backpack",
+    "asset": "assets/shop/camping_backpack.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-53f04375-d9ef-4dba-af0c-80aa6646020a.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1201641,
+    "sha256": "725ed0c942ba7d070b4239bbf369e1027de16b89cf167ac35b66d2210c8071eb",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "backpack",
+    "asset": "assets/shop/backpack.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-409dc3d7-3166-47c7-8862-6f33575bee2b.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1086977,
+    "sha256": "94958dfb40e31d8066bc9582d02529f779e3f165096a529bee0db05ced28f0f1",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "phone_holder",
+    "asset": "assets/shop/phone_holder.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-a6f7c625-8d92-4f6a-89aa-8781aa581af5.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1168219,
+    "sha256": "63ceaf3945b4670056d5b4cb09f286b5b6e8b1a2587fc702e9a7cb5fbb376090",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "head_bow",
+    "asset": "assets/shop/head_bow.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-29dda7a4-911a-4466-b6d6-0482594268c9.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1092601,
+    "sha256": "c3a6a65f4ec6019ef40fb4097abcea657945d332f1aa9d88aad314b6c2532b04",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "necktie",
+    "asset": "assets/shop/necktie.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-fcede451-f1f2-443b-aa1b-352bd8c56296.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1017367,
+    "sha256": "51296ae6b4634166cd93ec494fe6be492541d236707c6a2b2880efc37b2183ff",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "boots_pink",
+    "asset": "assets/shop/boots_pink.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-255b778f-82fb-4576-968d-92ab5369f605.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1138030,
+    "sha256": "d3567e7b53701156c06f059697487b70cf721d9836f76d9d59a907012248a485",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "boots_black",
+    "asset": "assets/shop/boots_black.png",
+    "source": "/workspace/scratch/0af73589db6e/generated_images/exec-46f02689-fbc8-4647-b3df-8e9614b7f34f.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1112110,
+    "sha256": "7314c08ac688aaffa11172ceea1b129e0b1d17c2df02dc7b82faf52d4350b870",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "tool": "built-in image_gen"
+  }
+]

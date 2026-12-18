@@ -1,0 +1,106 @@
+{
+  "clips": [
+    {
+      "name": "idle",
+      "frames": 70,
+      "duration_ms": 4000,
+      "input_sha256": "8eb4293826f683ff84740c8acaab7961c0b7f0314fcee6c9b0f13c680951fc14"
+    },
+    {
+      "name": "happy",
+      "frames": 50,
+      "duration_ms": 4000,
+      "input_sha256": "b856cd36174ebc4b277e61f80c610ea84eaf04cf3e48c25e87a6111e153fcabd"
+    },
+    {
+      "name": "laugh",
+      "frames": 69,
+      "duration_ms": 4000,
+      "input_sha256": "4f79f6122fcb5023ca6b54ae84da250cebe6212bad53347e3a5b09fba83ed7df"
+    },
+    {
+      "name": "wink",
+      "frames": 58,
+      "duration_ms": 4000,
+      "input_sha256": "dd7c565c10eea93fbbea073544639d25377b6ec3435404ccef607e98306944ae"
+    },
+    {
+      "name": "love",
+      "frames": 66,
+      "duration_ms": 4000,
+      "input_sha256": "77316bb995e7a3b43e1a4b5b4cadab5aa36566ea225a98357be1f2b35ce6f42f"
+    },
+    {
+      "name": "excited",
+      "frames": 69,
+      "duration_ms": 4000,
+      "input_sha256": "40a75e15df16da43185480758d042fa32016f471fffed9f7f45b30e558d8f52b"
+    },
+    {
+      "name": "surprised",
+      "frames": 23,
+      "duration_ms": 4000,
+      "input_sha256": "1de57fe45753a039048509267f12777bcebdd062404468d1a0a17c19bdf4180d"
+    },
+    {
+      "name": "sad",
+      "frames": 25,
+      "duration_ms": 4000,
+      "input_sha256": "caaba37dbb3d8d1fb3226e563a42503c4ae8e4d56b518d335a4729766d219426"
+    },
+    {
+      "name": "cry",
+      "frames": 79,
+      "duration_ms": 4000,
+      "input_sha256": "2963df35de683177a7141dce31a555ddfa93ea0790d64401691d1446fe65b4d5"
+    },
+    {
+      "name": "angry",
+      "frames": 69,
+      "duration_ms": 4000,
+      "input_sha256": "25e0994104434dfece97593568c58581406f6eb6581560bb4b079055f6b9a46c"
+    },
+    {
+      "name": "suspicious",
+      "frames": 26,
+      "duration_ms": 4000,
+      "input_sha256": "157cb330532b31a5780f28053c0ce519bc63be727b22d117cf1ab50a552fd292"
+    },
+    {
+      "name": "sleepy",
+      "frames": 34,
+      "duration_ms": 4000,
+      "input_sha256": "1d705239fa62e81717f9b967909853d9f1b173f82c821af23cd1a8ffcb7c9354"
+    },
+    {
+      "name": "sleep",
+      "frames": 63,
+      "duration_ms": 4000,
+      "input_sha256": "d63837f8cec095248c24d14fc688ddf1005d694346cce6b77683976c82cba40e"
+    },
+    {
+      "name": "dizzy",
+      "frames": 69,
+      "duration_ms": 4000,
+      "input_sha256": "c7a286dafcd32974ff9fdad43b25cbbb3f1efb34be026280b328e7cdb09427d1"
+    },
+    {
+      "name": "focus",
+      "frames": 65,
+      "duration_ms": 4000,
+      "input_sha256": "fef88d6bfed89a26126c9c9a3ecc0adba916b061ab1845f5cfe60b18e4601bb6"
+    },
+    {
+      "name": "listening",
+      "frames": 39,
+      "duration_ms": 4000,
+      "input_sha256": "6db732e352fc4f88542d669664c27c595375a1ddc62ba5738993f11d3e922c06"
+    }
+  ],
+  "encoded_frame_records": 874,
+  "unique_frames": 427,
+  "compressed_bytes": 77750,
+  "table_bytes_estimate": 7120,
+  "ram_frame_bytes": 672,
+  "conversion": "512x256 -> 128x64, crop (0,20,128,62), grayscale >=80, PackBits, deduplicated"
+}

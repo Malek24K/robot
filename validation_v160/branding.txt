@@ -1,0 +1,17 @@
+PASS Flutter Arabic and English titles use VIMO / فيمو
+PASS Firmware sketch and directory names match
+PASS App release version is 1.6.0+10
+PASS Firmware version is 1.6.0
+PASS New robot ID and setup SSID prefix are consistent
+PASS Native bridge revision is 142 on both sides
+PASS Native channel names remain matched
+PASS Legacy Android 140 and 141 sources preserved for safe upgrade
+PASS Native installer applies Android and iOS display branding
+PASS Existing Dart package, application ID and stored keys retained
+PASS Old default profile migration exists on app and firmware
+PASS mDNS host renamed without changing discovery service contract
+PASS HMAC domain separator preserved on both endpoints
+PASS Old and new setup networks excluded from home network picker
+PASS Previous HTTP client factory fix retained
+PASS No old visible branding remains outside explicit migration lines
+PASS No new BLE runtime dependency

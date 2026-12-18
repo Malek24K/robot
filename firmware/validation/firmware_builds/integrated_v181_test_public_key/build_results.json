@@ -1,0 +1,120 @@
+{
+  "name": "integrated_v181_test_public_key",
+  "version": "1.8.1",
+  "core": "2.0.17",
+  "fqbn": "esp32:esp32:esp32c3:CDCOnBoot=cdc,FlashMode=dio,FlashFreq=40,FlashSize=4M,PartitionScheme=min_spiffs,EraseFlash=none",
+  "libraries": {
+    "Adafruit SSD1306": "2.5.17",
+    "ArduinoJson": "7.4.3",
+    "Adafruit BusIO": "1.17.4",
+    "Adafruit GFX Library": "1.12.6"
+  },
+  "scope": "Real ESP32-C3 cross-compile; unsigned, never flashed or packaged for OTA.",
+  "production_signing_key_changed": false,
+  "signing_header_empty_literal": false,
+  "source_sha256_manifest": "source_sha256.json",
+  "source_file_count": 42,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/0af73589db6e/tooling/arduino_wifi_parents/run_cli.py",
+    "compile",
+    "--fqbn",
+    "esp32:esp32:esp32c3:CDCOnBoot=cdc,FlashMode=dio,FlashFreq=40,FlashSize=4M,PartitionScheme=min_spiffs,EraseFlash=none",
+    "--jobs",
+    "4",
+    "--build-path",
+    "/workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/arduino_builds/integrated_v181_test_public_key/build",
+    "--output-dir",
+    "/workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/arduino_builds/integrated_v181_test_public_key/output",
+    "/workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/verification/arduino_builds/integrated_v181_test_public_key/VIMO_ESP32C3"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 28.638,
+  "artifacts": {
+    "bin": {
+      "path": "output/VIMO_ESP32C3.ino.bin",
+      "size_bytes": 1438880,
+      "sha256": "692b4a2d04817f3976c7d2cd6a3952323d929849ccbd37a4fe1b5e64716db9fe"
+    },
+    "elf": {
+      "path": "output/VIMO_ESP32C3.ino.elf",
+      "size_bytes": 18097988,
+      "sha256": "e331511c705ee595a6c89322528114819860c093e24affec60f5c6e2711eb2a0"
+    },
+    "map": {
+      "path": "output/VIMO_ESP32C3.ino.map",
+      "size_bytes": 13701533,
+      "sha256": "79b36095eb0f43027baa2e0d8abe9a924fb22b44da11fadb1cd048f99f39de08"
+    },
+    "partitions.bin": {
+      "path": "output/VIMO_ESP32C3.ino.partitions.bin",
+      "size_bytes": 3072,
+      "sha256": "0a8b5720e7b77ff11f1462458c3a509dee79224e5279898f26d6a2e3ae0517b7"
+    },
+    "bootloader.bin": {
+      "path": "output/VIMO_ESP32C3.ino.bootloader.bin",
+      "size_bytes": 12464,
+      "sha256": "551199f81b3cc7d8dee7f7ec71679c499780a94aed306c39fda6351587918f01"
+    }
+  },
+  "compiled_partitions": [
+    {
+      "label": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480,
+      "flags": 0
+    },
+    {
+      "label": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192,
+      "flags": 0
+    },
+    {
+      "label": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 1966080,
+      "flags": 0
+    },
+    {
+      "label": "app1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 2031616,
+      "size": 1966080,
+      "flags": 0
+    },
+    {
+      "label": "spiffs",
+      "type": 1,
+      "subtype": 130,
+      "offset": 3997696,
+      "size": 131072,
+      "flags": 0
+    },
+    {
+      "label": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 4128768,
+      "size": 65536,
+      "flags": 0
+    }
+  ],
+  "app_slot_bytes": 1966080,
+  "binary_free_slot_bytes": 527200,
+  "binary_fits_ota_slot": true,
+  "arduino_flash_bytes": 1379926,
+  "arduino_flash_max_bytes": 1966080,
+  "static_ram_bytes": 73764,
+  "static_ram_remaining_bytes": 253916,
+  "ram_budget_bytes": 327680,
+  "elf_sections_report": "elf_sections.txt",
+  "source_unchanged_during_compile": true
+}

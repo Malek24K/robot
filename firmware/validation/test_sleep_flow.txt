@@ -1,0 +1,2 @@
+PASS: actual GPIO lifecycle, long-wake gate, rejected pulses, held-wake consumption, screen-only sleep, button-only standby; gate=-1.
+PASS: actual GPIO lifecycle, long-wake gate, rejected pulses, held-wake consumption, screen-only sleep, button-only standby; gate=0.

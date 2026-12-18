@@ -1,0 +1,2 @@
+PASS: known-answer X25519/PoP/AES-CTR fixture, including continuous bidirectional stream
+Scope: independent Python fixture validation, NOT a Dart runtime or ESP integration test.

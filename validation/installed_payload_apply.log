@@ -1,0 +1,5 @@
+Clean architecture installed in existing package: vimo_shop_owner_existing
+Original lib, managed tests, pubspec and overwritten files backed up to: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/installed_owner_app_VIMO_WIFI_BACKUPS/20261125_140857_906941_1fb433
+Replaced the package-owned test/vimo_wifi_fix bundle; other test folders were preserved.
+Native platform folders and signing configuration were not changed.
+Next: run dart tool/install_wifi_bridge.dart in your existing project, then VERIFY_AND_BUILD.cmd.

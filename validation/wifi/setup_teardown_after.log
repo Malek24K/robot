@@ -1,0 +1,4 @@
+PASS: setup blocks ordinary LAN/AP APIs and callbacks cannot extend the setup window
+PASS: deferred teardown clears stopping state, closes AP, restores old network, erases PIN
+PASS: home API becomes available only after complete teardown and active STA connection
+PASS: partial-startup failure cleans up without stopping an unstarted HTTPD

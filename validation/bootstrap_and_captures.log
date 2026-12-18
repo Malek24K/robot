@@ -1,0 +1,4 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/bootstrap_startup_test.dart
+00:00 +0: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test_visual/parents_capture_test.dart: capture actual Parents UI at phone and tablet widths in both themes
+00:01 +1: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test_visual/parents_capture_test.dart: capture actual Parents UI at phone and tablet widths in both themes
+00:03 +2: All tests passed!

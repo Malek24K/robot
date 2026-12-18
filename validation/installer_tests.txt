@@ -1,0 +1,16 @@
+test_check_and_apply_only_reviewed_28_keep_all_other_files (__main__.VisualRefreshTests.test_check_and_apply_only_reviewed_28_keep_all_other_files) ... ok
+test_cli_locates_payload_from_its_package_and_accepts_spaces (__main__.VisualRefreshTests.test_cli_locates_payload_from_its_package_and_accepts_spaces) ... ok
+test_conflict_is_refused_before_any_write (__main__.VisualRefreshTests.test_conflict_is_refused_before_any_write) ... ok
+test_idempotent_second_apply_makes_no_backup_or_changes (__main__.VisualRefreshTests.test_idempotent_second_apply_makes_no_backup_or_changes) ... ok
+test_manifest_cannot_expand_patch_to_business_logic (__main__.VisualRefreshTests.test_manifest_cannot_expand_patch_to_business_logic) ... ok
+test_mid_write_failure_rolls_back_already_written_targets (__main__.VisualRefreshTests.test_mid_write_failure_rolls_back_already_written_targets) ... ok
+test_restore_refuses_to_clobber_later_edits (__main__.VisualRefreshTests.test_restore_refuses_to_clobber_later_edits) ... ok
+test_restore_returns_exact_original_project_and_is_idempotent (__main__.VisualRefreshTests.test_restore_returns_exact_original_project_and_is_idempotent) ... ok
+test_symlink_target_refused (__main__.VisualRefreshTests.test_symlink_target_refused) ... ok
+test_tampered_payload_refused_without_project_mutation (__main__.VisualRefreshTests.test_tampered_payload_refused_without_project_mutation) ... ok
+test_traversal_manifest_refused_without_touching_outside_file (__main__.VisualRefreshTests.test_traversal_manifest_refused_without_touching_outside_file) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.643s
+
+OK

@@ -1,0 +1,1 @@
+PASS: timer validation, start, duplicate-start guard, pause/resume, break, completion once, cancel, delayed loop, reboot recovery, clock changes, weekday masks and routine deduplication.

@@ -1,0 +1,317 @@
+{
+  "scope": "New uploaded lib7 and firmware3/backend originals only; physical Wi-Fi not tested.",
+  "app": {
+    "source_files": 153,
+    "tests_passed": 101,
+    "tests_failed": 0,
+    "exit_code": 0,
+    "log": "../verification/lib7_baseline/baseline_tests.log"
+  },
+  "firmware": {
+    "version": "1.6.0",
+    "kids_api_present": false,
+    "ota_app_slot_bytes": 1966080,
+    "signing_header_status": "present, empty public-key literal",
+    "host": {
+      "scope": "Host-only; NOT an ESP32 build or radio test",
+      "results": [
+        {
+          "name": "test_wifi_timing",
+          "status": "PASS"
+        },
+        {
+          "name": "test_startup",
+          "status": "PASS"
+        },
+        {
+          "name": "test_pairing_gesture",
+          "status": "PASS"
+        },
+        {
+          "name": "test_setup_teardown",
+          "status": "PASS"
+        },
+        {
+          "name": "test_personality_storage",
+          "status": "PASS"
+        },
+        {
+          "name": "test_digital_touch",
+          "status": "PASS"
+        },
+        {
+          "name": "test_sleep_flow",
+          "status": "PASS"
+        },
+        {
+          "name": "test_interaction_flow",
+          "status": "PASS"
+        },
+        {
+          "name": "button_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "button",
+          "status": "PASS"
+        },
+        {
+          "name": "buzzer_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "buzzer",
+          "status": "PASS"
+        },
+        {
+          "name": "logic_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "logic",
+          "status": "PASS"
+        },
+        {
+          "name": "companion_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "companion",
+          "status": "PASS"
+        },
+        {
+          "name": "inbox_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "inbox",
+          "status": "PASS"
+        },
+        {
+          "name": "faces_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "faces",
+          "status": "PASS"
+        },
+        {
+          "name": "web_ui",
+          "status": "PASS"
+        }
+      ]
+    },
+    "ota": {
+      "scope": "Host only; simulated platform, real OpenSSL crypto adapter; no ESP/Flutter build",
+      "results": [
+        {
+          "name": "publisher",
+          "passed": true
+        },
+        {
+          "name": "update_feed_publisher",
+          "passed": true
+        },
+        {
+          "name": "format_compile",
+          "passed": true
+        },
+        {
+          "name": "format",
+          "passed": true
+        },
+        {
+          "name": "handlers",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "backend": {
+    "sql_executed": false,
+    "kids_parent_or_wifi_contracts_found": false
+  },
+  "source_sha256": {
+    "app_lib": {
+      "bootstrap.dart": "b8e6fb7050c2e5e51632bda62ea466e5452e04acf5646f4449eba52a02554bf2",
+      "core/assets.dart": "757a3c509556f3497c785602765b25574e3937b3e7f44bc90dc56132b4b7c09c",
+      "core/constants/app_fonts.dart": "90720967d940876665e881557bfcaad1ce26cb409f1cba74113a2b43832c04a0",
+      "core/domain/entities/robot_models.dart": "51dc565a4f6339d321c3ee4130dac1cd464b493f8a0510d8c6fe43e74a7d1224",
+      "core/domain/value_objects/routine_time.dart": "403016fd9d3d8ae793681cc6dead750bf535274b7d2ecce90324c207cda19775",
+      "core/presentation/action_runner.dart": "a8f9248fc3e33615d639d55fb01bc8b0f217231012702b37a38150655c72d6b4",
+      "core/presentation/components/brand_mark.dart": "fc5fe6348971c911a5ec5b1d76f05aa76fcfcf40bf2bc1c5027e7f6b47f5229c",
+      "core/presentation/components/pro_components.dart": "f4e9e91101695c400108cc011a3dbd99bd56b00e8dc654827b783355ae881a0e",
+      "core/presentation/widgets.dart": "acfb2f3d0d1735bd7b9c682290d26922f8213249e53066e9800e18e1dde8d144",
+      "core/rendering/oled_renderer.dart": "f84087c58de7eb2899523238721db4b5ab3bc90bf74fdd2638a6a8532b65a1e3",
+      "core/storage/app_storage.dart": "8a62028e1a056fb6b0527272b96c376aec3cc12fd5bf47d1d7100f76868863f7",
+      "core/theme/app_colors.dart": "15a9018419d8fed3317b68ceef791b1fe8abef8d8cdbdee015131b895b7f850b",
+      "core/theme/app_theme.dart": "7037f15b153e099e40f6a47f666dbfe50a2056c0d5a4ab56aa16208d91f0a49a",
+      "core/theme/app_typography.dart": "09b74c24c195fad70b3c4ad4995eb3a3b7e155c59adaf2f8638bb07d2584f173",
+      "core/utils.dart": "b264ca390980ecabb1af6db5f8578fb905256991ede58de070fa5e2899ac41dc",
+      "features/appearance/data/datasources/appearance_local_data_source.dart": "28c7dfd0a5e548368cba55efc996eaf7448a639c2afc3a6ecf41a587f315818c",
+      "features/appearance/data/models/theme_preference_model.dart": "160cacbe78b94d7e2e1e5c2b8cabcaadf4cff8e7442a508fc55e527c751f54e9",
+      "features/appearance/data/repositories/preferences_repository_impl.dart": "807008c8b0a6200c2ea29e77bc1c1391d35db3c8576d3dc583077b38884e4cf2",
+      "features/appearance/domain/entities/theme_preference.dart": "866547bf8908997dea8e2ab721f6a5cfaf9461c2dd9da4c046b008f5e48b420d",
+      "features/appearance/domain/repositories/preferences_repository.dart": "bf304b0d0eb3588b073821d61b0cc1a00eaa89f7b12fce8fb9ae2746e4b1e472",
+      "features/appearance/domain/usecases/appearance_usecases.dart": "ce7402e1609b44feaef4dcad9f15d2141832e7eea374bff54ac133fde68d595e",
+      "features/appearance/presentation/manager/appearance_cubit.dart": "cb6423e77b170de4196715f9be35be5062135a8ce59b4b8772078c06219d4b3e",
+      "features/appearance/presentation/screens/appearance_sheet.dart": "ca98efa29079ce36f9853a2a0c473c2464c59c8ec94eb431237e47f3c3bbd0fa",
+      "features/appearance/presentation/widgets/appearance_option.dart": "4b3bfcdbe0479e25b9b2d057e36f4632e5db1050c08f16b155fb59918d8a68b7",
+      "features/cloud/data/datasources/cloud_api.dart": "e20e04c79e60a34842f3e96af7f75c3a0ecbbc2fc0646972441a28d39f14f2d9",
+      "features/cloud/data/datasources/cloud_data_source.dart": "9a8ad7cc0cc920b9b321ddc290696c2327013817cf5ff166d488e39dbaad0c39",
+      "features/cloud/data/models/cloud_session.dart": "c8e94ed9b04d9dec6e11e6d2e8d5290cf8199e5cff0d13cf445a5430ed3b30e3",
+      "features/cloud/data/models/cloud_status_cache.dart": "1719fbebafaece61486ee7cff622e262db50c40e4b38ffbe2fc495b7a0851160",
+      "features/cloud/data/repositories/cloud_repository_impl.dart": "d1de0f15703e834ab20003056230aa0f48b626420b1cd6e05d3497953f937128",
+      "features/cloud/domain/repositories/cloud_repository.dart": "cb1809a5412bd105ec23e6f8d2418536c383e3e44742309aec19e654505c0565",
+      "features/cloud/domain/usecases/cloud_usecases.dart": "bba96f2ba10ad9c8986f22bb2b1bfb97126cab893abcc3368734040dca75d047",
+      "features/cloud/presentation/manager/cloud_cubit.dart": "4fd9bd81e15610ac6cde75f292b977ca55f9f705c370e5e895defbe0db40d46e",
+      "features/cloud/presentation/models/cloud_view_data.dart": "f95ad57f8f7a731a3f8701463aefc122486366057ee1ad1b9e1b1db111dc000a",
+      "features/cloud/presentation/screens/cloud_screen.dart": "b90d9c9c6a9b36c49e70d2ecb5432ee1498e21de3c809b8e83a247e9138b875a",
+      "features/cloud/presentation/widgets/cloud_account_panel.dart": "89c3126df0d8b2ff2ede2e3ccee5681c16f6443c6a87e9ad4e3ee7afb1ad935b",
+      "features/cloud/presentation/widgets/cloud_auth_form.dart": "804647c51b07afe85bd91c259cf4511911dd8fbf7b953f8dde40652f35bdecf4",
+      "features/cloud/presentation/widgets/cloud_project_settings.dart": "85dd70d070bc961ed0b769e3f5a4967c905debf4fefb97bbb1854e1d0c0324fd",
+      "features/cloud/presentation/widgets/cloud_robot_panel.dart": "3f7ee314584bfea19e797a1336e444d8ce438ddbf9870a62d055b2b061dacc9f",
+      "features/connection/data/datasources/connection_data_source.dart": "e8c614c443f993a85ce9d7af293178ad11ce0cfb9b5fa4c10d84bae112a2cf9b",
+      "features/connection/data/datasources/local_network_access.dart": "f7e21e84aed418ebf1742ee5b928e47980e4ad0a1b3a485788a10747103b8434",
+      "features/connection/data/datasources/robot_api.dart": "faa4e9e892f69215c2e6b84f27494fdcc02d11e2cbbb4de7b407690cc8115a20",
+      "features/connection/data/datasources/robot_discovery.dart": "86b26e97377799de44208d503f1b2307e83f648ea1f170d98170ccab53811dd3",
+      "features/connection/data/models/connection_cache.dart": "22115779e92de21a55136eb561db5d1004d6029d410a2701a3363251518e6c44",
+      "features/connection/data/models/robot_snapshot_model.dart": "a67ddefc882eefabe47a52d8738b850eb95220dbc48eb864bf55f7acfc546df2",
+      "features/connection/data/repositories/connection_repository_impl.dart": "5e3a145196b610671c27d2cb9154ea702d42bbe6e36579d5939438d8d2efe54e",
+      "features/connection/domain/repositories/connection_repository.dart": "aba1e919abc4469c7edac6c510b2c6caefd1cb9802e5195e88ac1552a1844513",
+      "features/connection/domain/usecases/connection_usecases.dart": "352ae942d32ad5618d107c5e4c11e5c1d73be98ed690dafbda72a274c1a39c4f",
+      "features/connection/presentation/manager/connection_cubit.dart": "60a76c6e74084cb35cc5de31f1d34e6569e70682121676153f4b4dbafa03bc7e",
+      "features/connection/presentation/screens/connection_screen.dart": "f815d7e866d3be1c97f5d5ee86ad0f9b5a02bd7dd1273a4c2c88d7518b8e07be",
+      "features/connection/presentation/widgets/connection_hint_chip.dart": "1368ed3e0296efeda4aa2f17739d90c8f8aef844925faac42e23a95182c302e4",
+      "features/connection/presentation/widgets/legacy_connection_form.dart": "3d2acf8610a030d3ed6c161e824af2aca8d718e9db839f9c45e8bfe9dfb6bff2",
+      "features/firmware/data/datasources/firmware_update.dart": "2d3151c05305eeaec02efe70b4b996f8053a369e81323ef58f7a3d1cc400c37d",
+      "features/firmware/data/datasources/update_catalog.dart": "e7ae3845ef4fad6abf59c160f56556258423d14ba7cb64d21274fec1f9b3ee08",
+      "features/firmware/data/models/firmware_package.dart": "6b691ed036e3e2b5a568d96e3919d7efdd97b773a4d84ab907849bc4b74af44f",
+      "features/firmware/data/models/ota_models.dart": "9cb851cc2f34ff81da7fc0f22c55b46139171e664d09ced00428f34f54b1184f",
+      "features/firmware/data/models/update_listing_model.dart": "6b82bf3366ef4226697a96070342a18fc2bb34ef849aead8dc7c086678d14646",
+      "features/firmware/data/repositories/firmware_repository_impl.dart": "4c2dc151bdef8c877ef0fce658fdca8c4ee55c5e30fd5728eae44d6da8d473cc",
+      "features/firmware/domain/entities/firmware_models.dart": "ef2cab44534cd54b41562003caca602e01cff9409d2689d5547af1e87144cf22",
+      "features/firmware/domain/repositories/firmware_repository.dart": "e11670b34bc2d3730f78f5790edd96cf0f331f5ac6966546d006016869f5571c",
+      "features/firmware/domain/usecases/firmware_usecases.dart": "af9f33cd7a6c214646d638fba4389dc36a8e07a3a6b511392e051487c8c06b6c",
+      "features/firmware/presentation/manager/firmware_cubit.dart": "08a183f9768a04f5b6f1d600b4a13876588697de3d81a11ab00e41ac13ea59e8",
+      "features/firmware/presentation/manager/firmware_state.dart": "28e60cd2501fa7a1aaeff7616f3ca7f8a96c377368b9d9e39d60527863cc2786",
+      "features/firmware/presentation/screens/firmware_screen.dart": "c78f8e448d8e506aed7fec1176c30043a2098cf17da0b59337241cbdaa6fc0da",
+      "features/firmware/presentation/widgets/firmware_manual_panel.dart": "c31f69a40f60edc643a908c18335b77ef244dd21a0381300666e02dbf11cb0b3",
+      "features/firmware/presentation/widgets/firmware_online_panel.dart": "079286eb0c7a01384719651561ba84b27a8284467f903b5be4951d3a276facb9",
+      "features/firmware/presentation/widgets/firmware_progress_panel.dart": "f5e252436f953c9127e9b00afba9f5469a38c11a137aa79cf4dab9cd2e16787d",
+      "features/focus/data/datasources/focus_remote_data_source.dart": "05dc4234f91c65e9b01edc8e912179e54b92bfef04823e14b93d6993ccd1c8bf",
+      "features/focus/data/models/focus_model.dart": "93452d4c4345307c01feaf855d139a679334a4a6af97f345d11dc92d7f8d8859",
+      "features/focus/data/repositories/focus_repository_impl.dart": "b823bd1b78685809ef1e7142227184bb361747c267b6010b2c9c469228db8a5a",
+      "features/focus/domain/repositories/focus_repository.dart": "1220014ae7e838424ff39eda33628c24973d1b2e8f51a3e32713760e6e575ffb",
+      "features/focus/domain/usecases/focus_usecases.dart": "75e9996709943208fbb15ee7a8827b2355192701c702c7f064b9afb308914740",
+      "features/focus/presentation/manager/focus_draft_cubit.dart": "ddbd9928923f4a870e75c73e7fcb454d3ac6daebb41a312ef9d9ef82f01eb923",
+      "features/focus/presentation/manager/focus_view_data.dart": "5eed1684f9fd6bca3cac53bfa920d4d835798f0f1126a493f4117ffdf17ebd0f",
+      "features/focus/presentation/screens/focus_screen.dart": "1fa3737c4dfef17064a6117b01d2acd3c6c3ace91f5d6184a4dabc687a2bc6a5",
+      "features/focus/presentation/widgets/focus_ring_painter.dart": "88ffa5ed2c8350e245b6b02d508671272b89aa0f1b34e2dbc46fea69cddfc23f",
+      "features/focus/presentation/widgets/focus_session_actions.dart": "b31a3d0969a7c07c6c037eec9c82afac0be62e4dc5231be64263273a3a41df65",
+      "features/focus/presentation/widgets/focus_session_form.dart": "759cea1f020bfc6fdc5947bebecf3f27628d794729313ba0cb387db88716c99d",
+      "features/focus/presentation/widgets/focus_timer_card.dart": "c54696ba1c59026c127231fe15884c22cf6423d14181ac6fdef733ad0efd7243",
+      "features/home/data/datasources/home_data_source.dart": "037d909a3aca08bdac68d3efe69f29eaeeff46f0e12e7671c516035a2433a714",
+      "features/home/data/models/home_summary_model.dart": "ce81a123ffae47e8f825b7550f421a58c7236fa9239a05f741e6b2acf5d377f5",
+      "features/home/data/repositories/home_repository_impl.dart": "677e2038cd8266bbecff04e0e79c299054c0c4331ec30bb48bd0d2f4d131369d",
+      "features/home/domain/entities/home_summary.dart": "cbb7916725de7315529d69b2139a66b797bd19788d5ccbcf20075a45ab84e953",
+      "features/home/domain/repositories/home_repository.dart": "d19e9d545a30da9d46e0a3365bfe5e487a51d57faf43164ed0ab77b1b59647f9",
+      "features/home/domain/usecases/home_usecases.dart": "6f5ea0ccaf9cd2075c34f86c9a7c5188e90ef3d272709d9dd4c9930832bcbd53",
+      "features/home/presentation/manager/home_cubit.dart": "79977ccffccd25b3eae51f5e0cc30b7ab544fa2d3aa8b69a9289578b75e35b40",
+      "features/home/presentation/models/home_view_data.dart": "0ffd0e61610516a16de37940c2d965f72326b5558bda335d11fa072fa48cb683",
+      "features/home/presentation/screens/home_screen.dart": "d068e155b6d1e8922494d10c262d1cfd65491f4422dbe8ae971d174c84202feb",
+      "features/home/presentation/widgets/achievement_panel.dart": "01446601e5df3f258ad0ce50f1ce64d1997737ffb8acc6e58069a45dd80255a2",
+      "features/home/presentation/widgets/focus_resume_card.dart": "cc3a2bd399c744e2056134d50c481f89de7f99b27d800589b3af289426858671",
+      "features/home/presentation/widgets/home_hero_card.dart": "949ee238b2d75bc91d85a20ee0097614b65bac2a054323c9dfa1f93105a45a69",
+      "features/home/presentation/widgets/home_quick_actions.dart": "eba60e78a630292a7a4ee0ff31085646f8304057d38e107d7a5ec148dbf2c9bf",
+      "features/pairing/data/datasources/ble_setup.dart": "eb04f1fd31a4bf354ecf84a5317af2ddbb968895bd7b4df75dc46080f5f8e811",
+      "features/pairing/data/datasources/provisioning_http.dart": "d427ab8af8ac845cd17fd6a2b20cb6bf6e704b9f15f498d71335e17012722620",
+      "features/pairing/data/datasources/provisioning_security.dart": "864a88432f128e99cb82fbafde1dc9ffb602e14b5ce4cb643de96a26c62df56a",
+      "features/pairing/data/datasources/setup_reachability.dart": "92bd029aa452d9785b2dbf8c57fec22dc21e865f4c61903be2f687f77452435c",
+      "features/pairing/data/datasources/softap_setup.dart": "82b194507ef676df1a496e8486b3a10132ceef082ef70342ea94c287e578901e",
+      "features/pairing/data/datasources/wifi_network_scanner.dart": "ff99df1d9bf03b1d812fc65a677c5c6c534c44bed0be80b1bce2da0ae9c5bdaa",
+      "features/pairing/data/datasources/wifi_setup_access.dart": "7fa155545f7573944aca8c7e0b56d5cf5286c3ab07f6dfa525211fdd54767bc5",
+      "features/pairing/data/models/paired_robot_model.dart": "5914d9e64ac2a03b6febb784f3001dd95b1a433cd7a62052bf79037436b1f573",
+      "features/pairing/data/repositories/softap_pairing_repository.dart": "a94e6723142dbdfef72e9aca74ed945de61240ab59c9938aa2b8a35306a4b9b5",
+      "features/pairing/domain/entities/pairing_session.dart": "cf49ac5e3d8b7b79013e4853f0126542d31c35047dc2348392cfd12e3a0aaf64",
+      "features/pairing/domain/entities/setup_models.dart": "e5747797dbe257464770181c8a213c278d322e91eff2ec40bce67d2ef606bbaa",
+      "features/pairing/domain/repositories/pairing_repository.dart": "2095d0e3f5b093d6d700de390c65925cc32b669f0f2b0d2d26a76e0031f3d8ec",
+      "features/pairing/domain/usecases/pairing_usecases.dart": "b2a4c9b6442cdd9626d3b86d0f4c79dbc6b27b7f05d848d573243bb6292d6edb",
+      "features/pairing/presentation/manager/pairing_cubit.dart": "936df787f83591d5c223a59f40203c719f51149e60701118ea63af0e16807c64",
+      "features/pairing/presentation/manager/pairing_state.dart": "803ddd56a0d67385db834695397f2966f3b28de8cd81463bcedf22b0179db43d",
+      "features/pairing/presentation/screens/pairing_screen.dart": "ad3d77091cf1ff5400cb3a407b678f2b65c4652539dc6704851f60da38e2084f",
+      "features/pairing/presentation/widgets/pairing_instruction.dart": "f412ee08a19e856734a93d1ca95621ddac223e247c1509a55a464492f04dbe13",
+      "features/pairing/presentation/widgets/pairing_step_progress.dart": "68fcb8fae425214260177d5a6bc7776710656cfd38f69c33d0d8f93cbf87c147",
+      "features/pairing/presentation/widgets/setup_network_list.dart": "66de0220388f07f1451128efc9b785aa85d1806bf86af58fed044c2a696352be",
+      "features/robot/data/datasources/robot_remote_data_source.dart": "14b487ce9b0636a7957a2c13d49385ff86f3861f4aadd6d734ed294f02a5ae73",
+      "features/robot/data/models/robot_profile_model.dart": "3968e7eb3f46c02d216f9f1a4798a211e70e1ad3e73fd652c39ab2a9535ace04",
+      "features/robot/data/repositories/robot_repository_impl.dart": "3f55ae91276e2e59418e697380a0f167d46b323cb465cd535ab2b165e4be7ca6",
+      "features/robot/domain/catalogs/expression_catalog.dart": "4734a9fb314e11ade52d4945c9c648024b555ff7cdb774faedaf519f768356e8",
+      "features/robot/domain/repositories/robot_repository.dart": "932b25e6ffd01c9b9fd900d8b2497e470beebd0baee619720b22a0b890b6d988",
+      "features/robot/domain/usecases/robot_usecases.dart": "60862255eadffcaf659c99b927c86b9babc4001a1597243b80e16a5b3d1d595e",
+      "features/robot/presentation/manager/robot_cubit.dart": "a41b8a9584c291724157286beee5b71788902b9b49305bd6ab59404a79865995",
+      "features/robot/presentation/screens/robot_screen.dart": "aad7c83f3be36834c1ac61c193f568877e733583d160d4e50306c38838070a2e",
+      "features/robot/presentation/widgets/robot_expression_picker.dart": "953d9d5164178228e24b66ba6d76bd23316bce52685d45807204a92be6be4720",
+      "features/robot/presentation/widgets/robot_message_dialog.dart": "8f2470a5ea44fa40c3b034d19013c8f0a291ca29c31d092c35ab73a95aec7884",
+      "features/robot/presentation/widgets/robot_preview_card.dart": "5ad423455e895397494d9e009786336ae840c4fc209a8e6a8ea3ef8debff97a6",
+      "features/routines/data/datasources/routines_remote_data_source.dart": "50950ade8955960b45912fc87e0a32dcd1f33c977148a99602251a72bec74676",
+      "features/routines/data/models/routine_model.dart": "f7babe5cedb67d412464a4f619b077aba662e3140fcb6f18731eb9a0e2db0493",
+      "features/routines/data/repositories/routines_repository_impl.dart": "1832dde9579a6d3fafae0ac655b203b5785f2d16ce8ac883cc3274e28d42c2bf",
+      "features/routines/domain/repositories/routines_repository.dart": "3cd0e9d03f8247f2f726a33de5a2ef1392ca8929168dd42e8c4cbf4aed17c1a1",
+      "features/routines/domain/usecases/routines_usecases.dart": "7d977866b4d9368a3a3863f480e0e2ec9a4ac895aab3ca4a206cedbacf17e003",
+      "features/routines/presentation/manager/routine_editor_cubit.dart": "c62be624e1454a3f9bead506296766070190c170f38fc1e62b67cecf0e06f805",
+      "features/routines/presentation/manager/routines_cubit.dart": "a7ea1e4055c72158093d1406570fcd7a2d25cd6bd3213929b9537511ab7fa9d7",
+      "features/routines/presentation/manager/routines_view_data.dart": "4dda1a46887818d07c94c1b3566b33061d0b1d4276735e7bc5ba23f064fc152c",
+      "features/routines/presentation/screens/routine_editor.dart": "dce8e2af5b15b0307264af64a963ddb69d124eda5701bf11ffd4971dbea030cb",
+      "features/routines/presentation/screens/routines_screen.dart": "82fbcfc8077fbba92fd9723bf9ba6886206335a1bbae74bbb41a7179bdb34621",
+      "features/routines/presentation/widgets/routine_card.dart": "86cd93b4ba07c926903902cf82238c1c3698e8047071b0ab6e5ad011c5b730b2",
+      "features/routines/presentation/widgets/routine_icon.dart": "2b5b38ceb696c4bcc46e6cc97fce20f66a1424c69a32b15ec853361e57e25cac",
+      "features/routines/presentation/widgets/routine_kind_selector.dart": "f5b89b11b38bb659a0575c05ae6c023126d1fabd209296a3313953ce04963dc8",
+      "features/routines/presentation/widgets/routine_repeat_days.dart": "ce8e134c031e9ee1679e46c83578748dc9748198179f648394a90671d3d844a3",
+      "features/routines/presentation/widgets/routine_time_fields.dart": "c7c061ee43db38ff0ccfc027f28e0d416c3279e06a90d3e2948c8d3bc4d72886",
+      "features/routines/presentation/widgets/routine_time_label.dart": "522e5b452c2dc21097fd7b3fc75507df10dc837e3bec38a54f70ec648c4cb3ee",
+      "features/routines/presentation/widgets/routines_summary.dart": "32c4517a70a039199d6951d51edea9c4f2755915fd0192629d21de016f723f58",
+      "features/session/data/datasources/local_robot_data_source.dart": "249c34396132a21c7d8dd816016e7f78d4b5bd75b9e808651bc8c569513e05fe",
+      "features/session/data/datasources/session_coordinator.dart": "7cfe0a0621dc1fa3020c54c813b15f1a9b037212330b8410e2456bd3f3f97f4a",
+      "features/session/data/datasources/session_data_source.dart": "0a283f0461de23dc64969365f3b3f8169df34a1f85b5541d8dae42227e12b0f5",
+      "features/session/data/models/local_robot_record.dart": "758032add4e529dea1c8df4df83bdfedfd68d02c5b36363d623e08937cc863fa",
+      "features/session/data/repositories/app_repository_impl.dart": "e97fbb78f966012b2ddbb7829d02d2d39f91b81e48cabca84a8dc848bebe94c3",
+      "features/session/domain/entities/app_session.dart": "0e6ed6191a47029ba939f228da1c5e337455eac4453766a51e3e28dde3243088",
+      "features/session/domain/repositories/app_repository.dart": "c3912b871839b74e5808c6058ae3cb2848e6165bc68267f35a1c2302e38d8a23",
+      "features/session/domain/usecases/app_usecases.dart": "96e1384af0a57c25a191a555b0b972e9c5609b402b7417bca8435bd8565d9408",
+      "features/session/presentation/manager/app_bloc.dart": "7a796beb771293d73dc1a418e464d9b9bdd8235c57463ebfc2a0ad2ae1ec9ae7",
+      "features/session/presentation/manager/app_state.dart": "17c0eb92cb611dadd5f39beb4a6b0a52f08a234aa3a81cb2fd10da7d314d8cc9",
+      "features/session/presentation/manager/navigation_cubit.dart": "8d122abc3a74bdf745237720e376e639e4d75998875a31db11d2c3ebdc89aa77",
+      "features/session/presentation/screens/vimo_app.dart": "8cb34865b7110c9423a99e07df6feafe19f2e77fd60b976098a9285da3c44604",
+      "features/session/presentation/widgets/vimo_app_bar.dart": "c3a4a7fc05892b291e18c9b90adf1cd8c75b1eeaf0e90d5f5bbf3a310fdfc3e5",
+      "features/session/presentation/widgets/vimo_navigation.dart": "35614ff931898afcc51406075aa27e63f7a4c5c60df9b77762d34a536b0e795e",
+      "main.dart": "0c14bd1a2036f02ffed5db23a33b9e31ae3eb211d224bf7c04a074e6df497c6b"
+    },
+    "firmware_sketch": {
+      "ButtonControls.h": "b32baf7130a14296d2ccdf408b720b21e1e99cefe718ba22f87d3d4afb34ea2d",
+      "Buzzer.h": "e955cff8c775de043012e5335268c385451c8e792a6d780dbd8514660f647e75",
+      "CloudRoots.h": "a37725137c840867167373a317476cf797e7362a8c7b3c25d7a1475efa84696b",
+      "Companion.h": "72aa310971914adc3324e0ea2302173d883939729118ac163b2a4acde8c962b0",
+      "Config.h": "bdf46f4ecee9e93343224632e22d01f41205dbf0bdc5a04890386427b04462d7",
+      "Connected.h": "eb615e2bcfc452bff8e4a67f2fc39a7b2e79bdd60478df674da11a8e6912433d",
+      "FaceAnimator.h": "723ae70411a90c9ae11303dded922bbf7829f11da202ca733129194c805f990d",
+      "Inbox.h": "93a6edc7fb4e1200a6838ca96b99168c4e25692c3607fc4c6ab8bbc5e59114a4",
+      "Logic.h": "30a9220c936a3f0f72db6adc4e4cd29f37e73d088453f1b2a75569961ba39a69",
+      "OledLayout.h": "b44ffeb82db1a9ade22b922164f07952c97853e96a9c3523d72cf2cb02bc791c",
+      "OtaFormat.h": "61b1068cdd8a0e425bf5af7d6fe97cce5766f267925ed3cdc5079a8c5fa2be65",
+      "OtaSigningKey.h": "49bd23e4e8bc33eaa5066220b0746ee4c70d6745c30d4118a74742e46297674c",
+      "OtaUpdate.h": "21be922f0024227b217e3da0c46e8e78db627dff47491e129df8c304b61654bb",
+      "VIMO_ESP32C3.ino": "44e4ae1289c80d05847683e602a5ec8ad53a870869098216c06caa31da64a327",
+      "WebUI.h": "ca7af90116faf8f5c59ec8f7ccc3c6efc157e42c3a5d4641ddefb46994dfbb67",
+      "WifiSetup.h": "b6964ca4f348df654216c1ba799069a9fbb1f428769f310d9877db88733a57a3",
+      "partitions.csv": "eadd78f4982fce905d1d3095b8ad16df543ef254752cfed135dab7553d960b00"
+    },
+    "backend": {
+      "INSTALL_ALL.sql": "80b04ca890977207c1fdf5578ac4ad43ebcfe06e78b474a533242db42320ff62",
+      "email_otp_template.html": "3364436b0cc6fb7cae8a47bd4998dd154e59aac9bbe5e837ca933f906a6213cd",
+      "security_tests.sql": "3cfa8b320ca9b642f51379f6f39c77e6f8516cef7187437791d6aafeb048ccfb",
+      "supabase.sql": "c13cf31d2ee207cfb56e4d3ee6bee19d891ca24915d67aeb2ff367f35be01466",
+      "v12_couple.sql": "075dd8097ca5c75b46e6bfe0be3a548566172c7d74a8156266a1202f255635c9"
+    }
+  }
+}

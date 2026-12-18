@@ -1,0 +1,2 @@
+PASS: real interaction/sound wrappers: absence durations, random touch, focus/unread preservation, OLED-only sleep, mute, cache isolation, active/passive drive.
+PASS: real interaction/sound wrappers: absence durations, random touch, focus/unread preservation, OLED-only sleep, mute, cache isolation, active/passive drive.

@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "passed": 30,
+  "failed": 0,
+  "engine": {
+    "package": "@electric-sql/pglite",
+    "tested_version": "0.6.0",
+    "postgres": "PostgreSQL 19.0 (PGlite 0.6.0) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+    "local_in_memory": true,
+    "connections": 1
+  },
+  "scope": {
+    "hosted_database_touched": false,
+    "real_customer_data": false,
+    "real_orders_submitted": false,
+    "independent_multi_connection_race_test": false
+  },
+  "sources": {
+    "migration_sha256": "797ff01a400ef633ca110b73bf9003c400c0d329723c562f5f881dbffe2154ab",
+    "harness_sha256": "495a42601613ef74b9df928608b938ce7e8407f311368be097ea5892da2780a3"
+  },
+  "tests": [
+    {
+      "name": "migration seeds exactly the nine approved products",
+      "status": "passed",
+      "milliseconds": 3
+    },
+    {
+      "name": "RPC is security definer with empty search path and authenticated-only execute",
+      "status": "passed",
+      "milliseconds": 3
+    },
+    {
+      "name": "anonymous RPC is denied even with a spoofed local UID setting",
+      "status": "passed",
+      "milliseconds": 5
+    },
+    {
+      "name": "authenticated caller without server identity receives AUTH_REQUIRED",
+      "status": "passed",
+      "milliseconds": 7
+    },
+    {
+      "name": "null request UUID is rejected without a write",
+      "status": "passed",
+      "milliseconds": 4
+    },
+    {
+      "name": "robot is mandatory and duplicate, unknown, empty, null and oversized product lists are rejected",
+      "status": "passed",
+      "milliseconds": 18
+    },
+    {
+      "name": "customer must be an object of known string fields",
+      "status": "passed",
+      "milliseconds": 10
+    },
+    {
+      "name": "name and city enforce two to eighty Unicode characters",
+      "status": "passed",
+      "milliseconds": 16
+    },
+    {
+      "name": "Arabic and Persian phone digits and spacing normalize to the same stored values",
+      "status": "passed",
+      "milliseconds": 4
+    },
+    {
+      "name": "malformed phones fail and seven- and fifteen-digit bounds pass",
+      "status": "passed",
+      "milliseconds": 10
+    },
+    {
+      "name": "notes preserve newline and tab, count Unicode and reject controls or more than five hundred characters",
+      "status": "passed",
+      "milliseconds": 9
+    },
+    {
+      "name": "valid base robot creates a full UUID and identity-based reference without contact data in its receipt",
+      "status": "passed",
+      "milliseconds": 5
+    },
+    {
+      "name": "all nine unique approved products can be requested together",
+      "status": "passed",
+      "milliseconds": 2
+    },
+    {
+      "name": "same canonical payload replays across reordered IDs and normalized customer text",
+      "status": "passed",
+      "milliseconds": 3
+    },
+    {
+      "name": "same request UUID with different customer details is rejected",
+      "status": "passed",
+      "milliseconds": 3
+    },
+    {
+      "name": "same request UUID with different product selection is rejected",
+      "status": "passed",
+      "milliseconds": 4
+    },
+    {
+      "name": "two users can use the same request UUID without sharing requests or receipts",
+      "status": "passed",
+      "milliseconds": 4
+    },
+    {
+      "name": "disabled accessory prevents new requests while an existing canonical replay still succeeds",
+      "status": "passed",
+      "milliseconds": 4
+    },
+    {
+      "name": "disabled robot prevents any new request",
+      "status": "passed",
+      "milliseconds": 2
+    },
+    {
+      "name": "stored item names come from the approved server catalog",
+      "status": "passed",
+      "milliseconds": 7
+    },
+    {
+      "name": "RLS lets each authenticated user read only their own contact and order data",
+      "status": "passed",
+      "milliseconds": 5
+    },
+    {
+      "name": "anonymous and identity-less callers cannot read customer orders",
+      "status": "passed",
+      "milliseconds": 2
+    },
+    {
+      "name": "authenticated callers cannot directly insert, update, delete or truncate requests",
+      "status": "passed",
+      "milliseconds": 4
+    },
+    {
+      "name": "authenticated callers cannot write product names or availability",
+      "status": "passed",
+      "milliseconds": 2
+    },
+    {
+      "name": "three requests per rolling hour are allowed and replays do not consume a fourth slot",
+      "status": "passed",
+      "milliseconds": 8
+    },
+    {
+      "name": "hourly quota is independent for another buyer",
+      "status": "passed",
+      "milliseconds": 5
+    },
+    {
+      "name": "ten requests per rolling day are enforced when older entries leave the hourly window",
+      "status": "passed",
+      "milliseconds": 19
+    },
+    {
+      "name": "RPC acquires a real transaction advisory lock which is released at commit",
+      "status": "passed",
+      "milliseconds": 3
+    },
+    {
+      "name": "rolling back the transaction leaves no request and allows a later retry",
+      "status": "passed",
+      "milliseconds": 3
+    },
+    {
+      "name": "migration rerun preserves requests and owner product names and availability",
+      "status": "passed",
+      "milliseconds": 15
+    }
+  ]
+}

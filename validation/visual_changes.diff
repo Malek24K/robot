@@ -1,0 +1,2752 @@
+--- original/lib/core/presentation/components/pro_components.dart
++++ updated/lib/core/presentation/components/pro_components.dart
+@@ -81,17 +81,24 @@
+     final p = context.vimo;
+     return DecoratedBox(
+       decoration: BoxDecoration(
+-        color: gradient == null ? (accent ? p.primarySoft : p.surface) : null,
+-        gradient: gradient,
++        gradient:
++            gradient ??
++            LinearGradient(
++              begin: Alignment.topRight,
++              end: Alignment.bottomLeft,
++              colors: accent
++                  ? [p.primarySoft, Color.lerp(p.surface, p.primarySoft, .24)!]
++                  : [Color.lerp(p.surface, p.surfaceAlt, .32)!, p.surface],
++            ),
+         borderRadius: BorderRadius.circular(radius),
+         border: Border.all(
+-          color: accent ? p.primaryBright.withValues(alpha: .18) : p.line,
++          color: accent ? p.primaryBright.withValues(alpha: .3) : p.line,
+         ),
+         boxShadow: [
+           BoxShadow(
+-            color: p.shadow.withValues(alpha: p.isDark ? .12 : .035),
+-            blurRadius: 24,
+-            offset: const Offset(0, 8),
++            color: p.shadow.withValues(alpha: p.isDark ? .22 : .045),
++            blurRadius: 28,
++            offset: const Offset(0, 10),
+           ),
+         ],
+       ),
+@@ -159,17 +166,21 @@
+         iconColor: foreground,
+         fontColor: foreground,
+         fontWeight: FontWeight.w700,
+-        borderRadius: BorderRadius.circular(18),
+-        border: secondary || destructive
+-            ? Border.all(color: tint.withValues(alpha: .2))
+-            : null,
++        borderRadius: BorderRadius.circular(20),
++        border: Border.all(
++          color: secondary || destructive
++              ? tint.withValues(alpha: .24)
++              : enabled
++              ? AppColors.white.withValues(alpha: .18)
++              : p.line,
++        ),
+         boxShadow: enabled && !secondary && !destructive
+             ? [
+                 BoxShadow(
+-                  color: p.primary.withValues(alpha: p.isDark ? .18 : .18),
+-                  blurRadius: 16,
+-                  offset: const Offset(0, 6),
+-                  spreadRadius: -6,
++                  color: p.primary.withValues(alpha: p.isDark ? .3 : .2),
++                  blurRadius: 22,
++                  offset: const Offset(0, 7),
++                  spreadRadius: -5,
+                 ),
+               ]
+             : const [],
+@@ -232,9 +243,13 @@
+       width: size,
+       height: size,
+       decoration: BoxDecoration(
+-        color: c.withValues(alpha: .1),
++        gradient: LinearGradient(
++          begin: Alignment.topRight,
++          end: Alignment.bottomLeft,
++          colors: [c.withValues(alpha: .18), c.withValues(alpha: .06)],
++        ),
+         borderRadius: BorderRadius.circular(size * .32),
+-        border: Border.all(color: c.withValues(alpha: .08)),
++        border: Border.all(color: c.withValues(alpha: .18)),
+       ),
+       child: Icon(icon, color: c, size: size * .46),
+     );
+--- original/lib/core/theme/app_colors.dart
++++ updated/lib/core/theme/app_colors.dart
+@@ -41,13 +41,13 @@
+ 
+   static const light = VimoPalette(
+     isDark: false,
+-    background: Color(0xFFF7F7FC),
++    background: Color(0xFFF6F5FB),
+     surface: Color(0xFFFFFFFF),
+-    surfaceAlt: Color(0xFFF0EDF8),
+-    ink: Color(0xFF25233B),
+-    muted: Color(0xFF716E85),
+-    line: Color(0xFFE5E2F0),
+-    primarySoft: Color(0xFFEDE8FC),
++    surfaceAlt: Color(0xFFF0ECF9),
++    ink: Color(0xFF241F3C),
++    muted: Color(0xFF716B87),
++    line: Color(0xFFE5DFF2),
++    primarySoft: Color(0xFFEDE6FD),
+     primaryBright: Color(0xFF6959C8),
+     success: Color(0xFF25765F),
+     warning: Color(0xFF936019),
+@@ -56,14 +56,14 @@
+   );
+   static const dark = VimoPalette(
+     isDark: true,
+-    background: Color(0xFF100F18),
+-    surface: Color(0xFF1B1927),
+-    surfaceAlt: Color(0xFF242131),
+-    ink: Color(0xFFF3F0FF),
+-    muted: Color(0xFFAAA5BF),
+-    line: Color(0xFF373147),
+-    primarySoft: Color(0xFF302747),
+-    primaryBright: Color(0xFFC6B8FF),
++    background: Color(0xFF0C0B16),
++    surface: Color(0xFF181526),
++    surfaceAlt: Color(0xFF231D36),
++    ink: Color(0xFFF5F1FF),
++    muted: Color(0xFFADA4C4),
++    line: Color(0xFF39304F),
++    primarySoft: Color(0xFF32254F),
++    primaryBright: Color(0xFFC5ADFF),
+     success: Color(0xFF80D1B3),
+     warning: Color(0xFFE6BB7A),
+     error: Color(0xFFFF9BB0),
+@@ -134,6 +134,9 @@
+ /// Shared surface, illustration and interaction color tokens.
+ abstract final class AppColors {
+   static const primary = Color(0xFF6959C8);
++  // Interface accents only. Robot materials and its OLED colours stay intact.
++  static const accentViolet = Color(0xFF9172EF);
++  static const accentCool = Color(0xFF75D8D0);
+   static const white = Colors.white;
+   static const black = Colors.black;
+   static const transparent = Colors.transparent;
+@@ -159,7 +162,7 @@
+   static const robotPreviewLightTop = Color(0xFFF2ECFF);
+   static const robotPreviewLightMiddle = Color(0xFFE4DDF8);
+   static const previewLightBottom = Color(0xFFF8F6FF);
+-  static const homeHeroDarkTop = Color(0xFF302745);
+-  static const homeHeroDarkBottom = Color(0xFF201C31);
+-  static const homeHeroLightTop = Color(0xFFEDE7FC);
++  static const homeHeroDarkTop = Color(0xFF342454);
++  static const homeHeroDarkBottom = Color(0xFF181526);
++  static const homeHeroLightTop = Color(0xFFE8DDFB);
+ }
+--- original/lib/core/theme/app_theme.dart
++++ updated/lib/core/theme/app_theme.dart
+@@ -57,7 +57,7 @@
+     visualDensity: VisualDensity.standard,
+   );
+   final outline = OutlineInputBorder(
+-    borderRadius: BorderRadius.circular(18),
++    borderRadius: BorderRadius.circular(20),
+     borderSide: BorderSide(color: p.line, width: 1.2),
+   );
+   return base.copyWith(
+@@ -81,12 +81,12 @@
+     ),
+     inputDecorationTheme: InputDecorationTheme(
+       filled: true,
+-      fillColor: p.surfaceAlt,
++      fillColor: Color.lerp(p.surface, p.surfaceAlt, .65),
+       contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+       border: outline,
+       enabledBorder: outline,
+       focusedBorder: outline.copyWith(
+-        borderSide: BorderSide(color: p.primaryBright, width: 1.8),
++        borderSide: BorderSide(color: p.primaryBright, width: 1.6),
+       ),
+       errorBorder: outline.copyWith(borderSide: BorderSide(color: p.error)),
+       focusedErrorBorder: outline.copyWith(
+@@ -138,7 +138,7 @@
+         minimumSize: const Size(48, 54),
+         elevation: 0,
+         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
++        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+         textStyle: const TextStyle(
+           fontFamily: AppTypography.arabicFamily,
+           fontFamilyFallback: AppTypography.fallbackFamilies,
+@@ -151,10 +151,10 @@
+       style: OutlinedButton.styleFrom(
+         foregroundColor: p.primaryBright,
+         minimumSize: const Size(48, 52),
+-        side: BorderSide(color: p.line),
+-        backgroundColor: p.surface,
++        side: BorderSide(color: p.primaryBright.withValues(alpha: .24)),
++        backgroundColor: p.primarySoft.withValues(alpha: .32),
+         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
++        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+         textStyle: const TextStyle(
+           fontFamily: AppTypography.arabicFamily,
+           fontFamilyFallback: AppTypography.fallbackFamilies,
+--- original/lib/features/focus/presentation/widgets/focus_ring_painter.dart
++++ updated/lib/features/focus/presentation/widgets/focus_ring_painter.dart
+@@ -1,7 +1,9 @@
++import 'dart:math' as math;
++
++import 'package:flutter/material.dart';
+ import 'package:vimo/core/theme/app_colors.dart';
+-import 'dart:math' as math;
+-import 'package:flutter/material.dart';
+ 
++/// Decorative progress only. Duration is always entered in the numeric fields.
+ class FocusRingPainter extends CustomPainter {
+   const FocusRingPainter({
+     required this.progress,
+@@ -16,54 +18,80 @@
+   @override
+   void paint(Canvas canvas, Size size) {
+     final center = size.center(Offset.zero);
+-    final radius = size.shortestSide / 2 - 22;
++    final radius = size.shortestSide / 2 - 19;
+     final rect = Rect.fromCircle(center: center, radius: radius);
+-    final tick = Paint()
+-      ..color = track
+-      ..strokeCap = StrokeCap.round;
+-    for (int i = 0; i < 60; i++) {
++    final value = progress.clamp(0.0, 1.0);
++
++    // A soft, bounded halo keeps the center calm and the digits legible.
++    canvas.drawCircle(
++      center,
++      radius - 9,
++      Paint()
++        ..shader = RadialGradient(
++          colors: [
++            color.withValues(alpha: dark ? .10 : .045),
++            color.withValues(alpha: .015),
++          ],
++        ).createShader(rect),
++    );
++    final line = Paint()
++      ..style = PaintingStyle.stroke
++      ..strokeWidth = 1
++      ..color = color.withValues(alpha: dark ? .13 : .10);
++    canvas.drawCircle(center, radius - 16, line);
++
++    // Fine markers are deliberately subordinate to the continuous progress arc.
++    final marker = Paint()..strokeCap = StrokeCap.round;
++    for (var i = 0; i < 60; i++) {
+       final angle = i * math.pi / 30 - math.pi / 2;
+-      final length = i % 5 == 0 ? 7.0 : 3.5;
+-      tick.strokeWidth = i % 5 == 0 ? 1.7 : 1;
+       final a = Offset(math.cos(angle), math.sin(angle));
++      final major = i % 5 == 0;
++      marker
++        ..strokeWidth = major ? 1.8 : 1.1
++        ..color = i / 60 < value
++            ? color.withValues(alpha: major ? .65 : .28)
++            : track.withValues(alpha: major ? .8 : .55);
+       canvas.drawLine(
+-        center + a * (radius + 13),
+-        center + a * (radius + 13 + length),
+-        tick,
++        center + a * (radius + 11),
++        center + a * (radius + (major ? 17 : 14)),
++        marker,
+       );
+     }
+-    final paint = Paint()
++    final stroke = Paint()
+       ..style = PaintingStyle.stroke
+-      ..strokeWidth = 8
+-      ..color = track;
+-    canvas.drawCircle(center, radius, paint);
+-    if (progress <= 0) return;
+-    final sweep = math.pi * 2 * progress.clamp(0.0, 1.0);
+-    final glow = Paint()
+-      ..style = PaintingStyle.stroke
+-      ..strokeWidth = 16
++      ..strokeWidth = 9
+       ..strokeCap = StrokeCap.round
+-      ..color = color.withValues(alpha: dark ? .32 : .18)
+-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
+-    canvas.drawArc(rect, -math.pi / 2, sweep, false, glow);
+-    paint
+-      ..strokeWidth = 8
+-      ..strokeCap = StrokeCap.round
+-      ..shader = SweepGradient(
+-        startAngle: -math.pi / 2,
+-        endAngle: math.pi * 1.5,
+-        colors: [
+-          color.withValues(alpha: .55),
+-          color,
+-          Color.lerp(color, AppColors.white, .28)!,
+-        ],
+-        transform: const GradientRotation(-math.pi / 2),
+-      ).createShader(rect);
+-    canvas.drawArc(rect, -math.pi / 2, sweep, false, paint);
++      ..color = track.withValues(alpha: dark ? .65 : .7);
++    canvas.drawCircle(center, radius, stroke);
++    if (value <= 0) return;
++    final sweep = math.pi * 2 * value;
++    canvas.drawArc(
++      rect,
++      -math.pi / 2,
++      sweep,
++      false,
++      Paint()
++        ..style = PaintingStyle.stroke
++        ..strokeWidth = 17
++        ..strokeCap = StrokeCap.round
++        ..color = color.withValues(alpha: dark ? .24 : .12)
++        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
++    );
++    stroke.shader = SweepGradient(
++      colors: [
++        Color.lerp(color, const Color(0xFF6959C8), .5)!,
++        color,
++        Color.lerp(color, AppColors.white, .42)!,
++      ],
++      stops: const [0, .7, 1],
++      transform: const GradientRotation(-math.pi / 2),
++    ).createShader(rect);
++    canvas.drawArc(rect, -math.pi / 2, sweep, false, stroke);
+     final angle = -math.pi / 2 + sweep;
+     final tip = center + Offset(math.cos(angle), math.sin(angle)) * radius;
+-    canvas.drawCircle(tip, 5.5, Paint()..color = color);
+-    canvas.drawCircle(tip, 2.2, Paint()..color = AppColors.white);
++    canvas.drawCircle(tip, 8, Paint()..color = color.withValues(alpha: .17));
++    canvas.drawCircle(tip, 4.5, Paint()..color = color);
++    canvas.drawCircle(tip, 2.1, Paint()..color = AppColors.white);
+   }
+ 
+   @override
+--- original/lib/features/focus/presentation/widgets/focus_session_actions.dart
++++ updated/lib/features/focus/presentation/widgets/focus_session_actions.dart
+@@ -1,4 +1,5 @@
+ import 'package:flutter/material.dart';
++import 'package:vimo/core/theme/app_theme.dart';
+ import 'package:vimo/core/domain/entities/robot_models.dart';
+ import 'package:vimo/core/presentation/components/pro_components.dart';
+ 
+@@ -18,18 +19,22 @@
+   final VoidCallback onConnect;
+   @override
+   Widget build(BuildContext context) => ProSurface(
++    radius: 28,
+     child: Column(
+       crossAxisAlignment: CrossAxisAlignment.stretch,
+       children: [
+         const SectionLabel(
+           'إدارة الجلسة',
+           subtitle: 'تحكّم بإيقاعك وأكمل عندما تكون جاهزًا.',
++          action: IconBadge(Icons.tune_rounded, size: 40),
+         ),
++        Divider(height: 1, color: context.vimo.line),
++        const SizedBox(height: 20),
+         ProButton(
+           label: focus.status == 'paused' ? 'متابعة الجلسة' : 'إيقاف مؤقت',
+           icon: focus.status == 'paused'
+-              ? Icons.play_arrow_outlined
+-              : Icons.pause_outlined,
++              ? Icons.play_arrow_rounded
++              : Icons.pause_rounded,
+           busy: busy,
+           onPressed: !connected || busy || focus.status == 'waiting_clock'
+               ? null
+@@ -38,7 +43,7 @@
+         const SizedBox(height: 12),
+         ProButton(
+           label: 'إنهاء الجلسة',
+-          icon: Icons.stop_outlined,
++          icon: Icons.stop_rounded,
+           secondary: true,
+           onPressed: !connected || busy ? null : onCancel,
+         ),
+--- original/lib/features/focus/presentation/widgets/focus_session_form.dart
++++ updated/lib/features/focus/presentation/widgets/focus_session_form.dart
+@@ -42,6 +42,8 @@
+ 
+   @override
+   Widget build(BuildContext context) => ProSurface(
++    radius: 28,
++    padding: const EdgeInsets.all(20),
+     child: Form(
+       key: _form,
+       child: Column(
+@@ -50,6 +52,7 @@
+           SectionLabel(
+             widget.completed ? 'جلسة جديدة' : 'جهّز جلستك',
+             subtitle: 'مهمة واحدة، ووقت مخصص لها.',
++            action: const IconBadge(Icons.tune_rounded, size: 40),
+           ),
+           TextFormField(
+             key: const ValueKey('focus-title'),
+@@ -62,13 +65,34 @@
+               labelText: 'ما الذي تريد إنجازه؟',
+               hintText: 'مثلًا: مراجعة الفصل الأول',
+               counterText: '',
+-              prefixIcon: Icon(Icons.edit_note_outlined),
++              prefixIcon: Icon(Icons.edit_note_rounded),
+             ),
+             validator: (value) => (value ?? '').trim().runes.length > 40
+                 ? 'استخدم 40 حرفًا كحد أقصى'
+                 : null,
+           ),
+-          const SizedBox(height: 18),
++          const SizedBox(height: 20),
++          Row(
++            children: [
++              Icon(
++                Icons.keyboard_alt_outlined,
++                size: 16,
++                color: context.vimo.primaryBright,
++              ),
++              const SizedBox(width: 7),
++              Expanded(
++                child: Text(
++                  'المدة بالدقائق',
++                  style: TextStyle(
++                    color: context.vimo.muted,
++                    fontSize: 12,
++                    fontWeight: FontWeight.w600,
++                  ),
++                ),
++              ),
++            ],
++          ),
++          const SizedBox(height: 15),
+           LayoutBuilder(
+             builder: (context, bounds) {
+               final fields = <Widget>[
+@@ -122,8 +146,8 @@
+           ProButton(
+             label: widget.connected ? 'ابدأ التركيز' : 'اربط فيمو للبدء',
+             icon: widget.connected
+-                ? Icons.play_arrow_outlined
+-                : Icons.link_outlined,
++                ? Icons.play_arrow_rounded
++                : Icons.link_rounded,
+             busy: widget.busy,
+             onPressed: widget.busy
+                 ? null
+--- original/lib/features/focus/presentation/widgets/focus_timer_card.dart
++++ updated/lib/features/focus/presentation/widgets/focus_timer_card.dart
+@@ -1,4 +1,5 @@
+ import 'dart:math' as math;
++
+ import 'package:flutter/material.dart';
+ import 'package:vimo/core/theme/app_theme.dart';
+ import 'package:vimo/core/utils.dart';
+@@ -50,52 +51,67 @@
+         : p.primaryBright;
+     return ProSurface(
+       accent: true,
+-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
++      radius: 30,
++      gradient: LinearGradient(
++        begin: Alignment.topRight,
++        end: Alignment.bottomLeft,
++        colors: [
++          Color.alphaBlend(
++            p.primary.withValues(alpha: p.isDark ? .17 : .07),
++            p.surface,
++          ),
++          p.surface,
++        ],
++      ),
++      padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
+       child: Column(
+         children: [
+-          Container(
+-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+-            decoration: BoxDecoration(
+-              color: p.surface,
+-              borderRadius: BorderRadius.circular(30),
+-              border: Border.all(color: p.line),
+-            ),
+-            child: Row(
+-              mainAxisSize: MainAxisSize.min,
+-              children: [
+-                Icon(
+-                  completed
+-                      ? Icons.task_alt_outlined
+-                      : paused
+-                      ? Icons.pause_circle_outline
+-                      : Icons.center_focus_strong_outlined,
+-                  color: ringColor,
+-                  size: 17,
+-                ),
+-                const SizedBox(width: 7),
+-                Flexible(
+-                  child: Text(
++          Align(
++            alignment: AlignmentDirectional.centerStart,
++            child: Container(
++              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
++              decoration: BoxDecoration(
++                color: ringColor.withValues(alpha: p.isDark ? .10 : .07),
++                borderRadius: BorderRadius.circular(30),
++                border: Border.all(color: ringColor.withValues(alpha: .18)),
++              ),
++              child: Row(
++                mainAxisSize: MainAxisSize.min,
++                children: [
++                  Icon(
+                     completed
+-                        ? 'جلسة مكتملة'
++                        ? Icons.task_alt_rounded
+                         : paused
+-                        ? 'متوقفة مؤقتًا'
+-                        : inBreak
+-                        ? 'وقت الاستراحة'
+-                        : 'مساحتك للتركيز',
+-                    style: TextStyle(
+-                      color: p.ink,
+-                      fontWeight: FontWeight.w700,
+-                      fontSize: 12,
++                        ? Icons.pause_circle_outline_rounded
++                        : Icons.center_focus_strong_rounded,
++                    color: ringColor,
++                    size: 16,
++                  ),
++                  const SizedBox(width: 7),
++                  Flexible(
++                    child: Text(
++                      completed
++                          ? 'جلسة مكتملة'
++                          : paused
++                          ? 'متوقفة مؤقتًا'
++                          : inBreak
++                          ? 'وقت الاستراحة'
++                          : 'مساحتك للتركيز',
++                      style: TextStyle(
++                        color: ringColor,
++                        fontWeight: FontWeight.w700,
++                        fontSize: 11,
++                      ),
+                     ),
+                   ),
+-                ),
+-              ],
++                ],
++              ),
+             ),
+           ),
+-          const SizedBox(height: 22),
++          const SizedBox(height: 15),
+           LayoutBuilder(
+             builder: (context, bounds) {
+-              final side = math.min(286.0, bounds.maxWidth);
++              final side = math.min(264.0, bounds.maxWidth);
+               return Semantics(
+                 label: inBreak
+                     ? 'الوقت المتبقي للاستراحة'
+@@ -111,31 +127,40 @@
+                           ? Duration.zero
+                           : const Duration(milliseconds: 700),
+                       curve: Curves.easeOutCubic,
+-                      builder: (context, value, child) => CustomPaint(
+-                        painter: FocusRingPainter(
+-                          progress: value,
+-                          color: ringColor,
+-                          track: p.line,
+-                          dark: p.isDark,
++                      builder: (context, value, child) => RepaintBoundary(
++                        child: CustomPaint(
++                          painter: FocusRingPainter(
++                            progress: value,
++                            color: ringColor,
++                            track: p.line,
++                            dark: p.isDark,
++                          ),
++                          child: child,
+                         ),
+-                        child: child,
+                       ),
+                       child: Padding(
+-                        padding: EdgeInsets.all(side * .19),
++                        padding: EdgeInsets.all(side * .17),
+                         child: FittedBox(
+                           fit: BoxFit.scaleDown,
+                           child: SizedBox(
+-                            width: side * .62,
++                            width: side * .66,
+                             child: Column(
+                               mainAxisSize: MainAxisSize.min,
+                               mainAxisAlignment: MainAxisAlignment.center,
+                               children: [
+-                                Icon(
+-                                  inBreak
+-                                      ? Icons.free_breakfast_outlined
+-                                      : Icons.timer_outlined,
+-                                  color: ringColor,
+-                                  size: 25,
++                                Container(
++                                  padding: const EdgeInsets.all(8),
++                                  decoration: BoxDecoration(
++                                    color: ringColor.withValues(alpha: .09),
++                                    shape: BoxShape.circle,
++                                  ),
++                                  child: Icon(
++                                    inBreak
++                                        ? Icons.free_breakfast_outlined
++                                        : Icons.hourglass_bottom_rounded,
++                                    color: ringColor,
++                                    size: 19,
++                                  ),
+                                 ),
+                                 const SizedBox(height: 12),
+                                 FittedBox(
+@@ -145,10 +170,12 @@
+                                     child: Text(
+                                       displayTime,
+                                       style: TextStyle(
++                                        fontFamily: AppTypography.latinFamily,
+                                         color: p.ink,
+-                                        fontSize: 54,
+-                                        fontWeight: FontWeight.w800,
+-                                        letterSpacing: -1.6,
++                                        fontSize: 53,
++                                        height: 1.15,
++                                        fontWeight: FontWeight.w700,
++                                        letterSpacing: -2,
+                                         fontFeatures: const [
+                                           FontFeature.tabularFigures(),
+                                         ],
+@@ -156,13 +183,13 @@
+                                     ),
+                                   ),
+                                 ),
+-                                const SizedBox(height: 5),
++                                const SizedBox(height: 9),
+                                 Text(
+                                   inBreak ? 'دقائق استراحة' : 'دقائق تركيز',
+                                   textAlign: TextAlign.center,
+                                   style: TextStyle(
+                                     color: p.muted,
+-                                    fontSize: 12,
++                                    fontSize: 11,
+                                   ),
+                                 ),
+                               ],
+@@ -176,7 +203,7 @@
+               );
+             },
+           ),
+-          const SizedBox(height: 20),
++          const SizedBox(height: 15),
+           Text(
+             status,
+             textAlign: TextAlign.center,
+@@ -195,10 +222,11 @@
+               style: TextStyle(color: p.muted, height: 1.6),
+             ),
+           ],
+-          const SizedBox(height: 10),
++          const SizedBox(height: 8),
+           Text(
+             f.active ? 'المؤقّت يعمل على فيمو' : 'اضبط المدة، ثم ابدأ مع فيمو',
+-            style: TextStyle(color: p.muted, fontSize: 12),
++            textAlign: TextAlign.center,
++            style: TextStyle(color: p.muted, fontSize: 11, height: 1.6),
+           ),
+         ],
+       ),
+--- original/lib/features/home/presentation/screens/home_screen.dart
++++ updated/lib/features/home/presentation/screens/home_screen.dart
+@@ -42,8 +42,6 @@
+           'يومك، بتركيز أكثر.',
+           subtitle: 'فيمو معك في كل خطوة.',
+         ),
+-        const ShopEntryCard(key: ValueKey('home-shop-entry')),
+-        const SizedBox(height: 18),
+         Reveal(
+           child: BlocSelector<HomeCubit, HomeSummary, HomeHeroData>(
+             selector: HomeHeroData.fromSummary,
+@@ -54,7 +52,7 @@
+             ),
+           ),
+         ),
+-        const SizedBox(height: 24),
++        const SizedBox(height: 20),
+         BlocSelector<HomeCubit, HomeSummary, HomeFocusData>(
+           selector: HomeFocusData.fromSummary,
+           builder: (context, data) =>
+@@ -76,7 +74,9 @@
+           delay: 110,
+           child: HomeQuickActions(onFocus: onFocus, onRoutines: onMessages),
+         ),
+-        const SizedBox(height: 12),
++        const SizedBox(height: 18),
++        const ShopEntryCard(key: ValueKey('home-shop-entry')),
++        const SizedBox(height: 14),
+         Reveal(
+           delay: 140,
+           child: BlocSelector<HomeCubit, HomeSummary, bool>(
+--- original/lib/features/home/presentation/widgets/achievement_panel.dart
++++ updated/lib/features/home/presentation/widgets/achievement_panel.dart
+@@ -63,16 +63,16 @@
+     ];
+     return Container(
+       key: const Key('achievement-gradient-border'),
+-      padding: const EdgeInsets.all(1.4),
++      padding: const EdgeInsets.all(1.2),
+       decoration: BoxDecoration(
+         borderRadius: BorderRadius.circular(28),
+         gradient: LinearGradient(
+           begin: Alignment.topRight,
+           end: Alignment.bottomLeft,
+           colors: [
+-            p.primaryBright.withValues(alpha: .7),
++            p.primaryBright.withValues(alpha: .82),
+             p.line,
+-            p.primaryBright.withValues(alpha: .23),
++            p.primaryBright.withValues(alpha: .32),
+             p.line,
+           ],
+           stops: const [0, .45, .8, 1],
+@@ -86,9 +86,13 @@
+         ],
+       ),
+       child: Container(
+-        padding: const EdgeInsets.all(20),
++        padding: const EdgeInsets.all(18),
+         decoration: BoxDecoration(
+-          color: p.surface,
++          gradient: LinearGradient(
++            begin: Alignment.topRight,
++            end: Alignment.bottomLeft,
++            colors: [Color.lerp(p.surface, p.primarySoft, .22)!, p.surface],
++          ),
+           borderRadius: BorderRadius.circular(26.6),
+         ),
+         child: Column(
+@@ -96,7 +100,7 @@
+           children: [
+             Row(
+               children: [
+-                IconBadge(Icons.insights_outlined, size: 40),
++                IconBadge(Icons.auto_graph_rounded, size: 40),
+                 const SizedBox(width: 11),
+                 const Expanded(
+                   child: Text(
+@@ -202,16 +206,20 @@
+       ),
+     );
+     return Container(
+-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
++      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
+       decoration: BoxDecoration(
+-        color: p.surfaceAlt.withValues(alpha: .65),
++        gradient: LinearGradient(
++          begin: Alignment.topCenter,
++          end: Alignment.bottomCenter,
++          colors: [p.surfaceAlt.withValues(alpha: .8), p.surface],
++        ),
+         borderRadius: BorderRadius.circular(19),
+-        border: Border.all(color: p.line.withValues(alpha: .7)),
++        border: Border.all(color: p.primaryBright.withValues(alpha: .16)),
+       ),
+       child: horizontal
+           ? Row(
+               children: [
+-                Icon(icon, size: 21, color: p.primaryBright),
++                IconBadge(icon, size: 30),
+                 const SizedBox(width: 10),
+                 Expanded(
+                   child: Text(
+@@ -227,8 +235,8 @@
+             )
+           : Column(
+               children: [
+-                Icon(icon, size: 21, color: p.primaryBright),
+-                const SizedBox(height: 12),
++                IconBadge(icon, size: 32),
++                const SizedBox(height: 10),
+                 FittedBox(fit: BoxFit.scaleDown, child: number),
+                 const SizedBox(height: 5),
+                 Text(
+--- original/lib/features/home/presentation/widgets/home_hero_card.dart
++++ updated/lib/features/home/presentation/widgets/home_hero_card.dart
+@@ -20,7 +20,8 @@
+     final p = context.vimo;
+     return ProSurface(
+       accent: true,
+-      padding: const EdgeInsets.all(22),
++      radius: 30,
++      padding: const EdgeInsets.all(20),
+       gradient: LinearGradient(
+         begin: Alignment.topRight,
+         end: Alignment.bottomLeft,
+@@ -31,22 +32,40 @@
+       child: LayoutBuilder(
+         builder: (context, constraints) {
+           final compact =
+-              constraints.maxWidth < 310 ||
++              constraints.maxWidth < 275 ||
+               MediaQuery.textScalerOf(context).scale(14) > 22;
+           final copy = Column(
+             crossAxisAlignment: CrossAxisAlignment.start,
+             children: [
+-              Text(
+-                'رفيقك اليومي',
+-                style: AppTypography.caption.copyWith(
+-                  color: p.primaryBright,
+-                  fontWeight: FontWeight.w700,
++              Container(
++                padding: const EdgeInsets.symmetric(
++                  horizontal: 10,
++                  vertical: 5,
++                ),
++                decoration: BoxDecoration(
++                  color: p.primaryBright.withValues(alpha: .1),
++                  border: Border.all(
++                    color: p.primaryBright.withValues(alpha: .2),
++                  ),
++                  borderRadius: BorderRadius.circular(10),
++                ),
++                child: Text(
++                  'رفيقك اليومي',
++                  style: AppTypography.caption.copyWith(
++                    color: p.primaryBright,
++                    fontWeight: FontWeight.w700,
++                    fontSize: 10,
++                  ),
+                 ),
+               ),
+               const SizedBox(height: 8),
+               Text(
+                 'خطوة الآن،\nفرق في يومك.',
+-                style: AppTypography.title.copyWith(fontSize: 27),
++                style: AppTypography.title.copyWith(
++                  fontSize: 25,
++                  color: p.ink,
++                  height: 1.6,
++                ),
+               ),
+               const SizedBox(height: 8),
+               Text(
+@@ -60,10 +79,33 @@
+               ),
+             ],
+           );
+-          final robot = RobotAvatar(
+-            height: compact ? 158 : 175,
+-            personality: data.personality,
+-            sleeping: data.sleeping,
++          final robot = Stack(
++            alignment: Alignment.center,
++            children: [
++              ExcludeSemantics(
++                child: Container(
++                  width: compact ? 165 : 155,
++                  height: compact ? 165 : 155,
++                  decoration: BoxDecoration(
++                    shape: BoxShape.circle,
++                    gradient: RadialGradient(
++                      colors: [
++                        p.primaryBright.withValues(alpha: p.isDark ? .18 : .14),
++                        p.primaryBright.withValues(alpha: .02),
++                      ],
++                    ),
++                    border: Border.all(
++                      color: p.primaryBright.withValues(alpha: .12),
++                    ),
++                  ),
++                ),
++              ),
++              RobotAvatar(
++                height: compact ? 158 : 175,
++                personality: data.personality,
++                sleeping: data.sleeping,
++              ),
++            ],
+           );
+           return Column(
+             crossAxisAlignment: CrossAxisAlignment.stretch,
+@@ -78,7 +120,7 @@
+                     Expanded(flex: 4, child: robot),
+                   ],
+                 ),
+-              const SizedBox(height: 18),
++              const SizedBox(height: 16),
+               ProButton(
+                 label: data.connected ? 'ابدأ جلسة تركيز' : 'ربط فيمو',
+                 icon: data.connected
+--- original/lib/features/home/presentation/widgets/home_quick_actions.dart
++++ updated/lib/features/home/presentation/widgets/home_quick_actions.dart
+@@ -1,6 +1,7 @@
+ import 'package:flutter/material.dart';
+ 
+-import 'package:vimo/core/presentation/widgets.dart';
++import 'package:vimo/core/presentation/components/pro_components.dart';
++import 'package:vimo/core/theme/app_theme.dart';
+ 
+ class HomeQuickActions extends StatelessWidget {
+   const HomeQuickActions({
+@@ -14,32 +15,102 @@
+   Widget build(BuildContext context) => LayoutBuilder(
+     builder: (context, constraints) {
+       final actions = [
+-        ClayAction(
++        _QuickAction(
+           title: 'جلسة تركيز',
+           subtitle: 'حدد وقتًا لهدف واحد.',
+           icon: Icons.center_focus_strong_outlined,
+           onTap: onFocus,
+         ),
+-        ClayAction(
++        _QuickAction(
+           title: 'رتّب روتينك',
+           subtitle: 'مواعيدك اليومية في مكان واحد.',
+           icon: Icons.calendar_month_outlined,
+           onTap: onRoutines,
++          cool: true,
+         ),
+       ];
+-      return constraints.maxWidth >= 620 &&
+-              MediaQuery.textScalerOf(context).scale(14) < 22
+-          ? Row(
+-              crossAxisAlignment: CrossAxisAlignment.start,
+-              children: [
+-                Expanded(child: actions[0]),
+-                const SizedBox(width: 14),
+-                Expanded(child: actions[1]),
+-              ],
+-            )
+-          : Column(
+-              children: [actions[0], const SizedBox(height: 12), actions[1]],
+-            );
++      final stacked =
++          constraints.maxWidth < 295 ||
++          MediaQuery.textScalerOf(context).scale(14) > 22;
++      if (stacked) {
++        return Column(
++          children: [actions[0], const SizedBox(height: 12), actions[1]],
++        );
++      }
++      return IntrinsicHeight(
++        child: Row(
++          crossAxisAlignment: CrossAxisAlignment.stretch,
++          children: [
++            Expanded(child: actions[0]),
++            const SizedBox(width: 12),
++            Expanded(child: actions[1]),
++          ],
++        ),
++      );
+     },
+   );
+ }
++
++/// The two existing shortcuts, presented as a compact responsive tile pair.
++class _QuickAction extends StatelessWidget {
++  const _QuickAction({
++    required this.title,
++    required this.subtitle,
++    required this.icon,
++    required this.onTap,
++    this.cool = false,
++  });
++  final String title, subtitle;
++  final IconData icon;
++  final VoidCallback onTap;
++  final bool cool;
++
++  @override
++  Widget build(BuildContext context) {
++    final p = context.vimo;
++    final accent = cool
++        ? (p.isDark ? AppColors.accentCool : p.success)
++        : p.primaryBright;
++    return PressableTile(
++      onTap: onTap,
++      radius: 24,
++      border: BorderSide(color: accent.withValues(alpha: p.isDark ? .25 : .2)),
++      child: Ink(
++        decoration: BoxDecoration(
++          gradient: LinearGradient(
++            begin: Alignment.topRight,
++            end: Alignment.bottomLeft,
++            colors: [accent.withValues(alpha: .09), p.surface],
++          ),
++        ),
++        padding: const EdgeInsets.all(17),
++        child: Column(
++          crossAxisAlignment: CrossAxisAlignment.start,
++          children: [
++            Row(
++              children: [
++                IconBadge(icon, color: accent, size: 42),
++                const Spacer(),
++                Icon(Icons.arrow_outward_rounded, size: 17, color: accent),
++              ],
++            ),
++            const SizedBox(height: 18),
++            Text(
++              title,
++              style: TextStyle(
++                color: p.ink,
++                fontWeight: FontWeight.w700,
++                fontSize: 14,
++              ),
++            ),
++            const SizedBox(height: 5),
++            Text(
++              subtitle,
++              style: TextStyle(color: p.muted, fontSize: 10.5, height: 1.8),
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
+--- original/lib/features/robot/presentation/screens/robot_screen.dart
++++ updated/lib/features/robot/presentation/screens/robot_screen.dart
+@@ -99,14 +99,14 @@
+             'روبوتي',
+             subtitle: 'شخصية قريبة منك، ولمسة تجعلها تعبّر.',
+           ),
+-          const ShopEntryCard(key: ValueKey('shop-entry')),
+-          const SizedBox(height: 16),
+           RobotPreviewCard(
+             personality: c.profile.personality,
+             connected: c.connected,
+             selected: selected,
+             onConnect: widget.onConnect,
+           ),
++          const SizedBox(height: 16),
++          const ShopEntryCard(key: ValueKey('shop-entry')),
+           const SizedBox(height: 16),
+           if (c.profileDirty) ...[
+             const SizedBox(height: 16),
+@@ -116,9 +116,10 @@
+             ),
+           ],
+           const SizedBox(height: 25),
+-          SectionLabel(
+-            'التعبيرات',
++          _RobotSectionHeader(
++            title: 'التعبيرات',
+             subtitle: '${expressions.length} تعبيرًا متاحًا لهذه النسخة',
++            icon: Icons.face_retouching_natural_outlined,
+           ),
+           if (c.snapshot != null && (c.snapshot?.faceAnimationCount ?? 0) < 15)
+             const Notice(
+@@ -166,9 +167,10 @@
+               ),
+             ),
+           const SizedBox(height: 28),
+-          const SectionLabel(
+-            'الصوت والشاشة',
++          const _RobotSectionHeader(
++            title: 'الصوت والشاشة',
+             subtitle: 'تحكّم سريع بإعدادات فيمو.',
++            icon: Icons.tune_rounded,
+           ),
+           Reveal(
+             delay: 80,
+@@ -267,12 +269,14 @@
+           ),
+           const SizedBox(height: 16),
+           ProSurface(
++            accent: true,
+             child: Column(
+               crossAxisAlignment: CrossAxisAlignment.stretch,
+               children: [
+-                const SectionLabel(
+-                  'رسالة لشاشة فيمو',
++                const _RobotSectionHeader(
++                  title: 'رسالة لشاشة فيمو',
+                   subtitle: 'أرسل عبارة قصيرة ليعرضها الروبوت.',
++                  icon: Icons.chat_bubble_outline_rounded,
+                 ),
+                 ProButton(
+                   label: 'كتابة رسالة',
+@@ -324,3 +328,48 @@
+     },
+   );
+ }
++
++class _RobotSectionHeader extends StatelessWidget {
++  const _RobotSectionHeader({
++    required this.title,
++    required this.subtitle,
++    required this.icon,
++  });
++  final String title;
++  final String subtitle;
++  final IconData icon;
++
++  @override
++  Widget build(BuildContext context) {
++    final p = context.vimo;
++    return Padding(
++      padding: const EdgeInsets.only(bottom: 16),
++      child: Row(
++        children: [
++          IconBadge(icon, size: 40),
++          const SizedBox(width: 12),
++          Expanded(
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.start,
++              children: [
++                Text(
++                  title,
++                  style: TextStyle(
++                    color: p.ink,
++                    fontSize: 17,
++                    fontWeight: FontWeight.w800,
++                  ),
++                ),
++                const SizedBox(height: 3),
++                Text(
++                  subtitle,
++                  style: TextStyle(color: p.muted, fontSize: 11, height: 1.7),
++                ),
++              ],
++            ),
++          ),
++        ],
++      ),
++    );
++  }
++}
+--- original/lib/features/robot/presentation/widgets/robot_expression_picker.dart
++++ updated/lib/features/robot/presentation/widgets/robot_expression_picker.dart
+@@ -79,18 +79,30 @@
+               ? Duration.zero
+               : const Duration(milliseconds: 240),
+           decoration: BoxDecoration(
+-            color: selected ? p.primarySoft : p.surface,
+-            borderRadius: BorderRadius.circular(21),
++            gradient: LinearGradient(
++              begin: Alignment.topRight,
++              end: Alignment.bottomLeft,
++              colors: selected
++                  ? [
++                      Color.lerp(p.surface, p.primary, p.isDark ? .42 : .12)!,
++                      p.primarySoft,
++                    ]
++                  : [p.surfaceAlt, p.surface],
++            ),
++            borderRadius: BorderRadius.circular(22),
+             border: Border.all(
+-              color: selected ? p.primaryBright : p.line,
+-              width: selected ? 1.6 : 1,
++              color: selected
++                  ? p.primaryBright.withValues(alpha: .8)
++                  : p.line.withValues(alpha: .8),
++              width: selected ? 1.4 : 1,
+             ),
+             boxShadow: selected
+                 ? [
+                     BoxShadow(
+-                      color: p.primary.withValues(alpha: .12),
+-                      blurRadius: 18,
+-                      offset: const Offset(0, 5),
++                      color: p.primary.withValues(alpha: p.isDark ? .2 : .1),
++                      blurRadius: 20,
++                      offset: const Offset(0, 7),
++                      spreadRadius: -4,
+                     ),
+                   ]
+                 : const [],
+@@ -98,12 +110,12 @@
+           child: Material(
+             color: AppColors.transparent,
+             child: InkWell(
+-              borderRadius: BorderRadius.circular(21),
++              borderRadius: BorderRadius.circular(22),
+               onTap: onTap,
+               child: Padding(
+                 padding: const EdgeInsets.symmetric(
+                   horizontal: 8,
+-                  vertical: 14,
++                  vertical: 15,
+                 ),
+                 child: Column(
+                   children: [
+@@ -114,7 +126,20 @@
+                         decoration: BoxDecoration(
+                           color: AppColors.expressionSurface,
+                           borderRadius: BorderRadius.circular(14),
+-                          border: Border.all(color: AppColors.expressionBorder),
++                          border: Border.all(
++                            color: selected
++                                ? p.primaryBright.withValues(alpha: .46)
++                                : AppColors.expressionBorder,
++                          ),
++                          boxShadow: selected
++                              ? [
++                                  BoxShadow(
++                                    color: p.primary.withValues(alpha: .16),
++                                    blurRadius: 16,
++                                    spreadRadius: -4,
++                                  ),
++                                ]
++                              : const [],
+                         ),
+                         child: CustomPaint(
+                           painter: _FacePainter(
+@@ -128,7 +153,7 @@
+                         ),
+                       ),
+                     ),
+-                    const SizedBox(height: 10),
++                    const SizedBox(height: 11),
+                     Text(
+                       expression.label,
+                       textAlign: TextAlign.center,
+@@ -136,6 +161,20 @@
+                         color: selected ? p.primaryBright : p.ink,
+                         fontSize: 12,
+                         fontWeight: FontWeight.w700,
++                      ),
++                    ),
++                    const SizedBox(height: 8),
++                    AnimatedContainer(
++                      duration: MediaQuery.disableAnimationsOf(context)
++                          ? Duration.zero
++                          : const Duration(milliseconds: 240),
++                      height: 3,
++                      width: selected ? 22 : 10,
++                      decoration: BoxDecoration(
++                        color: selected
++                            ? p.primaryBright
++                            : p.line.withValues(alpha: .6),
++                        borderRadius: BorderRadius.circular(3),
+                       ),
+                     ),
+                   ],
+--- original/lib/features/robot/presentation/widgets/robot_message_dialog.dart
++++ updated/lib/features/robot/presentation/widgets/robot_message_dialog.dart
+@@ -1,6 +1,7 @@
+ import 'package:flutter/material.dart';
+ import 'package:flutter_bloc/flutter_bloc.dart';
+ import 'package:vimo/core/presentation/components/pro_components.dart';
++import 'package:vimo/core/theme/app_theme.dart';
+ import 'package:vimo/features/robot/presentation/manager/robot_cubit.dart';
+ 
+ class RobotMessageDialog extends StatefulWidget {
+@@ -26,24 +27,54 @@
+     builder: (context, state) => PopScope(
+       canPop: !state.working,
+       child: AlertDialog(
+-        title: const Text('رسالة لشاشة فيمو'),
++        scrollable: true,
++        titlePadding: const EdgeInsets.fromLTRB(22, 24, 22, 12),
++        contentPadding: const EdgeInsets.fromLTRB(22, 0, 22, 12),
++        actionsPadding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
++        title: const Row(
++          children: [
++            IconBadge(Icons.chat_bubble_outline_rounded, size: 40),
++            SizedBox(width: 12),
++            Expanded(
++              child: Text(
++                'رسالة لشاشة فيمو',
++                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
++              ),
++            ),
++          ],
++        ),
+         content: SizedBox(
+           width: 420,
+           child: Form(
+             key: _form,
+-            child: TextFormField(
+-              controller: _input,
+-              enabled: !state.working,
+-              maxLength: 100,
+-              maxLines: 3,
+-              decoration: const InputDecoration(
+-                labelText: 'رسالتك',
+-                hintText: 'خطوة صغيرة، وإنجاز جديد',
+-                alignLabelWithHint: true,
+-              ),
+-              validator: (value) => value == null || value.trim().isEmpty
+-                  ? 'اكتب رسالتك أولًا.'
+-                  : null,
++            child: Column(
++              mainAxisSize: MainAxisSize.min,
++              crossAxisAlignment: CrossAxisAlignment.stretch,
++              children: [
++                Text(
++                  'أرسل عبارة قصيرة ليعرضها الروبوت.',
++                  style: TextStyle(
++                    color: context.vimo.muted,
++                    fontSize: 12,
++                    height: 1.8,
++                  ),
++                ),
++                const SizedBox(height: 20),
++                TextFormField(
++                  controller: _input,
++                  enabled: !state.working,
++                  maxLength: 100,
++                  maxLines: 3,
++                  decoration: const InputDecoration(
++                    labelText: 'رسالتك',
++                    hintText: 'خطوة صغيرة، وإنجاز جديد',
++                    alignLabelWithHint: true,
++                  ),
++                  validator: (value) => value == null || value.trim().isEmpty
++                      ? 'اكتب رسالتك أولًا.'
++                      : null,
++                ),
++              ],
+             ),
+           ),
+         ),
+--- original/lib/features/robot/presentation/widgets/robot_preview_card.dart
++++ updated/lib/features/robot/presentation/widgets/robot_preview_card.dart
+@@ -1,9 +1,13 @@
++import 'dart:math' as math;
++
+ import 'package:flutter/material.dart';
+ import 'package:vimo/core/theme/app_theme.dart';
+ import 'package:vimo/features/robot/domain/catalogs/expression_catalog.dart';
+ import 'package:vimo/core/presentation/components/pro_components.dart';
+ import 'package:vimo/core/presentation/widgets.dart';
+ 
++/// A display stage around the original avatar. The robot, expressions and
++/// connection action are intentionally the same as in the supplied app.
+ class RobotPreviewCard extends StatelessWidget {
+   const RobotPreviewCard({
+     super.key,
+@@ -16,6 +20,7 @@
+   final bool connected;
+   final RobotExpression selected;
+   final VoidCallback onConnect;
++
+   @override
+   Widget build(BuildContext context) {
+     final p = context.vimo;
+@@ -24,98 +29,72 @@
+         clipBehavior: Clip.antiAlias,
+         decoration: BoxDecoration(
+           gradient: LinearGradient(
+-            begin: Alignment.topLeft,
+-            end: Alignment.bottomRight,
+-            colors: p.isDark
+-                ? [
+-                    AppColors.robotPreviewDarkTop,
+-                    AppColors.robotPreviewDarkBottom,
+-                  ]
+-                : [
+-                    AppColors.robotPreviewLightTop,
+-                    AppColors.robotPreviewLightMiddle,
+-                    AppColors.previewLightBottom,
+-                  ],
++            begin: Alignment.topRight,
++            end: Alignment.bottomLeft,
++            colors: [
++              Color.lerp(p.surface, p.primary, p.isDark ? .24 : .09)!,
++              p.surface,
++            ],
+           ),
+           borderRadius: BorderRadius.circular(30),
+-          border: Border.all(color: p.primaryBright.withValues(alpha: .22)),
++          border: Border.all(
++            color: p.primaryBright.withValues(alpha: p.isDark ? .32 : .22),
++          ),
+           boxShadow: [
+             BoxShadow(
+-              color: p.shadow,
+-              blurRadius: 28,
++              color: p.primary.withValues(alpha: p.isDark ? .14 : .08),
++              blurRadius: 32,
+               offset: const Offset(0, 12),
++              spreadRadius: -7,
+             ),
+           ],
+         ),
+         child: Stack(
+           children: [
+-            PositionedDirectional(
+-              top: -50,
+-              end: -30,
+-              child: _Orbit(
+-                size: 230,
+-                color: p.primaryBright.withValues(alpha: .10),
++            Positioned.fill(
++              child: IgnorePointer(
++                child: RepaintBoundary(
++                  child: CustomPaint(
++                    painter: _DisplayStagePainter(
++                      accent: p.primaryBright,
++                      dark: p.isDark,
++                    ),
++                  ),
++                ),
+               ),
+             ),
+-            PositionedDirectional(
+-              bottom: 54,
+-              start: -80,
+-              child: _Orbit(
+-                size: 270,
+-                color: p.primaryBright.withValues(alpha: .08),
+-              ),
+-            ),
+             Padding(
+-              padding: const EdgeInsets.all(22),
++              padding: const EdgeInsets.fromLTRB(20, 21, 20, 18),
+               child: Column(
+                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                 children: [
+-                  Row(
+-                    crossAxisAlignment: CrossAxisAlignment.start,
+-                    children: [
+-                      Expanded(
+-                        child: Column(
+-                          crossAxisAlignment: CrossAxisAlignment.start,
+-                          children: [
+-                            Text(
+-                              'فيمو',
+-                              maxLines: 2,
+-                              overflow: TextOverflow.ellipsis,
+-                              style: const TextStyle(
+-                                fontSize: 24,
+-                                fontWeight: FontWeight.w800,
+-                              ),
+-                            ),
+-                            const SizedBox(height: 3),
+-                            Text(
+-                              'معاينة التعبير',
+-                              style: TextStyle(color: p.muted, fontSize: 12),
+-                            ),
+-                          ],
+-                        ),
+-                      ),
+-                      const SizedBox(width: 10),
+-                      StatusPill(online: connected, onTap: onConnect),
+-                    ],
+-                  ),
++                  _PreviewHeader(connected: connected, onConnect: onConnect),
+                   SizedBox(
+                     height: 222,
+                     child: Stack(
+                       alignment: Alignment.center,
+                       children: [
+                         Positioned(
+-                          bottom: 17,
++                          bottom: 13,
+                           child: Container(
+-                            width: 170,
++                            width: 180,
+                             height: 25,
+                             decoration: BoxDecoration(
+-                              color: p.primary.withValues(alpha: .12),
++                              gradient: RadialGradient(
++                                colors: [
++                                  p.primaryBright.withValues(alpha: .22),
++                                  p.primary.withValues(alpha: .03),
++                                ],
++                              ),
+                               borderRadius: BorderRadius.circular(100),
++                              border: Border.all(
++                                color: p.primaryBright.withValues(alpha: .18),
++                              ),
+                               boxShadow: [
+                                 BoxShadow(
+-                                  color: p.primary.withValues(alpha: .12),
++                                  color: p.primary.withValues(alpha: .16),
+                                   blurRadius: 24,
+-                                  spreadRadius: 9,
++                                  spreadRadius: 5,
+                                 ),
+                               ],
+                             ),
+@@ -133,26 +112,47 @@
+                       ],
+                     ),
+                   ),
+-                  AnimatedSwitcher(
+-                    duration: MediaQuery.disableAnimationsOf(context)
+-                        ? Duration.zero
+-                        : const Duration(milliseconds: 220),
+-                    child: Text(
+-                      selected.label,
+-                      key: ValueKey(selected.id),
+-                      textAlign: TextAlign.center,
+-                      style: TextStyle(
+-                        color: p.ink,
+-                        fontWeight: FontWeight.w700,
+-                        fontSize: 17,
++                  Container(
++                    padding: const EdgeInsets.symmetric(
++                      horizontal: 16,
++                      vertical: 12,
++                    ),
++                    decoration: BoxDecoration(
++                      color: p.surface.withValues(alpha: p.isDark ? .65 : .82),
++                      borderRadius: BorderRadius.circular(20),
++                      border: Border.all(
++                        color: p.primaryBright.withValues(alpha: .14),
+                       ),
+                     ),
+-                  ),
+-                  const SizedBox(height: 6),
+-                  Text(
+-                    'اختر تعبيرًا أدناه لمعاينته، ثم أرسله لفيمو.',
+-                    textAlign: TextAlign.center,
+-                    style: TextStyle(color: p.muted, height: 1.7, fontSize: 12),
++                    child: Column(
++                      children: [
++                        AnimatedSwitcher(
++                          duration: MediaQuery.disableAnimationsOf(context)
++                              ? Duration.zero
++                              : const Duration(milliseconds: 220),
++                          child: Text(
++                            selected.label,
++                            key: ValueKey(selected.id),
++                            textAlign: TextAlign.center,
++                            style: TextStyle(
++                              color: p.primaryBright,
++                              fontWeight: FontWeight.w700,
++                              fontSize: 16,
++                            ),
++                          ),
++                        ),
++                        const SizedBox(height: 4),
++                        Text(
++                          'اختر تعبيرًا أدناه لمعاينته، ثم أرسله لفيمو.',
++                          textAlign: TextAlign.center,
++                          style: TextStyle(
++                            color: p.muted,
++                            height: 1.7,
++                            fontSize: 11,
++                          ),
++                        ),
++                      ],
++                    ),
+                   ),
+                 ],
+               ),
+@@ -164,20 +164,127 @@
+   }
+ }
+ 
+-class _Orbit extends StatelessWidget {
+-  const _Orbit({required this.size, required this.color});
+-  final double size;
+-  final Color color;
+-
+-  @override
+-  Widget build(BuildContext context) => IgnorePointer(
+-    child: Container(
+-      width: size,
+-      height: size,
+-      decoration: BoxDecoration(
+-        shape: BoxShape.circle,
+-        border: Border.all(color: color, width: 1.5),
+-      ),
+-    ),
+-  );
++class _PreviewHeader extends StatelessWidget {
++  const _PreviewHeader({required this.connected, required this.onConnect});
++  final bool connected;
++  final VoidCallback onConnect;
++
++  @override
++  Widget build(BuildContext context) {
++    final p = context.vimo;
++    return LayoutBuilder(
++      builder: (context, constraints) {
++        final title = Column(
++          crossAxisAlignment: CrossAxisAlignment.start,
++          children: [
++            Text(
++              'فيمو',
++              maxLines: 2,
++              overflow: TextOverflow.ellipsis,
++              style: TextStyle(
++                color: p.ink,
++                fontSize: 27,
++                fontWeight: FontWeight.w800,
++                height: 1.4,
++              ),
++            ),
++            const SizedBox(height: 3),
++            Row(
++              children: [
++                Icon(
++                  Icons.visibility_outlined,
++                  size: 13,
++                  color: p.primaryBright,
++                ),
++                const SizedBox(width: 5),
++                Flexible(
++                  child: Text(
++                    'معاينة التعبير',
++                    style: TextStyle(color: p.muted, fontSize: 11),
++                  ),
++                ),
++              ],
++            ),
++          ],
++        );
++        final status = StatusPill(online: connected, onTap: onConnect);
++        if (constraints.maxWidth < 250 ||
++            MediaQuery.textScalerOf(context).scale(14) > 20) {
++          return Column(
++            crossAxisAlignment: CrossAxisAlignment.stretch,
++            children: [
++              title,
++              const SizedBox(height: 12),
++              Align(alignment: AlignmentDirectional.centerStart, child: status),
++            ],
++          );
++        }
++        return Row(
++          crossAxisAlignment: CrossAxisAlignment.start,
++          children: [
++            Expanded(child: title),
++            const SizedBox(width: 10),
++            status,
++          ],
++        );
++      },
++    );
++  }
+ }
++
++/// Static, decorative light and perspective lines. No animation ticker or
++/// network work is added to the existing robot preview.
++class _DisplayStagePainter extends CustomPainter {
++  const _DisplayStagePainter({required this.accent, required this.dark});
++  final Color accent;
++  final bool dark;
++
++  @override
++  void paint(Canvas canvas, Size size) {
++    final center = Offset(size.width * .5, size.height * .44);
++    final radius = math.min(size.width * .49, size.height * .48);
++    canvas.drawCircle(
++      center,
++      radius,
++      Paint()
++        ..shader = RadialGradient(
++          colors: [
++            accent.withValues(alpha: dark ? .12 : .08),
++            accent.withValues(alpha: 0),
++          ],
++        ).createShader(Rect.fromCircle(center: center, radius: radius)),
++    );
++    final outline = Paint()
++      ..color = accent.withValues(alpha: dark ? .12 : .10)
++      ..style = PaintingStyle.stroke
++      ..strokeWidth = .8;
++    for (final scale in [.73, .91]) {
++      canvas.drawArc(
++        Rect.fromCircle(center: center, radius: radius * scale),
++        math.pi * 1.05,
++        math.pi * 1.9,
++        false,
++        outline,
++      );
++    }
++    final floorY = size.height * .7;
++    final floorBottom = size.height * .8;
++    outline.color = accent.withValues(alpha: .055);
++    for (var i = 0; i <= 8; i++) {
++      final x = size.width * i / 8;
++      canvas.drawLine(
++        Offset(size.width * .5 + (x - size.width * .5) * .4, floorY),
++        Offset(x, floorBottom),
++        outline,
++      );
++    }
++    for (final t in [.0, .3, .65, 1.0]) {
++      final y = floorY + (floorBottom - floorY) * t;
++      canvas.drawLine(Offset(0, y), Offset(size.width, y), outline);
++    }
++  }
++
++  @override
++  bool shouldRepaint(covariant _DisplayStagePainter oldDelegate) =>
++      oldDelegate.accent != accent || oldDelegate.dark != dark;
++}
+--- original/lib/features/routines/presentation/widgets/routine_card.dart
++++ updated/lib/features/routines/presentation/widgets/routine_card.dart
+@@ -27,10 +27,29 @@
+           ? Duration.zero
+           : const Duration(milliseconds: 240),
+       decoration: BoxDecoration(
+-        color: r.enabled ? p.surface : p.surfaceAlt,
++        gradient: LinearGradient(
++          begin: Alignment.topRight,
++          end: Alignment.bottomLeft,
++          colors: r.enabled
++              ? [
++                  Color.alphaBlend(
++                    p.primary.withValues(alpha: p.isDark ? .08 : .025),
++                    p.surface,
++                  ),
++                  p.surface,
++                ]
++              : [p.surfaceAlt, p.surfaceAlt],
++        ),
++        boxShadow: [
++          BoxShadow(
++            color: p.shadow.withValues(alpha: p.isDark ? .10 : .035),
++            blurRadius: 20,
++            offset: const Offset(0, 8),
++          ),
++        ],
+         borderRadius: BorderRadius.circular(24),
+         border: Border.all(
+-          color: r.enabled ? p.primary.withValues(alpha: .20) : p.line,
++          color: r.enabled ? p.primaryBright.withValues(alpha: .22) : p.line,
+         ),
+       ),
+       padding: const EdgeInsets.all(18),
+@@ -100,7 +119,7 @@
+                 key: ValueKey('routine-edit-${r.id}'),
+                 tooltip: 'تعديل ${r.title}',
+                 onPressed: enabled ? onEdit : null,
+-                icon: const Icon(Icons.edit_outlined, size: 19),
++                icon: const Icon(Icons.edit_rounded, size: 19),
+               );
+               if (largeText) {
+                 return Column(
+--- original/lib/features/routines/presentation/widgets/routine_time_label.dart
++++ updated/lib/features/routines/presentation/widgets/routine_time_label.dart
+@@ -23,6 +23,7 @@
+                 time.clockLabel,
+                 style: TextStyle(
+                   color: enabled ? p.ink : p.muted,
++                  fontFamily: AppTypography.latinFamily,
+                   fontSize: 31,
+                   fontWeight: FontWeight.w800,
+                   letterSpacing: -.6,
+@@ -33,7 +34,10 @@
+                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                 decoration: BoxDecoration(
+                   color: p.primarySoft,
+-                  borderRadius: BorderRadius.circular(8),
++                  border: Border.all(
++                    color: p.primaryBright.withValues(alpha: .14),
++                  ),
++                  borderRadius: BorderRadius.circular(10),
+                 ),
+                 child: Text(
+                   time.periodLabel,
+--- original/lib/features/routines/presentation/widgets/routines_summary.dart
++++ updated/lib/features/routines/presentation/widgets/routines_summary.dart
+@@ -22,6 +22,18 @@
+         'UTC${offset.isNegative ? '−' : '+'}${offset.inMinutes.abs() ~/ 60}:${(offset.inMinutes.abs() % 60).toString().padLeft(2, '0')}';
+     return ProSurface(
+       accent: true,
++      radius: 28,
++      gradient: LinearGradient(
++        begin: Alignment.topRight,
++        end: Alignment.bottomLeft,
++        colors: [
++          Color.alphaBlend(
++            p.primary.withValues(alpha: p.isDark ? .17 : .07),
++            p.surface,
++          ),
++          p.surface,
++        ],
++      ),
+       child: Column(
+         crossAxisAlignment: CrossAxisAlignment.stretch,
+         children: [
+@@ -57,7 +69,7 @@
+             borderRadius: BorderRadius.circular(8),
+             child: LinearProgressIndicator(
+               value: (total / 6).clamp(0.0, 1.0).toDouble(),
+-              minHeight: 5,
++              minHeight: 6,
+               color: p.primaryBright,
+               backgroundColor: p.primary.withValues(alpha: .10),
+             ),
+@@ -90,7 +102,7 @@
+             curve: Curves.easeOutCubic,
+             child: ProButton(
+               label: total >= 6 ? 'اكتملت المواعيد الستة' : 'إضافة روتين',
+-              icon: Icons.add_outlined,
++              icon: Icons.add_rounded,
+               onPressed: busy || sheetOpen || total >= 6
+                   ? null
+                   : () async {
+--- original/lib/features/session/presentation/screens/vimo_app.dart
++++ updated/lib/features/session/presentation/screens/vimo_app.dart
+@@ -109,37 +109,58 @@
+         final wide = constraints.maxWidth >= 840;
+         return Scaffold(
+           appBar: VimoAppBar(onConnect: _connect),
+-          body: SafeArea(
+-            top: false,
+-            bottom: wide,
+-            child: Row(
+-              children: [
+-                if (wide)
+-                  NavigationRail(
+-                    selectedIndex: selected,
+-                    onDestinationSelected: _select,
+-                    labelType: NavigationRailLabelType.all,
+-                    groupAlignment: -.65,
+-                    destinations: [
+-                      for (final item in VimoNavigation.items)
+-                        NavigationRailDestination(
+-                          icon: Icon(item.icon),
+-                          label: Text(item.label),
+-                        ),
+-                    ],
++          body: DecoratedBox(
++            decoration: BoxDecoration(
++              gradient: LinearGradient(
++                begin: Alignment.topRight,
++                end: Alignment.bottomLeft,
++                stops: const [0, .48, 1],
++                colors: [
++                  Color.lerp(
++                    context.vimo.background,
++                    context.vimo.primarySoft,
++                    .2,
++                  )!,
++                  context.vimo.background,
++                  context.vimo.background,
++                ],
++              ),
++            ),
++            child: SafeArea(
++              top: false,
++              bottom: wide,
++              child: Row(
++                children: [
++                  if (wide)
++                    NavigationRail(
++                      selectedIndex: selected,
++                      onDestinationSelected: _select,
++                      labelType: NavigationRailLabelType.all,
++                      groupAlignment: -.65,
++                      destinations: [
++                        for (final item in VimoNavigation.items)
++                          NavigationRailDestination(
++                            icon: Icon(item.icon),
++                            label: Text(item.label),
++                          ),
++                      ],
++                    ),
++                  if (wide) VerticalDivider(width: 1, color: context.vimo.line),
++                  Expanded(
++                    key: const ValueKey('vimo-content'),
++                    child: IndexedStack(
++                      index: selected,
++                      children: [
++                        for (var i = 0; i < _screens.length; i++)
++                          TickerMode(
++                            enabled: i == selected,
++                            child: _screens[i],
++                          ),
++                      ],
++                    ),
+                   ),
+-                if (wide) VerticalDivider(width: 1, color: context.vimo.line),
+-                Expanded(
+-                  key: const ValueKey('vimo-content'),
+-                  child: IndexedStack(
+-                    index: selected,
+-                    children: [
+-                      for (var i = 0; i < _screens.length; i++)
+-                        TickerMode(enabled: i == selected, child: _screens[i]),
+-                    ],
+-                  ),
+-                ),
+-              ],
++                ],
++              ),
+             ),
+           ),
+           bottomNavigationBar: wide
+--- original/lib/features/session/presentation/widgets/vimo_app_bar.dart
++++ updated/lib/features/session/presentation/widgets/vimo_app_bar.dart
+@@ -20,6 +20,7 @@
+         builder: (context, state) {
+           final p = context.vimo;
+           return AppBar(
++            titleSpacing: 22,
+             title: Row(
+               mainAxisSize: MainAxisSize.min,
+               children: [
+@@ -46,6 +47,13 @@
+               IconButton(
+                 key: const Key('appearance-button'),
+                 tooltip: 'مظهر التطبيق',
++                style: IconButton.styleFrom(
++                  backgroundColor: p.surfaceAlt.withValues(alpha: .75),
++                  side: BorderSide(color: p.line),
++                  shape: RoundedRectangleBorder(
++                    borderRadius: BorderRadius.circular(15),
++                  ),
++                ),
+                 onPressed: () => showModalBottomSheet<void>(
+                   context: context,
+                   useSafeArea: true,
+--- original/lib/features/session/presentation/widgets/vimo_navigation.dart
++++ updated/lib/features/session/presentation/widgets/vimo_navigation.dart
+@@ -38,95 +38,113 @@
+           constraints: const BoxConstraints(maxWidth: 620),
+           child: Directionality(
+             textDirection: TextDirection.ltr,
+-            child: Column(
+-              mainAxisSize: MainAxisSize.min,
+-              children: [
+-                MoltenBottomNavigationBar(
+-                  key: const Key('vimo-molten-navigation'),
+-                  selectedIndex: order.indexOf(selectedIndex),
+-                  onTabChange: (physical) => onSelected(order[physical]),
+-                  barHeight: 58,
+-                  domeHeight: 18,
+-                  domeCircleSize: 50,
+-                  domeWidth: 86,
+-                  barColor: p.surface,
+-                  domeCircleColor: p.primary,
+-                  borderColor: p.line,
+-                  borderSize: 1,
+-                  borderRaduis: const BorderRadius.vertical(
+-                    top: Radius.circular(22),
++            child: DecoratedBox(
++              decoration: BoxDecoration(
++                borderRadius: BorderRadius.circular(24),
++                boxShadow: [
++                  BoxShadow(
++                    color: p.primary.withValues(alpha: p.isDark ? .14 : .08),
++                    blurRadius: 26,
++                    offset: const Offset(0, 6),
+                   ),
+-                  duration: reduced
+-                      ? Duration.zero
+-                      : const Duration(milliseconds: 380),
+-                  curve: Curves.easeOutCubic,
+-                  tabs: [
+-                    for (final index in order)
+-                      MoltenTab(
+-                        selectedColor: AppColors.white,
+-                        unselectedColor: p.muted,
+-                        icon: Semantics(
+-                          label: items[index].label,
+-                          selected: index == selectedIndex,
+-                          button: true,
+-                          child: Center(
+-                            child: Icon(items[index].icon, size: 23),
++                ],
++              ),
++              child: Column(
++                mainAxisSize: MainAxisSize.min,
++                children: [
++                  MoltenBottomNavigationBar(
++                    key: const Key('vimo-molten-navigation'),
++                    selectedIndex: order.indexOf(selectedIndex),
++                    onTabChange: (physical) => onSelected(order[physical]),
++                    barHeight: 58,
++                    domeHeight: 18,
++                    domeCircleSize: 50,
++                    domeWidth: 86,
++                    barColor: Color.lerp(p.surface, p.surfaceAlt, .35),
++                    domeCircleColor: p.primary,
++                    borderColor: p.primaryBright.withValues(alpha: .25),
++                    borderSize: 1,
++                    borderRaduis: const BorderRadius.vertical(
++                      top: Radius.circular(22),
++                    ),
++                    duration: reduced
++                        ? Duration.zero
++                        : const Duration(milliseconds: 380),
++                    curve: Curves.easeOutCubic,
++                    tabs: [
++                      for (final index in order)
++                        MoltenTab(
++                          selectedColor: AppColors.white,
++                          unselectedColor: p.muted,
++                          icon: Semantics(
++                            label: items[index].label,
++                            selected: index == selectedIndex,
++                            button: true,
++                            child: Center(
++                              child: Icon(items[index].icon, size: 23),
++                            ),
+                           ),
+                         ),
++                    ],
++                  ),
++                  Container(
++                    decoration: BoxDecoration(
++                      color: Color.lerp(p.surface, p.surfaceAlt, .35),
++                      borderRadius: const BorderRadius.vertical(
++                        bottom: Radius.circular(22),
+                       ),
+-                  ],
+-                ),
+-                Container(
+-                  decoration: BoxDecoration(
+-                    color: p.surface,
+-                    borderRadius: const BorderRadius.vertical(
+-                      bottom: Radius.circular(22),
++                      border: Border(
++                        left: BorderSide(
++                          color: p.primaryBright.withValues(alpha: .25),
++                        ),
++                        right: BorderSide(
++                          color: p.primaryBright.withValues(alpha: .25),
++                        ),
++                        bottom: BorderSide(
++                          color: p.primaryBright.withValues(alpha: .25),
++                        ),
++                      ),
+                     ),
+-                    border: Border(
+-                      left: BorderSide(color: p.line),
+-                      right: BorderSide(color: p.line),
+-                      bottom: BorderSide(color: p.line),
+-                    ),
+-                  ),
+-                  padding: const EdgeInsets.only(bottom: 7),
+-                  child: Row(
+-                    crossAxisAlignment: CrossAxisAlignment.start,
+-                    children: [
+-                      for (final index in order)
+-                        Expanded(
+-                          child: Semantics(
+-                            selected: index == selectedIndex,
+-                            child: InkWell(
+-                              borderRadius: BorderRadius.circular(10),
+-                              onTap: () => onSelected(index),
+-                              child: Padding(
+-                                padding: const EdgeInsets.symmetric(
+-                                  horizontal: 3,
+-                                  vertical: 3,
+-                                ),
+-                                child: Text(
+-                                  items[index].label,
+-                                  textDirection: TextDirection.rtl,
+-                                  textAlign: TextAlign.center,
+-                                  style: TextStyle(
+-                                    fontSize: 10.5,
+-                                    height: 1.5,
+-                                    fontWeight: selectedIndex == index
+-                                        ? FontWeight.w800
+-                                        : FontWeight.w500,
+-                                    color: selectedIndex == index
+-                                        ? p.primaryBright
+-                                        : p.muted,
++                    padding: const EdgeInsets.only(bottom: 7),
++                    child: Row(
++                      crossAxisAlignment: CrossAxisAlignment.start,
++                      children: [
++                        for (final index in order)
++                          Expanded(
++                            child: Semantics(
++                              selected: index == selectedIndex,
++                              child: InkWell(
++                                borderRadius: BorderRadius.circular(10),
++                                onTap: () => onSelected(index),
++                                child: Padding(
++                                  padding: const EdgeInsets.symmetric(
++                                    horizontal: 3,
++                                    vertical: 3,
++                                  ),
++                                  child: Text(
++                                    items[index].label,
++                                    textDirection: TextDirection.rtl,
++                                    textAlign: TextAlign.center,
++                                    style: TextStyle(
++                                      fontSize: 10.5,
++                                      height: 1.5,
++                                      fontWeight: selectedIndex == index
++                                          ? FontWeight.w800
++                                          : FontWeight.w500,
++                                      color: selectedIndex == index
++                                          ? p.primaryBright
++                                          : p.muted,
++                                    ),
+                                   ),
+                                 ),
+                               ),
+                             ),
+                           ),
+-                        ),
+-                    ],
++                      ],
++                    ),
+                   ),
+-                ),
+-              ],
++                ],
++              ),
+             ),
+           ),
+         ),
+--- original/lib/features/shop/presentation/screens/shop_screen.dart
++++ updated/lib/features/shop/presentation/screens/shop_screen.dart
+@@ -203,7 +203,16 @@
+           bottomNavigationBar: DecoratedBox(
+             decoration: BoxDecoration(
+               color: p.surface,
+-              border: Border(top: BorderSide(color: p.line)),
++              border: Border(
++                top: BorderSide(color: p.primaryBright.withValues(alpha: .18)),
++              ),
++              boxShadow: [
++                BoxShadow(
++                  color: p.shadow,
++                  blurRadius: 28,
++                  offset: const Offset(0, -6),
++                ),
++              ],
+             ),
+             child: SafeArea(
+               top: false,
+--- original/lib/features/shop/presentation/widgets/shop_accessory_sheet.dart
++++ updated/lib/features/shop/presentation/widgets/shop_accessory_sheet.dart
+@@ -95,6 +95,23 @@
+             children: [
+               Row(
+                 children: [
++                  Container(
++                    width: 42,
++                    height: 42,
++                    margin: const EdgeInsetsDirectional.only(end: 12),
++                    decoration: BoxDecoration(
++                      color: p.primarySoft,
++                      borderRadius: BorderRadius.circular(14),
++                      border: Border.all(
++                        color: p.primaryBright.withValues(alpha: .22),
++                      ),
++                    ),
++                    child: Icon(
++                      shopProductIcon(widget.product.id),
++                      color: p.primaryBright,
++                      size: 22,
++                    ),
++                  ),
+                   Expanded(
+                     child: Text(
+                       widget.product.title,
+@@ -104,7 +121,7 @@
+                       ),
+                     ),
+                   ),
+-                  IconButton(
++                  IconButton.filledTonal(
+                     tooltip: 'إغلاق المعاينة',
+                     onPressed: () => Navigator.of(context).pop(),
+                     icon: const Icon(Icons.close_rounded),
+@@ -118,8 +135,7 @@
+               const SizedBox(height: 12),
+               ClipRRect(
+                 borderRadius: BorderRadius.circular(24),
+-                child: ColoredBox(
+-                  color: p.surfaceAlt,
++                child: ShopPreviewStage(
+                   child: ShopRobotPreview(
+                     selections: state.preview,
+                     height: 250,
+@@ -130,18 +146,29 @@
+                 ),
+               ),
+               const SizedBox(height: 14),
+-              Row(
+-                children: [
+-                  ShopColorDot(Color(_color.argb), size: 23),
+-                  const SizedBox(width: 10),
+-                  Expanded(
+-                    child: Text(
+-                      'اللون: ${_color.name}',
+-                      key: const ValueKey('shop-selected-color'),
+-                      style: const TextStyle(fontWeight: FontWeight.w700),
+-                    ),
+-                  ),
+-                ],
++              Container(
++                padding: const EdgeInsets.symmetric(
++                  horizontal: 14,
++                  vertical: 12,
++                ),
++                decoration: BoxDecoration(
++                  color: p.surfaceAlt.withValues(alpha: .6),
++                  borderRadius: BorderRadius.circular(17),
++                  border: Border.all(color: p.line),
++                ),
++                child: Row(
++                  children: [
++                    ShopColorDot(Color(_color.argb), size: 23),
++                    const SizedBox(width: 10),
++                    Expanded(
++                      child: Text(
++                        'اللون: ${_color.name}',
++                        key: const ValueKey('shop-selected-color'),
++                        style: const TextStyle(fontWeight: FontWeight.w700),
++                      ),
++                    ),
++                  ],
++                ),
+               ),
+               const SizedBox(height: 15),
+               Wrap(
+--- original/lib/features/shop/presentation/widgets/shop_catalog_content.dart
++++ updated/lib/features/shop/presentation/widgets/shop_catalog_content.dart
+@@ -28,13 +28,20 @@
+           child: Container(
+             clipBehavior: Clip.antiAlias,
+             decoration: BoxDecoration(
+-              borderRadius: BorderRadius.circular(30),
+-              border: Border.all(color: p.primaryBright.withValues(alpha: .22)),
++              borderRadius: BorderRadius.circular(28),
++              border: Border.all(color: p.primaryBright.withValues(alpha: .28)),
+               gradient: LinearGradient(
+                 begin: Alignment.topRight,
+                 end: Alignment.bottomLeft,
+-                colors: [p.primarySoft, p.surface],
++                colors: [Color.lerp(p.surface, p.primarySoft, .62)!, p.surface],
+               ),
++              boxShadow: [
++                BoxShadow(
++                  color: p.primary.withValues(alpha: p.isDark ? .12 : .06),
++                  blurRadius: 28,
++                  offset: const Offset(0, 10),
++                ),
++              ],
+             ),
+             child: Column(
+               crossAxisAlignment: CrossAxisAlignment.stretch,
+@@ -44,21 +51,29 @@
+                   child: Column(
+                     crossAxisAlignment: CrossAxisAlignment.start,
+                     children: [
+-                      Text(
+-                        'VIMO · YOUR WAY',
+-                        textDirection: TextDirection.ltr,
+-                        style: TextStyle(
+-                          color: p.primaryBright,
+-                          letterSpacing: 2,
+-                          fontWeight: FontWeight.w700,
+-                          fontSize: 10,
+-                        ),
++                      Row(
++                        children: [
++                          Icon(
++                            Icons.shopping_bag_outlined,
++                            color: p.primaryBright,
++                            size: 16,
++                          ),
++                          const SizedBox(width: 7),
++                          Text(
++                            'تشكيلة فيمو',
++                            style: TextStyle(
++                              color: p.primaryBright,
++                              fontWeight: FontWeight.w700,
++                              fontSize: 11,
++                            ),
++                          ),
++                        ],
+                       ),
+                       const SizedBox(height: 8),
+                       const Text(
+                         'فيمو… على ذوقك',
+                         style: TextStyle(
+-                          fontSize: 26,
++                          fontSize: 27,
+                           height: 1.5,
+                           fontWeight: FontWeight.w800,
+                         ),
+@@ -75,10 +90,12 @@
+                     ],
+                   ),
+                 ),
+-                ShopRobotPreview(
+-                  key: const ValueKey('shop-combined-preview'),
+-                  selections: state.preview,
+-                  height: 310,
++                ShopPreviewStage(
++                  child: ShopRobotPreview(
++                    key: const ValueKey('shop-combined-preview'),
++                    selections: state.preview,
++                    height: 310,
++                  ),
+                 ),
+                 Padding(
+                   padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
+@@ -127,7 +144,7 @@
+             ),
+           ),
+         ),
+-        const SizedBox(height: 26),
++        const SizedBox(height: 28),
+         const ShopSectionTitle(
+           'إضافات فيمو',
+           subtitle:
+@@ -207,21 +224,29 @@
+       key: ValueKey('shop-product-${product.id}'),
+       onTap: onTap,
+       border: BorderSide(
+-        color: count > 0 ? p.primaryBright.withValues(alpha: .4) : p.line,
++        color: count > 0
++            ? p.primaryBright.withValues(alpha: .55)
++            : p.primaryBright.withValues(alpha: .17),
+       ),
+       child: Column(
+         crossAxisAlignment: CrossAxisAlignment.stretch,
+         children: [
+           Stack(
+             children: [
+-              IgnorePointer(
+-                child: ShopRobotPreview(
+-                  selections: {product.id: color},
+-                  height: 148,
+-                  interactive: false,
+-                  initialRear:
+-                      product.id == 'backpack' ||
+-                      product.id == 'camping_backpack',
++              Padding(
++                padding: const EdgeInsets.all(6),
++                child: ShopPreviewStage(
++                  compact: true,
++                  child: IgnorePointer(
++                    child: ShopRobotPreview(
++                      selections: {product.id: color},
++                      height: 148,
++                      interactive: false,
++                      initialRear:
++                          product.id == 'backpack' ||
++                          product.id == 'camping_backpack',
++                    ),
++                  ),
+                 ),
+               ),
+               if (count > 0)
+@@ -235,7 +260,10 @@
+                     ),
+                     decoration: BoxDecoration(
+                       color: p.primary,
+-                      borderRadius: BorderRadius.circular(9),
++                      borderRadius: BorderRadius.circular(11),
++                      border: Border.all(
++                        color: Colors.white.withValues(alpha: .18),
++                      ),
+                     ),
+                     child: Text(
+                       '$count',
+@@ -250,7 +278,7 @@
+             ],
+           ),
+           Padding(
+-            padding: const EdgeInsets.fromLTRB(13, 0, 13, 14),
++            padding: const EdgeInsets.fromLTRB(14, 2, 14, 15),
+             child: Column(
+               crossAxisAlignment: CrossAxisAlignment.start,
+               children: [
+@@ -272,10 +300,21 @@
+                       ),
+                     ),
+                     const SizedBox(width: 4),
+-                    Icon(
+-                      Icons.arrow_back_rounded,
+-                      color: p.primaryBright,
+-                      size: 17,
++                    Container(
++                      width: 27,
++                      height: 27,
++                      decoration: BoxDecoration(
++                        color: p.primarySoft,
++                        borderRadius: BorderRadius.circular(9),
++                        border: Border.all(
++                          color: p.primaryBright.withValues(alpha: .16),
++                        ),
++                      ),
++                      child: Icon(
++                        Icons.arrow_back_rounded,
++                        color: p.primaryBright,
++                        size: 15,
++                      ),
+                     ),
+                   ],
+                 ),
+--- original/lib/features/shop/presentation/widgets/shop_entry_card.dart
++++ updated/lib/features/shop/presentation/widgets/shop_entry_card.dart
+@@ -15,59 +15,97 @@
+       button: true,
+       label: 'افتح متجر فيمو واختر الروبوت وإضافاته',
+       child: Material(
+-        color: p.primarySoft,
++        color: p.surface,
+         shape: RoundedRectangleBorder(
+-          borderRadius: BorderRadius.circular(24),
+-          side: BorderSide(color: p.primaryBright.withValues(alpha: .25)),
++          borderRadius: BorderRadius.circular(22),
++          side: BorderSide(color: p.primaryBright.withValues(alpha: .28)),
+         ),
+         clipBehavior: Clip.antiAlias,
+-        child: InkWell(
+-          onTap: onTap ?? () => showVimoShop(context),
+-          child: Padding(
+-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+-            child: Row(
+-              children: [
+-                Container(
+-                  width: 48,
+-                  height: 48,
+-                  decoration: BoxDecoration(
+-                    color: p.primaryBright,
+-                    borderRadius: BorderRadius.circular(16),
++        child: Ink(
++          decoration: BoxDecoration(
++            gradient: LinearGradient(
++              begin: Alignment.centerRight,
++              end: Alignment.centerLeft,
++              colors: [p.primarySoft, p.surface],
++            ),
++          ),
++          child: InkWell(
++            onTap: onTap ?? () => showVimoShop(context),
++            child: Padding(
++              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
++              child: Row(
++                children: [
++                  Container(
++                    width: 48,
++                    height: 48,
++                    decoration: BoxDecoration(
++                      gradient: LinearGradient(
++                        begin: Alignment.topRight,
++                        end: Alignment.bottomLeft,
++                        colors: [
++                          Color.lerp(p.primary, Colors.white, .16)!,
++                          p.primary,
++                        ],
++                      ),
++                      borderRadius: BorderRadius.circular(15),
++                      border: Border.all(
++                        color: Colors.white.withValues(alpha: .2),
++                      ),
++                      boxShadow: [
++                        BoxShadow(
++                          color: p.primary.withValues(alpha: .2),
++                          blurRadius: 16,
++                          offset: const Offset(0, 5),
++                        ),
++                      ],
++                    ),
++                    child: const Icon(
++                      Icons.shopping_bag_outlined,
++                      color: Colors.white,
++                    ),
+                   ),
+-                  child: Icon(Icons.shopping_bag_outlined, color: p.surface),
+-                ),
+-                const SizedBox(width: 14),
+-                Expanded(
+-                  child: Column(
+-                    crossAxisAlignment: CrossAxisAlignment.start,
+-                    children: [
+-                      Text(
+-                        'متجر فيمو',
+-                        style: TextStyle(
+-                          color: p.ink,
+-                          fontWeight: FontWeight.w800,
+-                          fontSize: 16,
++                  const SizedBox(width: 14),
++                  Expanded(
++                    child: Column(
++                      crossAxisAlignment: CrossAxisAlignment.start,
++                      children: [
++                        Text(
++                          'متجر فيمو',
++                          style: TextStyle(
++                            color: p.ink,
++                            fontWeight: FontWeight.w800,
++                            fontSize: 16,
++                          ),
+                         ),
+-                      ),
+-                      const SizedBox(height: 3),
+-                      Text(
+-                        'فيمو وإضافاته، بالألوان اللي تحبّها',
+-                        style: TextStyle(
+-                          color: p.muted,
+-                          fontSize: 12,
+-                          height: 1.6,
++                        const SizedBox(height: 3),
++                        Text(
++                          'فيمو وإضافاته، بالألوان اللي تحبّها',
++                          style: TextStyle(
++                            color: p.muted,
++                            fontSize: 12,
++                            height: 1.6,
++                          ),
+                         ),
+-                      ),
+-                    ],
++                      ],
++                    ),
+                   ),
+-                ),
+-                const SizedBox(width: 8),
+-                Icon(
+-                  Icons.arrow_back_rounded,
+-                  color: p.primaryBright,
+-                  size: 22,
+-                ),
+-              ],
++                  const SizedBox(width: 8),
++                  Container(
++                    width: 30,
++                    height: 30,
++                    decoration: BoxDecoration(
++                      color: p.surface.withValues(alpha: .65),
++                      borderRadius: BorderRadius.circular(10),
++                      border: Border.all(color: p.line),
++                    ),
++                    child: Icon(
++                      Icons.arrow_back_rounded,
++                      color: p.primaryBright,
++                      size: 17,
++                    ),
++                  ),
++                ],
++              ),
+             ),
+           ),
+         ),
+--- original/lib/features/shop/presentation/widgets/shop_review_content.dart
++++ updated/lib/features/shop/presentation/widgets/shop_review_content.dart
+@@ -43,7 +43,9 @@
+         ),
+         ProSurface(
+           padding: const EdgeInsets.all(8),
+-          child: ShopRobotPreview(selections: state.preview, height: 230),
++          child: ShopPreviewStage(
++            child: ShopRobotPreview(selections: state.preview, height: 230),
++          ),
+         ),
+         const SizedBox(height: 18),
+         ShopCartPanel(state: state, editable: false),
+--- original/lib/features/shop/presentation/widgets/shop_step_header.dart
++++ updated/lib/features/shop/presentation/widgets/shop_step_header.dart
+@@ -94,25 +94,58 @@
+                 button: canTap,
+                 child: InkWell(
+                   key: ValueKey('shop-step-$index'),
+-                  borderRadius: BorderRadius.circular(14),
++                  borderRadius: BorderRadius.circular(18),
+                   onTap: canTap ? () => onStep(index) : null,
+-                  child: Padding(
+-                    padding: const EdgeInsets.symmetric(vertical: 8),
++                  child: AnimatedContainer(
++                    duration: MediaQuery.disableAnimationsOf(context)
++                        ? Duration.zero
++                        : const Duration(milliseconds: 220),
++                    padding: const EdgeInsets.symmetric(
++                      vertical: 11,
++                      horizontal: 5,
++                    ),
++                    decoration: BoxDecoration(
++                      color: active ? p.primarySoft : p.surface,
++                      borderRadius: BorderRadius.circular(18),
++                      border: Border.all(
++                        color: active
++                            ? p.primaryBright.withValues(alpha: .42)
++                            : p.line.withValues(alpha: .8),
++                      ),
++                    ),
+                     child: Column(
+                       children: [
+-                        AnimatedContainer(
+-                          duration: MediaQuery.disableAnimationsOf(context)
+-                              ? Duration.zero
+-                              : const Duration(milliseconds: 220),
+-                          height: 4,
++                        Container(
++                          height: 27,
++                          width: 27,
+                           decoration: BoxDecoration(
+-                            color: active || complete ? p.primary : p.line,
+-                            borderRadius: BorderRadius.circular(4),
++                            color: active ? p.primary : p.surfaceAlt,
++                            borderRadius: BorderRadius.circular(9),
++                            border: Border.all(
++                              color: active
++                                  ? Colors.white.withValues(alpha: .16)
++                                  : p.line,
++                            ),
+                           ),
++                          alignment: Alignment.center,
++                          child: complete
++                              ? Icon(
++                                  Icons.check_rounded,
++                                  size: 17,
++                                  color: p.primaryBright,
++                                )
++                              : Text(
++                                  '${index + 1}',
++                                  style: TextStyle(
++                                    color: active ? Colors.white : p.muted,
++                                    fontSize: 12,
++                                    fontWeight: FontWeight.w700,
++                                  ),
++                                ),
+                         ),
+                         const SizedBox(height: 8),
+                         Text(
+-                          '${index + 1}. ${labels[index]}',
++                          labels[index],
+                           textAlign: TextAlign.center,
+                           style: TextStyle(
+                             fontSize: 12,
+--- original/lib/features/shop/presentation/widgets/shop_ui_components.dart
++++ updated/lib/features/shop/presentation/widgets/shop_ui_components.dart
+@@ -27,6 +27,15 @@
+       children: [
+         Row(
+           children: [
++            Container(
++              width: 3,
++              height: 20,
++              margin: const EdgeInsetsDirectional.only(end: 10),
++              decoration: BoxDecoration(
++                color: context.vimo.primaryBright,
++                borderRadius: BorderRadius.circular(3),
++              ),
++            ),
+             Expanded(
+               child: Text(
+                 title,
+@@ -73,13 +82,17 @@
+ 
+   @override
+   Widget build(BuildContext context) {
++    final p = context.vimo;
+     final content = Row(
+       mainAxisAlignment: MainAxisAlignment.center,
+       children: [
+         if (busy)
+-          const SizedBox.square(
++          SizedBox.square(
+             dimension: 20,
+-            child: CircularProgressIndicator(strokeWidth: 2),
++            child: CircularProgressIndicator(
++              strokeWidth: 2,
++              color: outlined ? p.primaryBright : p.muted,
++            ),
+           )
+         else
+           Icon(icon, size: 21),
+@@ -92,8 +105,52 @@
+       button: true,
+       enabled: action != null,
+       child: outlined
+-          ? OutlinedButton(onPressed: action, child: content)
+-          : FilledButton(onPressed: action, child: content),
++          ? OutlinedButton(
++              onPressed: action,
++              style: OutlinedButton.styleFrom(
++                backgroundColor: p.surfaceAlt.withValues(alpha: .65),
++                side: BorderSide(color: p.primaryBright.withValues(alpha: .24)),
++                shape: RoundedRectangleBorder(
++                  borderRadius: BorderRadius.circular(18),
++                ),
++              ),
++              child: content,
++            )
++          : DecoratedBox(
++              decoration: BoxDecoration(
++                borderRadius: BorderRadius.circular(18),
++                gradient: LinearGradient(
++                  begin: Alignment.topRight,
++                  end: Alignment.bottomLeft,
++                  colors: action == null
++                      ? [p.surfaceAlt, p.surfaceAlt]
++                      : [Color.lerp(p.primary, Colors.white, .18)!, p.primary],
++                ),
++                boxShadow: action == null
++                    ? const []
++                    : [
++                        BoxShadow(
++                          color: p.primary.withValues(
++                            alpha: p.isDark ? .24 : .16,
++                          ),
++                          blurRadius: 22,
++                          offset: const Offset(0, 7),
++                        ),
++                      ],
++              ),
++              child: FilledButton(
++                onPressed: action,
++                style: FilledButton.styleFrom(
++                  backgroundColor: Colors.transparent,
++                  disabledBackgroundColor: Colors.transparent,
++                  shadowColor: Colors.transparent,
++                  shape: RoundedRectangleBorder(
++                    borderRadius: BorderRadius.circular(18),
++                  ),
++                ),
++                child: content,
++              ),
++            ),
+     );
+   }
+ }
+@@ -115,8 +172,10 @@
+   Widget build(BuildContext context) => DecoratedBox(
+     decoration: BoxDecoration(
+       color: context.vimo.surfaceAlt,
+-      borderRadius: BorderRadius.circular(15),
+-      border: Border.all(color: context.vimo.line),
++      borderRadius: BorderRadius.circular(16),
++      border: Border.all(
++        color: context.vimo.primaryBright.withValues(alpha: .19),
++      ),
+     ),
+     child: Directionality(
+       textDirection: TextDirection.ltr,
+@@ -156,6 +215,40 @@
+       ),
+     ),
+   );
++}
++
++/// A quiet display surface around the original robot renderer. It never
++/// changes the product artwork, accessories or preview selections.
++class ShopPreviewStage extends StatelessWidget {
++  const ShopPreviewStage({
++    super.key,
++    required this.child,
++    this.compact = false,
++  });
++
++  final Widget child;
++  final bool compact;
++
++  @override
++  Widget build(BuildContext context) {
++    final p = context.vimo;
++    return DecoratedBox(
++      decoration: BoxDecoration(
++        borderRadius: BorderRadius.circular(compact ? 18 : 24),
++        gradient: RadialGradient(
++          center: const Alignment(0, -.3),
++          radius: .88,
++          colors: [
++            p.primaryBright.withValues(alpha: p.isDark ? .14 : .12),
++            p.surfaceAlt.withValues(alpha: p.isDark ? .45 : .35),
++            p.surface.withValues(alpha: 0),
++          ],
++          stops: const [0, .6, 1],
++        ),
++      ),
++      child: child,
++    );
++  }
+ }
+ 
+ class ShopColorDot extends StatelessWidget {

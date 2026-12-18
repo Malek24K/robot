@@ -1,0 +1,35 @@
+NUNO 1.3.0 BLE Setup — ESP32-C3 SuperMini 4MB
+Built 2026-10-19 from the two user-supplied v1.2 packages.
+
+Hardware-target compilation PASSED with Arduino ESP32 2.0.17, huge_app partitions.
+Adafruit SSD1306 2.5.17 / GFX 1.12.6 / BusIO 1.17.4 / ArduinoJson 7.4.3.
+See validation/esp32c3_compile.txt for exact flash/static-RAM totals.
+Static remaining RAM is NOT a runtime BLE/TLS heap measurement.
+
+Executed for this revision:
+- C++ focus/button/buzzer tests.
+- Actual sketch sleep/wake, external digital touch and personality-storage tests.
+- Actual v1.3 physical setup gesture: continuous six-second hold, release gate,
+  normal button independence, focus/sleep guards and millis rollover.
+- Embedded web personality/response-race tests.
+- Actual ESP32-C3 app image checksum/hash validation with esptool 4.5.1.
+- Binary partition parsing verifies NVS 0x9000/0x5000 and app0 0x10000/0x300000.
+- Merged-image validation verifies full APP bytes and intentional erased NVS padding.
+- Dart syntax and cross-file route/RPC/import checks (not Flutter compilation).
+
+Firmware source preserved byte-for-byte: FaceAnimator, OledLayout, Logic,
+ButtonControls, Buzzer, WebUI and CloudRoots. GPIO assignments are unchanged.
+The old default partition's NVS location is preserved by separate-file flashing.
+Do not flash APP-only onto the old Default table; read BUILD_COMMAND.txt.
+
+Not executed:
+- Real BLE radio/MTU/permissions, code entry, Wi-Fi handoff, mDNS on a phone/router.
+- Real hardware temperature/current/OLED/buzzer or two-robot Internet delivery.
+- flutter analyze/test/build or APK generation: Flutter 3.35.7 / Dart 3.9.2
+  fails host VM initialization with "Failed to retrieve stack bounds".
+- The new Dart Security1 fixture tests are supplied but UNRUN. Reference fixture
+  generation used Python cryptography; that alone does not test the Dart client.
+- No deployed Supabase service or user account. Backend files are unchanged.
+
+Historical v1.2 test files in inherited_v12 are labelled prior evidence only.
+This package contains compiled firmware and Flutter source, not a field-tested product.

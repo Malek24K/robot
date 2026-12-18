@@ -1,0 +1,45 @@
+{
+  "defect": "Exclusive parent authentication pauses polling; normal session snapshot TTL expires after 12 seconds and previously invalidated pending parent authentication.",
+  "baseline": {
+    "command": "../../verification/flutter_ci.sh test --no-pub test/parents/parents_device_source_test.dart --plain-name 'real session keeps 13-second pending parent authentication and renews state before unlock' --reporter expanded",
+    "exit_code": 1,
+    "failed": 1,
+    "observed_error": "أُغلقت جلسة الأهل.",
+    "stack": [
+      "ParentsRepositoryImpl._check:71",
+      "ParentsRepositoryImpl._authenticate:220"
+    ],
+    "source_note": "Executed before editing parents_device_source.dart during this task. Pre-edit source hash was not retained."
+  },
+  "after": {
+    "focused_device_tests": 17,
+    "all_non_widget_parents_tests": 61,
+    "result": "PASS",
+    "analyze": "No issues found",
+    "log": "parents_ttl_after.log",
+    "widget_run": "Initial full Parents run was interrupted while new widget tests stalled; widget validation is delegated to the validation agent and is not included in this result."
+  },
+  "coverage": [
+    "real SessionDataSource + ParentsRepositoryImpl pending auth with a 13-second-old receipt timestamp",
+    "fresh operations need no extra state read",
+    "stale connection cannot start",
+    "busy arbitration",
+    "connection error",
+    "forgotten robot key",
+    "missing snapshot",
+    "host and hardware ID changes",
+    "provisioning",
+    "background",
+    "connection invalidation",
+    "wrong hardware ID in state response",
+    "error during late state reply",
+    "unknown result without action retry",
+    "preserved original PIN failure",
+    "read-only renewal after PIN failure"
+  ],
+  "limits": "HTTP replies are simulated with MockClient. The real coordinator, RobotApi, parent repository and remote parsers run. The receipt timestamp is aged deterministically; no physical 13-second device test is claimed.",
+  "sha256": {
+    "lib/features/parents/data/datasources/parents_device_source.dart": "cd353ec177b76a432148af15b14c0fee257fe1eab6131e1c58278e00450ff4bb",
+    "test/parents/parents_device_source_test.dart": "50cf6117b7e316491351c944d9b2991e0b82f55a5584fe6e6daca81de7e0e1d6"
+  }
+}

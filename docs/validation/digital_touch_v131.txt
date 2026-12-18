@@ -1,0 +1,4 @@
+PASS: actual digital touch parser, single/double/hold, debounce, focus guard,
+      held-wake suppression, reset suppression and millis rollover.
+PASS: actual digital touch parser, single/double/hold, debounce, focus guard,
+      held-wake suppression, reset suppression and millis rollover.

@@ -1,0 +1,1 @@
+PASS: persisted personality, idempotent write, restart read, write/readback/unavailable-storage failures.

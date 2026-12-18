@@ -1,0 +1,36 @@
+{
+  "wifi_handoff_before": {
+    "exit_code": 0,
+    "command": [
+      "python",
+      "tests/test_wifi_handoff.py",
+      "--baseline",
+      "/workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/original/firmware/firmware/VIMO_ESP32C3/WifiSetup.h"
+    ]
+  },
+  "wifi_handoff_after": {
+    "exit_code": 0,
+    "command": [
+      "python",
+      "tests/test_wifi_handoff.py"
+    ]
+  },
+  "wifi_timing_after": {
+    "exit_code": 0,
+    "command": [
+      "python",
+      "tests/test_wifi_timing.py"
+    ]
+  },
+  "setup_teardown_after": {
+    "exit_code": 0,
+    "command": [
+      "python",
+      "tests/test_setup_teardown.py"
+    ]
+  },
+  "source_sha256": {
+    "/workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/original/firmware/firmware/VIMO_ESP32C3/WifiSetup.h": "b6964ca4f348df654216c1ba799069a9fbb1f428769f310d9877db88733a57a3",
+    "VIMO_ESP32C3/WifiSetup.h": "3ca2f455640f69334107c9b5cf8fa7085da888d6bf01222a0697ecfb808a6a54"
+  }
+}

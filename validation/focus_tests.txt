@@ -1,0 +1,8 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Visual_Refresh_20261128/project/test/visual_refresh_focus_test.dart
+00:00 +0: manual duration rejects invalid bounds and preserves start payloads including Arabic digits
+00:02 +1: pause resume and confirmed finish reach the original command values
+00:02 +2: offline focus keeps reconnect accessible and does not claim a completed zero countdown
+00:02 +3: waiting for clock prevents pause while retaining explicit finish
+00:03 +4: 320px and 2x text dark: timer, manual form and active controls stay usable
+00:03 +5: 320px and 2x text light: timer, manual form and active controls stay usable
+00:03 +6: All tests passed!

@@ -1,0 +1,1 @@
+PASS: startup with/without saved Wi-Fi runs touch, faces, routines and network; explicit setup and guards retained

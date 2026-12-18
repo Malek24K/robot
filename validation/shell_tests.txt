@@ -1,0 +1,7 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Visual_Refresh_20261128/project/test/visual_refresh_shell_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: real RTL four-tab shell retains the focus draft across theme and tablet layout changes
+00:03 +1: 320px 2x home keeps unknown achievements honest and opens their explanation
+00:03 +2: 320px 2x robot retains preview-only selection, explicit expression send and local-message payload
+00:04 +3: (tearDownAll)
+00:04 +3: All tests passed!

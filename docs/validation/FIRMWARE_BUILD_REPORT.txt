@@ -1,0 +1,22 @@
+NUNO v1.3.2 — Auto BLE (2026-10-20)
+Target: ESP32-C3 SuperMini 4MB, Arduino ESP32 2.0.17 / ESP-IDF 4.4.7.
+FQBN: esp32:esp32:esp32c3:CDCOnBoot=cdc,FlashSize=4M,FlashMode=dio,FlashFreq=40,PartitionScheme=huge_app
+Libraries: SSD1306 2.5.17; GFX 1.12.6; BusIO 1.17.4; ArduinoJson 7.4.3.
+
+Sketch uses 1724224 bytes (54%) of program storage space. Maximum is 3145728 bytes.
+Global variables use 83404 bytes (25%) of dynamic memory, leaving 244276 bytes for local variables. Maximum is 327680 bytes.
+
+PASS actual lifecycle functions with mocked hardware boundaries:
+  automatic discovery with/without credentials; faces during idle advertising;
+  no idle timeout; PIN only on connect; callback delegation to Security 1;
+  5-minute deadline from connection, disconnect/retry, unfinished Wi-Fi restore;
+  finish prevents restart; focus/sleep gates; millis wraparound; callback drain.
+PASS actual main loop with simulated I/O: touch, face, routines and network during standby.
+PASS existing digital touch, pairing gesture and sleep/wake host regression checks.
+PASS tree-sitter Dart syntax: all 23 lib/*.dart files.
+
+Not performed: flutter analyze/test, APK build, hardware flashing, phone BLE/GATT
+interoperability, actual OLED/sensor/buzzer checks, Wi-Fi+BLE+TLS memory/thermal soak.
+Run those on a real C3 and Android/iOS phone. Compile/static tests cannot prove RF behavior.
+Backend source and app protocol/security services are unchanged from supplied v1.3.1.
+Old validation reports are historical evidence, not reruns for this release.

@@ -1,0 +1,13 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_widget_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: unsupported firmware has clear update state and a working retry
+00:01 +1: PIN is obscured, short PIN rejected, valid submission clears field and waits
+00:01 +2: wrong PIN shows error without retaining digits and allows retry
+00:02 +3: physical enrollment shows ordered instructions before revealing the form
+00:02 +4: manual settings save converts AM/PM correctly and rejects out of range budget
+00:03 +5: session expiry closes PIN sheet and removes child settings
+00:03 +6: background locks and wipes PIN while inactive alone does not
+00:04 +7: refresh protects an unsaved child profile until discard is confirmed
+00:04 +8: light and dark parent screens fit 320px at doubled text size
+00:05 +9: (tearDownAll)
+00:05 +9: All tests passed!

@@ -1,0 +1,8 @@
+Full ESP32 compilation/linking: NOT RUN (Arduino CLI/ESP toolchain unavailable).
+Radio/board/power measurements: NOT RUN (no connected hardware).
+OLED rendering test: NOT RUN (Adafruit host rendering dependencies unavailable).
+Browser image rendering: NOT RUN for this revision.
+Message canvas rendering: ATTEMPTED, timed out, no result; NOT PASS.
+App Flutter/Dart analyze/tests: NOT RUN (Flutter/Dart unavailable).
+Android Gradle/APK and iOS/Xcode/IPA: NOT RUN.
+The plain-JavaScript WebUI logic test did complete; see web_ui.txt.

@@ -1,0 +1,189 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/core_architecture_test.dart
+00:00 +0: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/core_architecture_test.dart: Clean Architecture dependency boundaries are enforced
+00:00 +1: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/core_architecture_test.dart: State snapshots deep-freeze collections and have value equality
+00:00 +2: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/core_architecture_test.dart: Bloc rejects duplicate commands while a previous write is pending
+00:00 +3: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/core_architecture_test.dart: Use case rejects empty/long local messages without touching a device
+00:00 +4: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/core_architecture_test.dart: Exclusive repository operation releases busy after a network failure
+00:00 +5: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/core_architecture_test.dart: Routine sync preserves pending edits unless device readback matches
+00:00 +6: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/core_architecture_test.dart: DTO migration preserves firmware fields and 24-hour wire minutes
+00:00 +7: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/appearance/appearance_cubit_test.dart: selection applies immediately, then records successful persistence
+00:00 +8: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/appearance/appearance_cubit_test.dart: late stored preference cannot overwrite a user selection
+00:00 +9: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/appearance/appearance_cubit_test.dart: rapid choices serialize writes and preserve the final preference
+00:00 +10: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/appearance/appearance_cubit_test.dart: failed persistence keeps immediate appearance and reports failure
+00:00 +11: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/appearance/appearance_cubit_test.dart: a pending load does not emit after the cubit closes
+00:00 +12: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/home/home_selectors_test.dart: home read model preserves former UI values across session states
+00:00 +13: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/home/home_selectors_test.dart: receivedAt polling updates do not change home hero or achievement selection
+00:00 +14: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/home/home_selectors_test.dart: only focus summary selection changes on countdown tick
+00:00 +15: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/home/home_selectors_test.dart: real completion and offline state update achievements
+00:00 +16: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/assets_test.dart: bundled Arabic, Latin fallback, mark and font license are available
+00:03 +17: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +18: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +19: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/presentation/connection/legacy_connection_form_test.dart: robot identity label is always فيمو even for a custom profile
+00:07 +20: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +21: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +22: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +23: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +24: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +25: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +26: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +27: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +28: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +29: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +30: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +31: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +32: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +33: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +34: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +35: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +36: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +37: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +38: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +39: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +40: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +41: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +42: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +43: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +44: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +45: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +46: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +47: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +48: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +49: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +50: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +51: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +52: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +53: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +54: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +55: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +56: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +57: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +58: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +59: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +60: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +61: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +62: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:09 +63: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/pairing/wifi_setup_access_test.dart: missing settings handler becomes actionable AppFailure, not raw exception
+00:09 +64: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +65: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +66: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +67: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +68: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +69: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +70: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +71: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +72: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +73: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +74: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +75: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +76: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +77: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:09 +78: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:10 +79: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:10 +80: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:10 +81: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:10 +82: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: routine UI rejects 13 and submits 11:59 PM as protocol 1439
+00:10 +83: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: offline zero countdown stays unconfirmed and ring reads Bloc snapshot
+00:10 +84: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/pairing/wifi_network_scanner_test.dart: robot scan de-duplicates by strongest RSSI and filters setup SSIDs
+00:10 +85: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:10 +86: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:10 +87: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:10 +88: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:10 +89: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:10 +90: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:11 +91: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:11 +92: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:11 +93: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:11 +94: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:11 +95: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: Production composition root is constructible
+00:11 +96: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +97: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +98: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +99: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +100: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +101: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +102: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +103: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +104: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +105: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +106: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +107: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +108: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +109: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +110: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +111: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:11 +112: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +113: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +114: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +115: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +116: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +117: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +118: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +119: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +120: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +121: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +122: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +123: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +124: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +125: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +126: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +127: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +128: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +129: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +130: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +131: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +132: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +133: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +134: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:12 +135: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: unsupported firmware has clear update state and a working retry
+00:12 +136: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +137: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +138: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +139: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +140: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +141: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +142: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +143: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +144: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +145: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +146: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +147: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:13 +148: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:14 +149: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:14 +150: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:14 +151: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:14 +152: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:14 +153: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:14 +154: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:14 +155: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:14 +156: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: physical enrollment shows ordered instructions before revealing the form
+00:14 +157: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_remote_data_source_test.dart: wrong PIN and expired session remain distinct server errors
+00:14 +158: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:14 +159: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:14 +160: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:14 +161: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:14 +162: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:14 +163: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +164: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +165: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +166: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +167: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +168: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +169: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +170: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +171: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +172: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +173: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +174: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: manual settings save converts AM/PM correctly and rejects out of range budget
+00:15 +175: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:15 +176: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:15 +177: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: session expiry closes PIN sheet and removes child settings
+00:16 +178: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:16 +179: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/connection/robot_discovery_test.dart: one deadline bounds a real HTTP response that keeps dripping bytes
+00:16 +180: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:16 +181: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:16 +182: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:16 +183: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:16 +184: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: refresh protects an unsaved child profile until discard is confirmed
+00:17 +185: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: light and dark parent screens fit 320px at doubled text size
+00:17 +186: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/verification/uploaded_baseline/test/parents/parents_widget_test.dart: (tearDownAll)
+00:17 +186: All tests passed!

@@ -1,0 +1,39 @@
+mnt/data/NUNO_Flutter_v141_WiFi_Android_Fix/tool/native/MainActivity.kt:111:41: warning: the corresponding parameter in the supertype 'FlutterActivity' is named 'engine'. This may cause problems when calling this function with named arguments.
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+                                        ^
+mnt/data/nuno_wifi_fix/native_test/activity.kt:9:26: warning: parameter 'permission' is never used
+ fun checkSelfPermission(permission: String)=0
+                         ^
+mnt/data/nuno_wifi_fix/native_test/activity.kt:10:25: warning: parameter 'permissions' is never used
+ fun requestPermissions(permissions: Array<String>, requestCode: Int) {}
+                        ^
+mnt/data/nuno_wifi_fix/native_test/activity.kt:10:53: warning: parameter 'requestCode' is never used
+ fun requestPermissions(permissions: Array<String>, requestCode: Int) {}
+                                                    ^
+mnt/data/nuno_wifi_fix/native_test/channel.kt:5:21: warning: parameter 'messenger' is never used
+class MethodChannel(messenger: Any, val name: String) {
+                    ^
+mnt/data/nuno_wifi_fix/native_test/net.kt:11:23: warning: parameter 'v' is never used
+ fun addTransportType(v: Int) = this
+                      ^
+mnt/data/nuno_wifi_fix/native_test/net.kt:12:23: warning: parameter 'v' is never used
+ fun removeCapability(v: Int) = this
+                      ^
+mnt/data/nuno_wifi_fix/native_test/net.kt:13:26: warning: parameter 'v' is never used
+ fun setNetworkSpecifier(v: Any) = this
+                         ^
+mnt/data/nuno_wifi_fix/native_test/net.kt:24:32: warning: parameter 'callback' is never used
+ fun unregisterNetworkCallback(callback: NetworkCallback) {}
+                               ^
+mnt/data/nuno_wifi_fix/native_test/net.kt:25:21: warning: parameter 'request' is never used
+ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) {}
+                    ^
+mnt/data/nuno_wifi_fix/native_test/net.kt:25:46: warning: parameter 'callback' is never used
+ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) {}
+                                             ^
+mnt/data/nuno_wifi_fix/native_test/net.kt:25:73: warning: parameter 'timeout' is never used
+ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) {}
+                                                                        ^
+mnt/data/nuno_wifi_fix/native_test/wifi.kt:4:21: warning: parameter 'pattern' is never used
+ fun setSsidPattern(pattern: PatternMatcher) = this
+                    ^

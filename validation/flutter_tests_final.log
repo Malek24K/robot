@@ -1,0 +1,176 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/core_architecture_test.dart
+00:00 +0: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/core_architecture_test.dart: Clean Architecture dependency boundaries are enforced
+00:00 +1: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/core_architecture_test.dart: State snapshots deep-freeze collections and have value equality
+00:00 +2: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/core_architecture_test.dart: Bloc rejects duplicate commands while a previous write is pending
+00:00 +3: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/core_architecture_test.dart: Use case rejects empty/long local messages without touching a device
+00:00 +4: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/core_architecture_test.dart: Exclusive repository operation releases busy after a network failure
+00:00 +5: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/core_architecture_test.dart: Routine sync preserves pending edits unless device readback matches
+00:00 +6: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/core_architecture_test.dart: DTO migration preserves firmware fields and 24-hour wire minutes
+00:00 +7: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/appearance/appearance_cubit_test.dart: selection applies immediately, then records successful persistence
+00:00 +8: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/appearance/appearance_cubit_test.dart: late stored preference cannot overwrite a user selection
+00:00 +9: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/appearance/appearance_cubit_test.dart: rapid choices serialize writes and preserve the final preference
+00:00 +10: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/appearance/appearance_cubit_test.dart: failed persistence keeps immediate appearance and reports failure
+00:00 +11: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/appearance/appearance_cubit_test.dart: a pending load does not emit after the cubit closes
+00:00 +12: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/home/home_selectors_test.dart: home read model preserves former UI values across session states
+00:00 +13: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/home/home_selectors_test.dart: receivedAt polling updates do not change home hero or achievement selection
+00:00 +14: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/home/home_selectors_test.dart: only focus summary selection changes on countdown tick
+00:00 +15: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/home/home_selectors_test.dart: real completion and offline state update achievements
+00:00 +16: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/assets_test.dart: bundled Arabic, Latin fallback, mark and font license are available
+00:01 +17: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/assets_test.dart: every shop product image is present in the actual Flutter asset bundle
+00:03 +18: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/connection/legacy_connection_form_test.dart: two legacy forms own distinct GlobalKeys and visibility state
+00:04 +19: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/connection/legacy_connection_form_test.dart: advanced form survives collapse, theme change and a second connection route
+00:05 +20: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/presentation/connection/legacy_connection_form_test.dart: robot identity label is always فيمو even for a custom profile
+00:07 +21: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +22: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +23: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +24: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +25: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +26: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +27: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +28: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +29: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +30: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +31: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +32: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +33: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +34: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:07 +35: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +36: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +37: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +38: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +39: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +40: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +41: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +42: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +43: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +44: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +45: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +46: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +47: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +48: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +49: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +50: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +51: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +52: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +53: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +54: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +55: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +56: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +57: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +58: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +59: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +60: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +61: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +62: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +63: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +64: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +65: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:08 +66: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +67: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +68: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +69: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +70: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +71: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +72: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +73: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +74: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +75: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +76: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +77: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +78: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +79: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +80: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +81: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +82: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +83: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +84: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +85: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +86: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +87: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +88: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +89: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +90: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +91: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +92: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +93: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +94: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +95: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/bootstrap_startup_test.dart: production bootstrap starts offline and disposes cleanly
+00:09 +96: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/features/focus_routines_widget_test.dart: focus numeric draft Cubit reaches real AppBloc command only after valid input
+00:09 +97: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +98: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +99: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +100: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +101: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +102: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +103: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +104: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +105: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +106: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +107: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +108: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +109: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +110: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +111: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +112: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +113: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +114: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +115: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +116: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +117: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:10 +118: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +119: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +120: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +121: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +122: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +123: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +124: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +125: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +126: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +127: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: offline browsing and previews never submit a purchase request
+00:11 +128: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:11 +129: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/features/focus_routines_widget_test.dart: 320px dark 2x editor exposes AM/PM and preserves disabled routine identity
+00:11 +130: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +131: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +132: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +133: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +134: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +135: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +136: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +137: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +138: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:11 +139: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: selecting both boots and backpack is reflected in actual review line items
+00:12 +140: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: sign-in callback keeps product selection and never sends automatically
+00:12 +141: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: sign-in callback keeps product selection and never sends automatically
+00:12 +142: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: sign-in callback keeps product selection and never sends automatically
+00:12 +143: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: sign-in callback keeps product selection and never sends automatically
+00:12 +144: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: sign-in callback keeps product selection and never sends automatically
+00:12 +145: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: Production composition root is constructible
+00:12 +146: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:12 +147: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:12 +148: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:12 +149: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:12 +150: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:12 +151: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:12 +152: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:13 +153: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:13 +154: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:13 +155: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:13 +156: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:13 +157: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: empty or invalid customer fields cannot submit
+00:13 +158: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:13 +159: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:13 +160: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:14 +161: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:14 +162: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: A focus tick does not rebuild shell, hero or achievement panel
+00:14 +163: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: explicit submit waits for acknowledgement and blocks duplicate taps
+00:14 +164: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/connection/robot_discovery_test.dart: mDNS start and stop cannot keep search beyond its total deadline
+00:14 +165: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:14 +166: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:14 +167: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:14 +168: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:15 +169: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/app_shell_test.dart: RTL navigation, theme changes and adaptive layout retain focus draft
+00:15 +170: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: unconfigured merchant and empty catalog are gentle non-send states
+00:15 +171: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: a missing catalog presents an actionable empty state without a submit button
+00:15 +172: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: three steps fit 320px and 2x text in dark
+00:16 +173: /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/shop_widget_test.dart: three steps fit 320px and 2x text in light
+00:16 +174: All tests passed!

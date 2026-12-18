@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "wifi_join": {
+      "passed": 2,
+      "failed": 3,
+      "log": "wifi_join_before.log",
+      "source_hashes": "wifi_join_before_sources.json"
+    },
+    "kids_clock": {
+      "passed": 3,
+      "failed": 2,
+      "log": "kids_clock_before.log",
+      "source_hashes": "kids_clock_before_sources.json"
+    }
+  },
+  "final": {
+    "command": "../../verification/flutter_ci.sh test --no-pub test/pairing test/connection",
+    "passed": 60,
+    "failed": 0,
+    "log": "wifi_kids_targeted.log",
+    "scoped_analyze": "No issues found"
+  },
+  "scope_notes": [
+    "Wi-Fi handoff test exercises the production orchestration with firmware1.6.0 JSON replies and a transparent crypto test double.",
+    "Existing independent Security1 fixture verifies the real cryptographic implementation.",
+    "Existing discovery tests use a real local HTTP server with matching/wrong HMAC.",
+    "No physical ESP32, radio, phone, or native Android network-selection run was performed."
+  ],
+  "files": {
+    "lib/features/pairing/data/datasources/softap_setup.dart": "4f9bb292455d6f7d3b73067bfb6ae6cb96c90e016760d6939a60d6cbd11e7c01",
+    "lib/features/pairing/data/datasources/provisioning_http.dart": "b0388a33334b3d24412bacf6a8f63399a9229e578e266f2f4e09bc49fcdf5e5d",
+    "lib/features/connection/data/datasources/robot_api.dart": "9f8bdbad89dbcd283eae2e4490fbde9861265c874158fada0f70ce826123e1e4",
+    "lib/features/connection/data/datasources/connection_data_source.dart": "80c6a0e98d44fb8534e33670ea992b0f8908433dc0eb000c1e64c332863d9aea",
+    "test/pairing/wifi_join_handoff_test.dart": "0a6ca3b77a5337e671d420e3600b4e2d8c5352fe39a4498e977d366d20b47902",
+    "test/connection/kids_clock_connection_test.dart": "8ba91a9208edf1b09141541e8302d832a9ddec97932777b19d7127ae250db4a1"
+  }
+}

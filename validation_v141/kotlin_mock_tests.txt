@@ -1,0 +1,8 @@
+PASS native channels and bridgeInfo/version
+PASS settings handler is implemented
+PASS pre-37 local permission guard
+PASS disconnected Wi-Fi fails closed
+PASS arbitrary home Wi-Fi is not a setup route
+PASS manual setup selects and binds 192.168.4.x Wi-Fi
+PASS release clears binding
+PASS onDestroy cleanup

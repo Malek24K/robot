@@ -1,0 +1,2 @@
+PASS: 17 exact OTA handler scenarios; real RSA/SHA through OpenSSL, SIMULATED flash/network/JSON/OLED
+Owner key created locally. BACK UP this private file; NEVER send it to users: /tmp/tmpm0ls68t_/.private/test.pem

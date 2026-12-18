@@ -1,0 +1,1 @@
+PASS: latest-message retention, eight-page reader, bounds, no false reads when hidden, 2s/page dwell and rollover.

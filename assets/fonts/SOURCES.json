@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/notofonts/noto-fonts",
+  "license": "SIL Open Font License 1.1",
+  "files": [
+    {
+      "file": "NotoSans-Bold.ttf",
+      "sha256": "c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a",
+      "family": "Noto Sans",
+      "modified": false
+    },
+    {
+      "file": "NotoSans-Regular.ttf",
+      "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+      "family": "Noto Sans",
+      "modified": false
+    },
+    {
+      "file": "NotoSansArabic-Bold.ttf",
+      "sha256": "ed2711b387750ae991b6a980b8dd16fdd65e6702b97e9f52adf3a8edf09ef4df",
+      "family": "Noto Sans Arabic",
+      "modified": false
+    },
+    {
+      "file": "NotoSansArabic-Regular.ttf",
+      "sha256": "ceea25b464a656dc3b26849bab9356740401af62aedf1bfa8b7f0d9b75925b1b",
+      "family": "Noto Sans Arabic",
+      "modified": false
+    }
+  ]
+}

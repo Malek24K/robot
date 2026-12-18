@@ -1,0 +1,5 @@
+PASS former defaults migrate once; saved credentials stay untouched
+PASS custom and already-renamed profile names are preserved
+PASS new and unavailable storage use Arabic default
+PASS failed write retains old storage and can retry later
+Scope: extracted C++ block with mock storage, not an ESP32 SDK build.

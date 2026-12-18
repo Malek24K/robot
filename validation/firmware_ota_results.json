@@ -1,0 +1,25 @@
+{
+  "scope": "Host only; simulated platform, real OpenSSL crypto adapter; no ESP/Flutter build",
+  "results": [
+    {
+      "name": "publisher",
+      "passed": true
+    },
+    {
+      "name": "update_feed_publisher",
+      "passed": true
+    },
+    {
+      "name": "format_compile",
+      "passed": true
+    },
+    {
+      "name": "format",
+      "passed": true
+    },
+    {
+      "name": "handlers",
+      "passed": true
+    }
+  ]
+}

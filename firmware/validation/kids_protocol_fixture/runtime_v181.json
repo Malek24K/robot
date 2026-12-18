@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "name": "unconfigured_status",
+      "status_code": 200,
+      "body": {
+        "ok": true,
+        "configured": false,
+        "active": false,
+        "parent_window": false,
+        "locked_reason": "none"
+      }
+    },
+    {
+      "name": "unauthorized_settings",
+      "status_code": 401,
+      "body": {
+        "ok": false,
+        "error": "parent_login_required"
+      }
+    },
+    {
+      "name": "physical_setup_required",
+      "status_code": 403,
+      "body": {
+        "ok": false,
+        "error": "physical_setup_required"
+      }
+    },
+    {
+      "name": "configured_status",
+      "status_code": 200,
+      "body": {
+        "ok": true,
+        "configured": true,
+        "active": true,
+        "parent_window": false,
+        "locked_reason": "none"
+      }
+    },
+    {
+      "name": "login_pending",
+      "status_code": 202,
+      "body": {
+        "ok": true,
+        "pending": true,
+        "request_id": "abf01d9a7fa754851b809deeb3fdbf2c"
+      }
+    },
+    {
+      "name": "auth_pending",
+      "status_code": 202,
+      "body": {
+        "ok": true,
+        "pending": true,
+        "request_id": "abf01d9a7fa754851b809deeb3fdbf2c"
+      }
+    },
+    {
+      "name": "auth_success",
+      "status_code": 200,
+      "body": {
+        "ok": true,
+        "pending": false,
+        "token": "f42c0a06f9e632a798a87ecfd4f98182",
+        "expires_seconds": 600
+      }
+    },
+    {
+      "name": "parents_settings",
+      "status_code": 200,
+      "body": {
+        "ok": true,
+        "settings": {
+          "name": "Test child",
+          "age": 8,
+          "language": "en",
+          "daily_minutes": 180,
+          "break_minutes": 40,
+          "bedtime_enabled": true,
+          "bedtime_start": 1320,
+          "bedtime_end": 420,
+          "sound_level": 1
+        },
+        "active": true,
+        "locked_reason": "none",
+        "remaining_seconds": 10797,
+        "progress": {
+          "xp": 0,
+          "level": 1,
+          "badges": 0,
+          "chapter": 0
+        },
+        "passive_buzzer": true,
+        "break_duration_seconds": 120
+      }
+    },
+    {
+      "name": "incorrect_pin",
+      "status_code": 401,
+      "body": {
+        "ok": false,
+        "error": "incorrect_pin"
+      }
+    },
+    {
+      "name": "pin_cooldown",
+      "status_code": 429,
+      "body": {
+        "ok": false,
+        "error": "try_later",
+        "retry_after_seconds": 300
+      }
+    },
+    {
+      "name": "expired_settings",
+      "status_code": 401,
+      "body": {
+        "ok": false,
+        "error": "parent_login_required"
+      }
+    }
+  ],
+  "_meta": {
+    "scope": "Actual firmware routes; simulated HTTP/NVS/clock/display, real ArduinoJson/OpenSSL. Synthetic test credentials only; no physical radio.",
+    "producer": "tests/kids/export_protocol_fixture.py",
+    "source_sha256": {
+      "VIMO_ESP32C3/VIMO_ESP32C3.ino": "41137936cee7582a88a79bcf506138e72e6758140450b36596a0f25ca54362e1",
+      "VIMO_ESP32C3/Connected.h": "28a241293ee32cce0c6b3227bad0fd943aa65c6ff5d3b0e50cec173acd81e393",
+      "VIMO_ESP32C3/Config.h": "1acca377ac8bb4e04357140732e6df029b207f319722767d6f473acfa60c0beb",
+      "VIMO_ESP32C3/kids/KidsRuntime.h": "a5b61f9d1e41cd58675f516c50b11979e6803e8eae77f58974c77ed64197827e",
+      "tests/kids/runtime_host.cpp": "e466175af36092b76eb90b48f3e997beb7199b864445c653220e9240ac80310f",
+      "tests/kids/runtime_host.h": "8b7259a4a6172ba49cd8bcc32273402d7668b3eb30c571d95d8148115ec6515b",
+      "tests/kids/export_protocol_fixture.cpp": "b2b20945886b3e7cdedf1d16d9c211abc6479d655f1c983f4838b822717bbb4c"
+    }
+  }
+}

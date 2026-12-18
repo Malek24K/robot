@@ -1,0 +1,32 @@
+PASS migration seeds exactly the nine approved products
+PASS RPC is security definer with empty search path and authenticated-only execute
+PASS anonymous RPC is denied even with a spoofed local UID setting
+PASS authenticated caller without server identity receives AUTH_REQUIRED
+PASS null request UUID is rejected without a write
+PASS robot is mandatory and duplicate, unknown, empty, null and oversized product lists are rejected
+PASS customer must be an object of known string fields
+PASS name and city enforce two to eighty Unicode characters
+PASS Arabic and Persian phone digits and spacing normalize to the same stored values
+PASS malformed phones fail and seven- and fifteen-digit bounds pass
+PASS notes preserve newline and tab, count Unicode and reject controls or more than five hundred characters
+PASS valid base robot creates a full UUID and identity-based reference without contact data in its receipt
+PASS all nine unique approved products can be requested together
+PASS same canonical payload replays across reordered IDs and normalized customer text
+PASS same request UUID with different customer details is rejected
+PASS same request UUID with different product selection is rejected
+PASS two users can use the same request UUID without sharing requests or receipts
+PASS disabled accessory prevents new requests while an existing canonical replay still succeeds
+PASS disabled robot prevents any new request
+PASS stored item names come from the approved server catalog
+PASS RLS lets each authenticated user read only their own contact and order data
+PASS anonymous and identity-less callers cannot read customer orders
+PASS authenticated callers cannot directly insert, update, delete or truncate requests
+PASS authenticated callers cannot write product names or availability
+PASS three requests per rolling hour are allowed and replays do not consume a fourth slot
+PASS hourly quota is independent for another buyer
+PASS ten requests per rolling day are enforced when older entries leave the hourly window
+PASS RPC acquires a real transaction advisory lock which is released at commit
+PASS rolling back the transaction leaves no request and allows a later retry
+PASS migration rerun preserves requests and owner product names and availability
+
+30/30 local Postgres tests passed; 0 failed.

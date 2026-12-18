@@ -1,0 +1,159 @@
+{
+  "input_dart_count": 32,
+  "fixed_dart_count": 22,
+  "removed_legacy_files": [
+    {
+      "path": "data/datasources/cloud_shop_gateway.dart",
+      "sha256": "e8a6bf3d580132895358236fb2ea896a70da631c60ff81dba73696d2cf11e79a"
+    },
+    {
+      "path": "data/datasources/shop_request_identity_store.dart",
+      "sha256": "23274663323b51e608ffe3f9af8bb32db3de75ef69e63fb5d6a692db9a919301"
+    },
+    {
+      "path": "presentation/widgets/shop_accessory_tile.dart",
+      "sha256": "3c08c71c14553ab6a91ab786741cb09db58d9ea0decc966f73513cdc3cb8e120"
+    },
+    {
+      "path": "presentation/widgets/shop_account_notice.dart",
+      "sha256": "11c443c90ae5c1653e0fffa3fc809e0ff0a99b29e92cb2b4da51a6ed54f87e24"
+    },
+    {
+      "path": "presentation/widgets/shop_browse_content.dart",
+      "sha256": "66c0f944aa1e578a64ded71f911a5765c6ef1e0ad587b2880069d8b774a06a1a"
+    },
+    {
+      "path": "presentation/widgets/shop_customize_content.dart",
+      "sha256": "4cbe015d644916486961a034445cb45fb91334654d264dd2c0d912a8f72217d5"
+    },
+    {
+      "path": "presentation/widgets/shop_hero_card.dart",
+      "sha256": "d6c4903930f4be92d0d5b499918d3fee4b9a2a376888ec131e3d51ec6ac41b86"
+    },
+    {
+      "path": "presentation/widgets/shop_product_image.dart",
+      "sha256": "e57cc5d78c92497ab5cd4f8d679f49eb5cc4e3be5bc6445235a9075c46b77902"
+    },
+    {
+      "path": "presentation/widgets/shop_request_success.dart",
+      "sha256": "7c2ea90e26e84638c8939e2d981db4ff622faab60c019a8adf7211c1d03c6494"
+    },
+    {
+      "path": "presentation/widgets/shop_selection_summary.dart",
+      "sha256": "7be39c0ffe853b0cb000cd28c988ed77f65a613354fdbb75da020c388f2c9231"
+    }
+  ],
+  "retained_files": [
+    {
+      "path": "data/datasources/platform_shop_gateway.dart",
+      "sha256": "a828889e884af85a7db3949cca73c98d6024872f566c5396e873b8b362f20028",
+      "unchanged": true
+    },
+    {
+      "path": "data/datasources/shop_catalog.dart",
+      "sha256": "70f6569af6d1c234aa7e8eedbeb55924f5f1f62c97c43d6a336947ee29e40247",
+      "unchanged": true
+    },
+    {
+      "path": "data/datasources/shop_gateway.dart",
+      "sha256": "fcb069ead0c8d9c7fa4fe580b8eefd46f8aaabde56d7c4ddc631cf6746a72ed6",
+      "unchanged": true
+    },
+    {
+      "path": "data/models/shop_order_model.dart",
+      "sha256": "8ee831c6031402dc9ea2f5cf34f74386bc81538c92bb3c34d5e184c44a721a03",
+      "unchanged": true
+    },
+    {
+      "path": "data/repositories/shop_repository_impl.dart",
+      "sha256": "6d73c99ca98da37bb76cd8ae5314ffa2da59adc8108dbe35483a805b9b2c045d",
+      "unchanged": true
+    },
+    {
+      "path": "domain/entities/shop_models.dart",
+      "sha256": "f6bd4dde61cf2b70264791dc225b84cb80cf0f9dea38b5fd1782d4afa8870ea8",
+      "unchanged": true
+    },
+    {
+      "path": "domain/repositories/shop_repository.dart",
+      "sha256": "e17ef1eeac658d29a85ffc88ed7ce8984d24cf7744aacce8dd411d8a4ae0d101",
+      "unchanged": true
+    },
+    {
+      "path": "domain/usecases/shop_usecases.dart",
+      "sha256": "4c0b67ae504ac1da856c94c1fd70e39d5dc3d61c293933b726e3fbb00ca3eb05",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/manager/shop_cubit.dart",
+      "sha256": "c6e70ccc9176a2a0fde90be8b43ab13f0394ef342452c1c3d051ce40791a8a83",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/manager/shop_state.dart",
+      "sha256": "33b61c605b625da87b60037c94e2a7d6b89d011c141ce861613cc47ad91d40fb",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/screens/shop_screen.dart",
+      "sha256": "534206be97d5d7dcaa4c516a85d02da50eadd9b59c4e2e02f9a88a58e271775e",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/shop_route.dart",
+      "sha256": "83774fd91200f746b7f272bf30bb18244fd88b556e68a51748731c53e8a482bb",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_accessory_sheet.dart",
+      "sha256": "25a126245531f53173ad9990391128832ea2b11cd583308481c7813556f0f314",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_cart_panel.dart",
+      "sha256": "77136e245d931b4665af057fd092c83974ed63eaabff52b761308bb6007d3ca6",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_catalog_content.dart",
+      "sha256": "4064b628a5151faedc93981d4a5ca4f4813da42fc5e7fecebc1cd3f7e8743457",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_custom_request.dart",
+      "sha256": "50b67ca8791812143bfad5b13cbfb6be6aa821c49c33056b43c67ed3673e91ce",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_customer_form.dart",
+      "sha256": "beb5dd7efc20abb4cd672ce9980f591ca587e1297e9635b9f98ea64f6a92cf69",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_entry_card.dart",
+      "sha256": "3494b50d6016673ce2a08b41aa1d0abf900a29ea7f5642b9c68bbdd5afb3544b",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_review_content.dart",
+      "sha256": "6d6a7afc53843adc17242fd5112361f6ce7a50395695b67256df457b00e99c82",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_robot_preview.dart",
+      "sha256": "a213e45f4752bb76c2b662a10c2d6e042ff7f58b7177854023cfe96aa0dd0413",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_step_header.dart",
+      "sha256": "fcef0185ba0982496be3d576294dbdd9a8b267ac57f7be284edee3ce896cd931",
+      "unchanged": true
+    },
+    {
+      "path": "presentation/widgets/shop_ui_components.dart",
+      "sha256": "3327e7a2dc8c54e97b919b6399f3544d2ff40bf58359a304b4610a1282250394",
+      "unchanged": true
+    }
+  ],
+  "active_source_files_modified": 0
+}

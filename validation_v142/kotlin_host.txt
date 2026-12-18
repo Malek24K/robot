@@ -1,0 +1,43 @@
+mnt/data/vimo_work/VIMO_v142_Source/tool/native/MainActivity.kt:111:41: warning: the corresponding parameter in the supertype 'FlutterActivity' is named 'engine'. This may cause problems when calling this function with named arguments.
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+                                        ^
+tmp/nuno_native_mock_zlji1q3v/activity.kt:9:26: warning: parameter 'permission' is never used
+ fun checkSelfPermission(permission: String)=0
+                         ^
+tmp/nuno_native_mock_zlji1q3v/activity.kt:10:25: warning: parameter 'permissions' is never used
+ fun requestPermissions(permissions: Array<String>, requestCode: Int) {}
+                        ^
+tmp/nuno_native_mock_zlji1q3v/activity.kt:10:53: warning: parameter 'requestCode' is never used
+ fun requestPermissions(permissions: Array<String>, requestCode: Int) {}
+                                                    ^
+tmp/nuno_native_mock_zlji1q3v/channel.kt:5:21: warning: parameter 'messenger' is never used
+class MethodChannel(messenger: Any, val name: String) {
+                    ^
+tmp/nuno_native_mock_zlji1q3v/net.kt:11:23: warning: parameter 'v' is never used
+ fun addTransportType(v: Int) = this
+                      ^
+tmp/nuno_native_mock_zlji1q3v/net.kt:12:23: warning: parameter 'v' is never used
+ fun removeCapability(v: Int) = this
+                      ^
+tmp/nuno_native_mock_zlji1q3v/net.kt:13:26: warning: parameter 'v' is never used
+ fun setNetworkSpecifier(v: Any) = this
+                         ^
+tmp/nuno_native_mock_zlji1q3v/net.kt:25:32: warning: parameter 'callback' is never used
+ fun unregisterNetworkCallback(callback: NetworkCallback) {}
+                               ^
+tmp/nuno_native_mock_zlji1q3v/net.kt:26:21: warning: parameter 'request' is never used
+ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) { lastCallback=callback }
+                    ^
+tmp/nuno_native_mock_zlji1q3v/net.kt:26:73: warning: parameter 'timeout' is never used
+ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) { lastCallback=callback }
+                                                                        ^
+PASS native channels and bridgeInfo/version
+PASS settings handler is implemented
+PASS pre-37 local permission guard
+PASS disconnected Wi-Fi fails closed
+PASS arbitrary home Wi-Fi is not a setup route
+PASS manual setup selects and binds 192.168.4.x Wi-Fi
+PASS release clears binding
+PASS join requests VIMO-SETUP- and binds the selected network
+PASS onDestroy cleanup
+Scope: Kotlin source and mocked routing logic only. No Android SDK or device was used.

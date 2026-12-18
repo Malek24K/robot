@@ -1,0 +1,1296 @@
+--- a/.gitignore
++++ b/.gitignore
+@@ -11,3 +11,6 @@
+ __pycache__/
+ *.pyc
+ .DS_Store
++
++# Backups of native source before bridge integration
++.nuno-native-backups/
+--- a/BUILD_ANDROID.cmd
++++ b/BUILD_ANDROID.cmd
+@@ -4,9 +4,15 @@
+ where flutter >nul 2>nul || (echo Flutter is not on PATH. Install Flutter and Android SDK first. & exit /b 1)
+ call dart tool\setup.dart
+ if errorlevel 1 goto failed
++call dart tool\check_android.dart
++if errorlevel 1 goto failed
++call flutter clean
++if errorlevel 1 goto failed
+ call flutter pub get
+ if errorlevel 1 goto failed
+ call flutter analyze --no-fatal-infos
++if errorlevel 1 goto failed
++call dart tool\test_android_bridge.dart
+ if errorlevel 1 goto failed
+ call flutter test
+ if errorlevel 1 goto failed
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,16 @@
++# 1.4.1 — Android setup bridge repair
++
++- Resolve the launcher Activity from AndroidManifest.xml and the actual Gradle namespace. Do not assume dev.nuno.nuno_companion or use applicationId as a namespace.
++- Patch the active generated/known Kotlin host, preserving its package/class name; back up the previous source. Refuse to overwrite custom native logic or silently convert Java/custom hosts.
++- Check the installed native source before build. Add runtime bridge version 141 to distinguish the rebuilt app from a stale install.
++- Catch MissingPluginException from Wi-Fi settings; manual setup still fails closed if Android integration or permission is missing.
++- Manual setup binds only a Wi-Fi network with a 192.168.4.x address, not any available home Wi-Fi network.
++- Check TCP reachability of 192.168.4.1:8080 before showing the code-entry step. This sends no secrets and is not authentication.
++- Correct the HTTP client factory closure. Security 1 and ESP32 firmware are unchanged.
++- Add installer fixture, platform-channel and reachability tests, plus reproducible Kotlin host-mock tests. See VALIDATION.md for which were actually run.
++
++---
++
+ # 1.4.0 — Wi-Fi provisioning source revision
+ 
+ Replaces BLE provisioning with an open, five-minute SoftAP plus Espressif Security 1 and OLED proof code. Removes the runtime BLE dependency. Adds native Android local-only Wi-Fi selection/routing and manual iOS/older Android flow.
+--- a/README_AR.md
++++ b/README_AR.md
+@@ -1,3 +1,11 @@
++# تحديث التطبيق 1.4.1: إصلاح Android وWi-Fi
++
++ابدأ بملف `START_HERE_v141_AR.md` في هذا المجلد.
++هذا تحديث للتطبيق فقط، متوافق مع كود ESP32-C3 الإصدار 1.4.0 المرفق سابقاً.
++ملفات firmware هنا لم تتغير، ولا حاجة لرفعها مجدداً لهذا الإصلاح.
++
++---
++
+ # تطبيق نونو 1.4.0 — إعداد عبر Wi-Fi، بلا BLE
+ 
+ مصدر Flutter كامل مع مولّد ملفات Android/iOS وجسر Wi-Fi. لا توجد ملفات APK/IPA مبنية في هذه الحزمة. اختبارات Flutter وGradle وXcode لم تُشغّل هنا بسبب غياب تلك الأدوات. استخدم كود الروبوت 1.4.0 المرفق في `firmware/`، ولا تخلطه مع firmware القديم.
+--- a/START_HERE_v141_AR.md
++++ b/START_HERE_v141_AR.md
+@@ -0,0 +1,75 @@
++# نونو 1.4.1 — اتصل الهاتف بشبكة نونو لكن التطبيق لا يكمل
++
++الخطأ `MissingPluginException ... nuno/wifi_setup` هو خطأ في ربط التطبيق بجزء Android، وليس دليلاً على كلمة سر خاطئة أو عطل حساس. في الإصدار السابق حتى زر «أنا متصل بالشبكة» يحتاج جزء Android لاختيار مسار Wi-Fi، لذلك الاتصال اليدوي لا يتجاوز نقص هذا الجزء.
++
++## ما تغيّر
++
++أُصلح تثبيت كود Android في الـActivity الفعلية حسب اسم الحزمة والـManifest، بدلاً من مسار ثابت. أُضيف فحص قبل البناء، ورسائل مفهومة عند غياب الربط، ومؤشر إصدار للجزء الأصلي، وفحص وصول إلى خدمة الإعداد قبل طلب رمز الشاشة. أُصلح أيضاً سطر إنشاء http.Client. التشفير، رمز الشاشة، ومفاتيح الجهاز لم تُلغَ.
++
++## لا تغيّر كود الروبوت لهذا الإصلاح
++
++اترك كود ESP32-C3 الإصدار 1.4.0 المرفوع سابقاً. ملفات firmware في هذه الحزمة لم تتغير. لا تمسح الفلاش أو بيانات التطبيق ولا تغيّر التوصيلات بسبب MissingPluginException.
++
++## بناء وتثبيت التطبيق
++
++1. احفظ نسخة احتياطية من مشروعك. فك ضغط المصدر الكامل في مجلد جديد، أو فك الرقعة فوق جذر مشروع التطبيق الحالي مع استبدال الملفات المذكورة فقط. الجذر هو مجلد pubspec.yaml. لا تنسخ lib وحده.
++2. أوقف جلسة تشغيل Flutter القديمة بزر Stop. من الطرفية داخل الجذر على Windows شغّل:
++
++```powershell
++.\BUILD_ANDROID.cmd
++```
++
++يحتاج الكمبيوتر Flutter وAndroid SDK. السكربت ينفّذ setup ويفحص ملف Android الفعلي، ثم clean وpub get والتحليل والاختبارات وبناء APK. إن توقف، أصلح أول خطأ ولا تثبّت ملف APK قديم.
++
++3. عند نجاح البناء، ثبّت:
++
++```text
++build/app/outputs/flutter-apk/app-debug.apk
++```
++
++بديل مباشر مع هاتف موصول بالكمبيوتر لتشغيل التطبيق الجديد:
++
++```powershell
++.\START_WINDOWS.cmd
++```
++
++على macOS/Linux استخدم `bash build_android.sh` أو `bash start.sh`.
++
++لا يكفي Hot Reload أو Hot Restart بعد تعديل Kotlin. لا يلزم إلغاء تثبيت التطبيق أو مسح بياناته. إذا بُنيت نسخة باسم حزمة مختلف فقد تظهر كتطبيق ثانٍ؛ شغّل النسخة التي تعرض علامة الإصدار أدناه. لا تحذف النسخة القديمة قبل حفظ بياناتها.
++
++## كيف تتأكد أن الهاتف يشغّل الإصلاح
++
++في صفحة إعداد نونو، ابحث عن:
++
++```text
++دعم Android مدمج — إصدار 141
++```
++
++ظهورها يثبت أن القناة الجديدة ترد داخل التطبيق المثبّت، لكنه ليس دليلاً على اكتمال إعداد الروبوت. عدم ظهورها يستدعي فحص APK والتثبيت، وليس تغيير البطارية أو الشبكة.
++
++## الربط بعد التثبيت
++
++افتح وضع إعداد نونو. إذا انتهت نافذة الخمس دقائق، اضغط زر التشغيل والمس الرأس معاً ست ثوانٍ ثم اترك الاثنين خارج جلسة التركيز. اتصل من إعدادات الهاتف بشبكة NUNO-SETUP الخاصة بروبوتك ووافق على البقاء متصلاً دون إنترنت.
++
++ارجع إلى التطبيق واضغط «أنا متصل بشبكة نونو — تابع». سيختبر الوصول إلى 192.168.4.1 على المنفذ 8080. هذا اختبار منفذ فقط، وليس صفحة ويب ولا تجاوزاً للتحقق. بعدها أدخل رمز شاشة الروبوت من ثمانية أرقام، ثم اختر شبكة البيت 2.4 GHz وكلمة سرها. لا تدخل كلمة سر البيت في خانة رمز الروبوت.
++
++بعد تأكيد نجاح ربط نونو، ارجع بالهاتف إلى شبكة البيت واضغط إعادة الاتصال. أبقِ شبكة نونو أثناء الإعداد إلى أن يطلب التطبيق الانتقال.
++
++## إذا لم يكتمل
++
++- ما زال يظهر MissingPluginException أو رسالة دعم Android غير مدمج: شُغّلت نسخة غير مجهّزة؛ تحقق من البناء الفعلي والعلامة 141. الاتصال اليدوي لا يعالج نقص الكود الأصلي.
++- ظهر تعذّر الوصول إلى 192.168.4.1:8080: تأكد من بقاء نافذة الإعداد، ووافق على الشبكة بلا إنترنت؛ أوقف بيانات الهاتف وVPN مؤقتاً للتشخيص، وأعد الاتصال. هذه ليست بديلاً عن إصلاح ربط Android.
++- وصلت لرمز الشاشة لكنه رُفض، أو تعطل الربط بعده: احتفظ بنص رسالة التطبيق وسجل Serial الذي يبدأ بـ[SETUP]؛ هذه مرحلة مختلفة عن MissingPluginException. لا تنشر كلمة سر البيت أو مفتاح API أو رمز الشاشة.
++
++لا ترسل كلمة سر Wi-Fi أو مفتاح الروبوت في تقارير الأعطال.
++
++## نطاق التحقق
++
++نجحت اختبارات Kotlin مع بدائل برمجية لـAndroid، وفحوص تطابق المصدر والبروتوكول. لم يتوفر Flutter/Dart أو Android SDK هنا، لذلك لم يُبنَ APK ولم تُجرَ تجربة على هاتف وروبوت فعليين. راجع VALIDATION.md للتفاصيل؛ هذه حزمة مصدر، وليست تطبيقاً مجمّعاً مضمون التشغيل على الأجهزة.
++
++## المراجع الرسمية
++
++- https://api.flutter.dev/flutter/services/MissingPluginException-class.html
++- https://docs.flutter.dev/tools/hot-reload
++- https://docs.flutter.dev/platform-integration/platform-channels
++- https://developer.android.com/reference/android/net/ConnectivityManager#bindProcessToNetwork(android.net.Network)
+--- a/START_WINDOWS.cmd
++++ b/START_WINDOWS.cmd
+@@ -3,6 +3,10 @@
+ cd /d "%~dp0"
+ call dart tool\setup.dart
+ if errorlevel 1 exit /b 1
++call dart tool\check_android.dart
++if errorlevel 1 exit /b 1
++call flutter clean
++if errorlevel 1 exit /b 1
+ call flutter pub get
+ if errorlevel 1 exit /b 1
+ call flutter run %*
+--- a/VALIDATION.md
++++ b/VALIDATION.md
+@@ -1,50 +1,24 @@
+-# Validation status — NUNO 1.4.0 source revision
++# NUNO app 1.4.1 — actual validation scope
+ 
+-## What was actually executed
++## Executed in this environment
+ 
+-The included logs were generated against this revision, not copied as proof from a previous release.
++- Compiled the actual modified `tool/native/MainActivity.kt` with the Kotlin compiler against small **host stubs**, then executed eight mock cases: channel/version registration, settings method, pre-37 permission guard, no-network failure, rejection of arbitrary home Wi-Fi, selection/binding of 192.168.4.x Wi-Fi, release, and destroy cleanup. PASS. This is **not compilation against Android/Flutter SDKs**, and cannot prove real-device behavior. Logs: `validation_v141/kotlin_mock_compile.log` and `kotlin_mock_tests.txt`. Reproduce: `python tests/native_bridge/run.py`.
++- 20 existing cross-file source/protocol contract checks. PASS. Log: `validation_v141/source_contracts.txt`. Reproduce: `python tools/check_contracts.py`.
++- Independent Python Security 1 known-answer fixture verification. PASS. Log: `validation_v141/security_fixture.txt`. This does not execute Dart or test encryption on a phone.
++- Byte comparison: all bundled firmware files and `lib/services/provisioning_security.dart` unchanged from the supplied 1.4.0 archive. The transport only changes the client factory construction, not endpoint/cookie/encryption rules.
+ 
+-| Scope | Result | Evidence |
+-|---|---|---|
+-| Actual tickPairing extracted into C++ time/network mocks | PASS | Firmware/validation/test_wifi_timing.txt |
+-| Actual startup/main-loop policy with mocks | PASS | Firmware/validation/test_startup.txt |
+-| Six-second gesture/release guard | PASS | Firmware/validation/test_pairing_gesture.txt |
+-| Actual teardown + home-interface authorization guard | PASS | Firmware/validation/test_setup_teardown.txt |
+-| Personality NVS failure/idempotency cases | PASS | Firmware/validation/test_personality_storage.txt |
+-| Digital touch / sleep and wake source tests | PASS | Firmware/validation/test_digital_touch.txt, test_sleep_flow.txt |
+-| Button, buzzer, focus/routine C++ host tests | PASS | Firmware/validation/button.txt, buzzer.txt, logic.txt |
+-| Embedded WebUI JavaScript response-order logic | PASS | Firmware/validation/web_ui.txt |
+-| Twenty cross-file source contract checks | PASS | App/docs/static_contract_results.json |
+-| Independent Python X25519/PoP/AES-CTR known-answer fixture | PASS | App/docs/security_fixture_check.txt |
++## Added, but NOT executed here
+ 
+-The host runner performed 14 successful steps: 7 Python harnesses that compile source fragments, 3 direct C++ compiles plus executions, and 1 Node logic test. The source fragments use mocks instead of the ESP SDK/radio. This validates selected logic and regressions, NOT the entire firmware, native bindings or an end-to-end pairing.
++Flutter/Dart are not installed in this runtime and the SDK download was unavailable. Therefore the following are provided for the user's build environment, **not claimed as passing**:
+ 
+-## What was NOT executed / not established
++- `dart tool/test_android_bridge.dart`: nine installer fixtures including package differences, fully qualified launcher, Groovy, idempotence/backup, legacy upgrade, custom/Java refusal, missing bridge, and stale unused Activity.
++- `flutter test`: existing tests plus six Wi-Fi channel tests and three reachability tests.
++- `flutter analyze`, complete Android Gradle build, APK generation/installation, iOS build.
+ 
+-- Full ESP32 Arduino compile, link, flash image sizing and upload: NOT RUN. Arduino CLI / ESP32 cross-toolchain unavailable.
+-- Flutter/Dart analyzer and Flutter tests (including new HTTP/cookie tests): NOT RUN. Flutter/Dart unavailable.
+-- Android Gradle build, APK installation, runtime permission/picker/routing behaviour: NOT RUN.
+-- iOS/Xcode/IPA signing, local-network permission, physical iPhone handoff: NOT RUN.
+-- ESP32-C3 board, OLED, Wi-Fi RF/channel changes, router interoperability, long-duration reconnect, reboot/power measurements: NOT RUN.
+-- Graphical message-canvas test: attempted, timed out, NO PASS result. Other browser/OLED renderer tests not rerun for this revision.
+-- Independent security audit, credential confidentiality under an active attacker, hardware key storage hardening: NOT established by these tests.
++No APK or firmware BIN is included. This repair is source code plus build/test helpers. No physical ESP32-C3, Android phone, home router, AP handoff, VPN/mobile data combination or actual end-to-end encrypted provisioning was tested.
+ 
+-No APK, IPA, BIN, ELF or precompiled firmware is supplied. Source/build helpers are complete as files, but integration may still reveal compiler, dependency, platform or device issues. The prior reset log alone did not establish a BLE cause; this change must not be treated as proof that the reset was solved.
++## Device acceptance
+ 
+-## Reproduce checks
++Run the full build in a supported Flutter/Android environment and install that result. On the setup screen, verify `دعم Android مدمج — إصدار 141`. Join the active NUNO-SETUP network and select manual continue. The app should reach the code page only after the TCP service responds, then use the OLED code and the unchanged Security 1 handshake. Check wrong code, expired setup window, denied permission, mobile data/VPN, wrong home password, successful handoff and saved reconnect separately.
+ 
+-From Firmware: `python tests/run_host_tests.py` (requires Python3, g++, Node).
+-From App: `python tools/check_contracts.py` and `python tools/check_security_fixture.py` (the latter needs Python cryptography).
+-For the actual app: `dart tool/setup.dart`, `flutter pub get`, `flutter analyze`, `flutter test`, then `flutter build apk --debug`.
+-For actual firmware: follow README_FIRST.txt or `python build_firmware.py --install` on a computer with Arduino CLI and Internet.
+-
+-## Required hardware acceptance checks
+-
+-1. USB-only boot with working OLED and no saved network: open AP, 8-digit code, five-minute closure. Configured boot: no AP.
+-2. Wrong screen code must not yield a key/network list; correct code must permit encrypted setup. Confirm no cleartext SSID/password/API key is sent as an application payload on the setup channel.
+-3. Wrong Wi-Fi password, absent router, and storage error must not replace previous settings. Try a different router channel to exercise AP+STA interruption/recovery.
+-4. Successful join: app persists identity, setup closes, ordinary control works only through home LAN. Verify /v1 endpoints are denied while setup is active, including by targeting the STA address.
+-5. Kill/reopen app after submitting Wi-Fi: recover pending identity on the home network. Repeat after screen timeout, manual Wi-Fi switch, Android permission rejection and cancelled picker.
+-6. Reboot, router restart, changed DHCP address, focus/face/touch/button/buzzer functions, optional cloud/Couple. Record Serial output if reboot continues; do not infer a cause from the reset header alone.
+-
+-These acceptance checks are a checklist for real hardware, not a statement that they have passed.
++The screenshot establishes that a platform handler was missing in the installed app; it does not establish which command was omitted or the user's actual Android package/Activity name. The old installer hard-coded one package and could leave a different active Activity unmodified. The repair addresses that source defect and improves diagnostics; additional hardware or protocol failures may still need their own evidence.
+--- a/build_android.sh
++++ b/build_android.sh
+@@ -3,8 +3,11 @@
+ cd "$(dirname "$0")"
+ command -v flutter >/dev/null || { echo 'Install Flutter and Android SDK first.' >&2; exit 1; }
+ dart tool/setup.dart
++dart tool/check_android.dart
++flutter clean
+ flutter pub get
+ flutter analyze --no-fatal-infos
++dart tool/test_android_bridge.dart
+ flutter test
+ flutter build apk --debug
+ printf 'APK: %s/build/app/outputs/flutter-apk/app-debug.apk\n' "$PWD"
+--- a/docs/EXISTING_PROJECT.md
++++ b/docs/EXISTING_PROJECT.md
+@@ -1,11 +1,15 @@
+-# Updating an existing checkout
++# Updating an existing checkout — 1.4.1
+ 
+-Back up your old source and signing configuration. Use this complete App tree and Firmware revision together; do not copy only lib. Run `dart tool/setup.dart` in this tree to generate/patch the native Android and iOS projects, then rebuild the app fully.
++Back up the source and signing files first. Copy the supplied full app tree, or apply the 1.4.1 patch to the existing app root (the folder containing pubspec.yaml), then run BUILD_ANDROID.cmd / build_android.sh. Copying lib alone is NOT sufficient.
+ 
+-The setup tool assumes the NUNO package `dev.nuno.nuno_companion`, its default manifest layout, and the generated Flutter template. It is idempotent for this project, not a general-purpose migrator for arbitrary custom Gradle/plist configurations. A customized existing checkout should merge the supplied MainActivity and manifest/plist changes manually rather than overwrite signing/build customizations blindly.
++The installer now resolves the launcher Activity in the main Android manifest using the actual Gradle namespace, including a fully qualified Activity name. It patches the active Kotlin source, not a hard-coded unrelated package. applicationId, signing configuration and namespace are not changed. A source backup is written outside Android source roots, under .nuno-native-backups.
+ 
+-Removed: flutter_reactive_ble, nuno/bluetooth bridge, BLE runtime permission requirements. Added: nuno/wifi_setup bridge with join/useConnected/release/settings, local-only Wi-Fi routing and Nearby Wi-Fi permission on Android 13+, location on older request-network devices. Existing nuno/local_network permission bridge retained; target SDK defaults to36. `dart tool/setup.dart --android-target=37` explicitly opts into SDK37 plus local-network permission; use an SDK/toolchain supporting that target.
++Supported hosts: ordinary generated Kotlin FlutterActivity and the supplied NUNO 1.4.0 / 1.4.1 host. Custom Activity logic, Java hosts, activity-alias manifests, multiple launcher Activities and dynamic namespace/Activity expressions fail safely rather than being overwritten. For such projects use a clean folder from this release or manually merge the provided native bridge while preserving project customizations. Custom flavor/source-set overrides still need review; the checker inspects the main source set.
+ 
+-iOS setup is manual through Settings and includes NSLocalNetworkUsageDescription and Bonjour _nuno._tcp. The setup script is tailored to this app's plist, not to preserving arbitrary nested ATS dictionaries. Platform build, signing and device verification are still required.
++The new source check and the runtime version marker help distinguish source integration from the actual installed APK. A successful source check does not prove that a new APK was installed. Hot reload/hot restart do not recompile Kotlin.
+ 
+-Existing paired_device secure-storage record and NVS keys are preserved. A previously paired phone may reconnect directly on the home LAN after both components are upgraded; the new setup flow is available for reconfiguration. The old BLE application cannot configure the new firmware.
++The native bridge still routes local-only Wi-Fi traffic to the setup network and releases process binding before home-LAN discovery. Setup port, Security 1, the device API and firmware protocol remain unchanged.
++
++The firmware folder is byte-for-byte unchanged from 1.4.0; do not erase robot NVS or reflash just for this app repair. The application version is now 1.4.1+7. Updating an existing installed app with its original package/signing preserves app identity. A newly generated project with a different package installs as a separate app; do not accidentally launch the old one.
++
++The existing iOS plist/bootstrap path was not changed by this repair and still requires normal iOS/Xcode testing. The Android installer is deliberately not a general custom-project migration tool.
+--- a/docs/VALIDATION_v140_SOURCE.md
++++ b/docs/VALIDATION_v140_SOURCE.md
+@@ -0,0 +1,50 @@
++# Validation status — NUNO 1.4.0 source revision
++
++## What was actually executed
++
++The included logs were generated against this revision, not copied as proof from a previous release.
++
++| Scope | Result | Evidence |
++|---|---|---|
++| Actual tickPairing extracted into C++ time/network mocks | PASS | Firmware/validation/test_wifi_timing.txt |
++| Actual startup/main-loop policy with mocks | PASS | Firmware/validation/test_startup.txt |
++| Six-second gesture/release guard | PASS | Firmware/validation/test_pairing_gesture.txt |
++| Actual teardown + home-interface authorization guard | PASS | Firmware/validation/test_setup_teardown.txt |
++| Personality NVS failure/idempotency cases | PASS | Firmware/validation/test_personality_storage.txt |
++| Digital touch / sleep and wake source tests | PASS | Firmware/validation/test_digital_touch.txt, test_sleep_flow.txt |
++| Button, buzzer, focus/routine C++ host tests | PASS | Firmware/validation/button.txt, buzzer.txt, logic.txt |
++| Embedded WebUI JavaScript response-order logic | PASS | Firmware/validation/web_ui.txt |
++| Twenty cross-file source contract checks | PASS | App/docs/static_contract_results.json |
++| Independent Python X25519/PoP/AES-CTR known-answer fixture | PASS | App/docs/security_fixture_check.txt |
++
++The host runner performed 14 successful steps: 7 Python harnesses that compile source fragments, 3 direct C++ compiles plus executions, and 1 Node logic test. The source fragments use mocks instead of the ESP SDK/radio. This validates selected logic and regressions, NOT the entire firmware, native bindings or an end-to-end pairing.
++
++## What was NOT executed / not established
++
++- Full ESP32 Arduino compile, link, flash image sizing and upload: NOT RUN. Arduino CLI / ESP32 cross-toolchain unavailable.
++- Flutter/Dart analyzer and Flutter tests (including new HTTP/cookie tests): NOT RUN. Flutter/Dart unavailable.
++- Android Gradle build, APK installation, runtime permission/picker/routing behaviour: NOT RUN.
++- iOS/Xcode/IPA signing, local-network permission, physical iPhone handoff: NOT RUN.
++- ESP32-C3 board, OLED, Wi-Fi RF/channel changes, router interoperability, long-duration reconnect, reboot/power measurements: NOT RUN.
++- Graphical message-canvas test: attempted, timed out, NO PASS result. Other browser/OLED renderer tests not rerun for this revision.
++- Independent security audit, credential confidentiality under an active attacker, hardware key storage hardening: NOT established by these tests.
++
++No APK, IPA, BIN, ELF or precompiled firmware is supplied. Source/build helpers are complete as files, but integration may still reveal compiler, dependency, platform or device issues. The prior reset log alone did not establish a BLE cause; this change must not be treated as proof that the reset was solved.
++
++## Reproduce checks
++
++From Firmware: `python tests/run_host_tests.py` (requires Python3, g++, Node).
++From App: `python tools/check_contracts.py` and `python tools/check_security_fixture.py` (the latter needs Python cryptography).
++For the actual app: `dart tool/setup.dart`, `flutter pub get`, `flutter analyze`, `flutter test`, then `flutter build apk --debug`.
++For actual firmware: follow README_FIRST.txt or `python build_firmware.py --install` on a computer with Arduino CLI and Internet.
++
++## Required hardware acceptance checks
++
++1. USB-only boot with working OLED and no saved network: open AP, 8-digit code, five-minute closure. Configured boot: no AP.
++2. Wrong screen code must not yield a key/network list; correct code must permit encrypted setup. Confirm no cleartext SSID/password/API key is sent as an application payload on the setup channel.
++3. Wrong Wi-Fi password, absent router, and storage error must not replace previous settings. Try a different router channel to exercise AP+STA interruption/recovery.
++4. Successful join: app persists identity, setup closes, ordinary control works only through home LAN. Verify /v1 endpoints are denied while setup is active, including by targeting the STA address.
++5. Kill/reopen app after submitting Wi-Fi: recover pending identity on the home network. Repeat after screen timeout, manual Wi-Fi switch, Android permission rejection and cancelled picker.
++6. Reboot, router restart, changed DHCP address, focus/face/touch/button/buzzer functions, optional cloud/Couple. Record Serial output if reboot continues; do not infer a cause from the reset header alone.
++
++These acceptance checks are a checklist for real hardware, not a statement that they have passed.
+--- a/lib/services/local_network_access.dart
++++ b/lib/services/local_network_access.dart
+@@ -14,7 +14,7 @@
+         throw const AppFailure('امنح التطبيق إذن الشبكة المحلية من إعدادات الهاتف، ثم اضغط اتصال.');
+       }
+     } on MissingPluginException {
+-      throw const AppFailure('أكمل إعداد Android بواسطة tool/setup.dart ثم أعد بناء التطبيق؛ Hot Reload وحده لا يكفي.');
++      throw const AppFailure('نسخة التطبيق المثبّتة تفتقد دعم Android للشبكة. شغّل BUILD_ANDROID.cmd من مجلد المشروع المصحّح وثبّت APK الجديد؛ Hot Reload والاتصال اليدوي وحدهما لا يكفيان.');
+     } on PlatformException {
+       throw const AppFailure('تعذّر طلب إذن الشبكة المحلية. راجع أذونات التطبيق ثم أعد الاتصال.');
+     }
+--- a/lib/services/provisioning_http.dart
++++ b/lib/services/provisioning_http.dart
+@@ -5,7 +5,7 @@
+ /// The session cookie is mandatory across HTTP socket changes; never log it.
+ class ProvisioningHttp {
+   ProvisioningHttp({http.Client Function()? clientFactory})
+-      : _factory = clientFactory ?? http.Client;
++      : _factory = clientFactory ?? (() => http.Client());
+   final http.Client Function() _factory;
+   http.Client? _client;
+   String _cookie = '';
+--- a/lib/services/setup_reachability.dart
++++ b/lib/services/setup_reachability.dart
+@@ -0,0 +1,29 @@
++import 'dart:async';
++import 'dart:io';
++import '../core/utils.dart';
++import 'provisioning_http.dart';
++
++/// Checks only the TCP endpoint. No PIN, password or device key is sent.
++/// An open port is NOT authentication: Security 1 is still required afterwards.
++class SetupReachability {
++  static Future<void> _probe() async {
++    final socket = await Socket.connect(
++      ProvisioningHttp.base.host, ProvisioningHttp.base.port,
++      timeout: const Duration(seconds: 4),
++    );
++    socket.destroy();
++  }
++
++  static Future<void> ensure({Future<void> Function()? probe}) async {
++    try {
++      await (probe ?? _probe)();
++    } on SocketException {
++      throw const AppFailure('تعذّر الوصول إلى خدمة إعداد نونو على 192.168.4.1:8080. '
++          'تأكد أن شبكة NUNO-SETUP ما زالت مفتوحة وأنك وافقت على البقاء بدون إنترنت. '
++          'للتشخيص، أوقف بيانات الهاتف وVPN مؤقتاً، ثم أعد المحاولة.');
++    } on TimeoutException {
++      throw const AppFailure('لم ترد خدمة إعداد نونو خلال المهلة. '
++          'أعد فتح وضع الإعداد على الروبوت، واتصل بشبكته، ثم اضغط «أنا متصل — تابع».');
++    }
++  }
++}
+--- a/lib/services/softap_setup.dart
++++ b/lib/services/softap_setup.dart
+@@ -5,6 +5,7 @@
+ import 'provisioning_http.dart';
+ import 'provisioning_security.dart';
+ import 'setup_models.dart';
++import 'setup_reachability.dart';
+ import 'wifi_setup_access.dart';
+ 
+ class SetupLinkLost implements Exception {
+@@ -37,13 +38,16 @@
+ 
+   Future<void> connect({bool manual = false}) => _run(() async {
+     _resetSession(); _pin = ''; _id = ''; _key = ''; connectedIp = '';
+-    networks = [];
++    networks = []; phase = 'connect'; status = 'تجهيز اتصال Wi-Fi…'; _notify();
+     if (manual) {
+       await WifiSetupAccess.useConnectedNetwork();
+     } else if (!await WifiSetupAccess.join()) {
+       status = 'اختر NUNO-SETUP من إعدادات Wi-Fi، ثم ارجع واضغط «أنا متصل بالشبكة». لا تحتاج كلمة سر للشبكة.';
+       phase = 'connect'; return;
+     }
++    if (_disposed) return;
++    status = 'فحص الوصول إلى نونو على 192.168.4.1:8080…'; _notify();
++    await SetupReachability.ensure();
+     if (_disposed) return;
+     phase = 'code'; status = 'أدخل الرمز الظاهر على شاشة الروبوت، وليس كلمة سر Wi-Fi.';
+   });
+--- a/lib/services/wifi_setup_access.dart
++++ b/lib/services/wifi_setup_access.dart
+@@ -40,7 +40,20 @@
+       throw const AppFailure('على iPhone: افتح الإعدادات ← Wi-Fi، واختر الشبكة المطلوبة ثم ارجع إلى نونو.');
+     }
+     try { await _channel.invokeMethod<void>('settings'); }
++    on MissingPluginException {
++      throw const AppFailure('دعم Wi-Fi غير مدمج في نسخة التطبيق المثبّتة. شغّل BUILD_ANDROID.cmd من مجلد المشروع المصحّح ثم ثبّت APK الجديد؛ الاتصال اليدوي بالشبكة وحده لا يصلح هذا الخطأ.');
++    }
+     on PlatformException { throw const AppFailure('افتح إعدادات Wi-Fi من الهاتف مباشرة.'); }
++  }
++
++  /// A diagnostic only: its absence must never be treated as successful setup.
++  static Future<int?> bridgeVersion() async {
++    if (!_android) return null;
++    try {
++      final value = await _channel.invokeMapMethod<String, dynamic>('bridgeInfo');
++      return value?['version'] is int ? value!['version'] as int : null;
++    } on MissingPluginException { return null; }
++    on PlatformException { return null; }
+   }
+ 
+   static Future<void> release() async {
+--- a/lib/ui/screens/pairing_screen.dart
++++ b/lib/ui/screens/pairing_screen.dart
+@@ -17,10 +17,17 @@
+   final _pin = TextEditingController(), _ssid = TextEditingController(), _password = TextEditingController();
+   bool _saving = false, _saved = false, _ready = false, _obscure = true, _checkpoint = false;
+   String _handoffError = '';
++  int? _bridgeVersion;
++
++  Future<void> _checkBridge() async {
++    final version = await WifiSetupAccess.bridgeVersion();
++    if (mounted) setState(() => _bridgeVersion = version);
++  }
+ 
+   @override
+   void initState() {
+     super.initState();
++    _checkBridge();
+     widget.app.setProvisioning(true, notify: false);
+     // Do NOT close setup on pause: Android's Wi-Fi picker and manual settings
+     // pause the activity. Closing here would cancel the user's connection.
+@@ -89,6 +96,8 @@
+     return PopScope(canPop: !locked, child: Scaffold(
+       appBar: AppBar(title: const Text('إعداد نونو عبر Wi-Fi')),
+       body: SafeArea(child: PageBody(children: [
++        if (_bridgeVersion != null)
++          Text('دعم Android مدمج — إصدار $_bridgeVersion', style: const TextStyle(fontSize: 12)),
+         if (_saved) ...[
+           SectionHeading(_ready ? 'نونو جاهز.' : 'اتصل نونو بالبيت.', subtitle: _ready
+             ? 'التحكم الآن عبر شبكة البيت فقط.' : 'شبكة الإعداد ستنطفئ. أعد هاتفك لنفس شبكة البيت واضغط إعادة الاتصال.'),
+@@ -116,7 +125,7 @@
+             OutlinedButton(onPressed: locked ? null : _settings, child: const Text('فتح إعدادات Wi-Fi')),
+             TextButton(onPressed: locked ? null : () => _setup.connect(manual: true),
+               child: const Text('أنا متصل بشبكة نونو — تابع')),
+-            const Text('على iPhone أو Android القديم: اختر الشبكة من الإعدادات ثم ارجع واضغط «أنا متصل».', style: TextStyle(fontSize: 12)),
++            const Text('الاتصال بالشبكة لا يكفي وحده: اضغط «أنا متصل» لفحص الوصول إلى نونو، ثم أدخل رمز شاشته. على iPhone اختر الشبكة من الإعدادات يدوياً.', style: TextStyle(fontSize: 12)),
+           ])),
+           if (_setup.phase == 'code') Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+             const Text('الشبكة مفتوحة، لكن معلومات الربط تُرسل داخل جلسة مشفّرة بعد التحقق من هذا الرمز.'),
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -1,7 +1,7 @@
+ name: nuno_companion
+ description: Arabic desktop robot companion with real ESP32 Wi-Fi and Supabase messaging.
+ publish_to: none
+-version: 1.4.0+6
++version: 1.4.1+7
+ 
+ environment:
+   sdk: '>=3.9.0 <4.0.0'
+--- a/start.sh
++++ b/start.sh
+@@ -2,5 +2,7 @@
+ set -euo pipefail
+ cd "$(dirname "$0")"
+ dart tool/setup.dart
++dart tool/check_android.dart
++flutter clean
+ flutter pub get
+ flutter run "$@"
+--- a/test/setup_reachability_test.dart
++++ b/test/setup_reachability_test.dart
+@@ -0,0 +1,23 @@
++import 'dart:async';
++import 'dart:io';
++import 'package:flutter_test/flutter_test.dart';
++import '../lib/core/utils.dart';
++import '../lib/services/setup_reachability.dart';
++
++void main() {
++  test('successful reachability check completes without any authentication data', () async {
++    var probes = 0;
++    await SetupReachability.ensure(probe: () async { probes++; });
++    expect(probes, 1);
++  });
++  test('socket failure is distinct from a missing plugin', () async {
++    await expectLater(SetupReachability.ensure(probe: () async {
++      throw const SocketException('unreachable');
++    }), throwsA(isA<AppFailure>().having((e) => e.message, 'message', contains('192.168.4.1:8080'))));
++  });
++  test('timeout prompts a fresh setup window rather than retrying credentials', () async {
++    await expectLater(SetupReachability.ensure(probe: () async {
++      throw TimeoutException('unreachable');
++    }), throwsA(isA<AppFailure>().having((e) => e.message, 'message', contains('وضع الإعداد'))));
++  });
++}
+--- a/test/wifi_setup_access_test.dart
++++ b/test/wifi_setup_access_test.dart
+@@ -0,0 +1,51 @@
++import 'package:flutter/foundation.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_test/flutter_test.dart';
++import '../lib/core/utils.dart';
++import '../lib/services/wifi_setup_access.dart';
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  const local = MethodChannel('nuno/local_network');
++  const wifi = MethodChannel('nuno/wifi_setup');
++  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
++  setUp(() { debugDefaultTargetPlatformOverride = TargetPlatform.android; });
++  tearDown(() {
++    messenger.setMockMethodCallHandler(local, null);
++    messenger.setMockMethodCallHandler(wifi, null);
++    debugDefaultTargetPlatformOverride = null;
++  });
++
++  test('missing settings handler becomes actionable AppFailure, not raw exception', () async {
++    await expectLater(WifiSetupAccess.openSettings(), throwsA(isA<AppFailure>()
++        .having((e) => e.message, 'message', contains('BUILD_ANDROID.cmd'))));
++  });
++  test('manual network join fails closed when local bridge was not built', () async {
++    await expectLater(WifiSetupAccess.useConnectedNetwork(), throwsA(isA<AppFailure>()
++        .having((e) => e.message, 'message', contains('BUILD_ANDROID.cmd'))));
++  });
++  test('manual network join calls permission guard then Wi-Fi binding', () async {
++    final calls = <String>[];
++    messenger.setMockMethodCallHandler(local, (call) async { calls.add(call.method); return true; });
++    messenger.setMockMethodCallHandler(wifi, (call) async { calls.add(call.method); return true; });
++    await WifiSetupAccess.useConnectedNetwork();
++    expect(calls, ['ensure', 'useConnected']);
++  });
++  test('no connected NUNO Wi-Fi is not reported as success', () async {
++    messenger.setMockMethodCallHandler(local, (_) async => true);
++    messenger.setMockMethodCallHandler(wifi, (_) async => false);
++    await expectLater(WifiSetupAccess.useConnectedNetwork(), throwsA(isA<AppFailure>()));
++  });
++  test('permission failure cannot be bypassed by manual connection', () async {
++    var reachedWifi = false;
++    messenger.setMockMethodCallHandler(local, (_) async => false);
++    messenger.setMockMethodCallHandler(wifi, (_) async { reachedWifi = true; return true; });
++    await expectLater(WifiSetupAccess.useConnectedNetwork(), throwsA(isA<AppFailure>()));
++    expect(reachedWifi, false);
++  });
++  test('bridge version distinguishes a rebuilt native host', () async {
++    expect(await WifiSetupAccess.bridgeVersion(), isNull);
++    messenger.setMockMethodCallHandler(wifi, (_) async => {'version': 141, 'activity': 'com.test.MainActivity'});
++    expect(await WifiSetupAccess.bridgeVersion(), 141);
++  });
++}
+--- a/tests/native_bridge/make_stubs.py
++++ b/tests/native_bridge/make_stubs.py
+@@ -0,0 +1,137 @@
++from pathlib import Path
++r=Path(__file__).parent
++sources={
++'context.kt': '''package android.content
++import android.net.ConnectivityManager
++open class Context {
++ companion object { const val CONNECTIVITY_SERVICE = "connectivity" }
++ val testManager = ConnectivityManager()
++ open fun getSystemService(name: String): Any = testManager
++}
++class Intent(val action: String)
++''',
++'pm.kt': '''package android.content.pm
++object PackageManager { const val PERMISSION_GRANTED = 0 }
++class ApplicationInfo { var targetSdkVersion = 36 }
++''',
++'net.kt': '''package android.net
++import java.net.InetAddress
++class Network(val id: Int)
++class LinkAddress(val address: InetAddress)
++class LinkProperties(val linkAddresses: List<LinkAddress>)
++class NetworkCapabilities(private val wifi: Boolean = true) {
++ companion object { const val TRANSPORT_WIFI=1; const val NET_CAPABILITY_INTERNET=12 }
++ fun hasTransport(transport: Int) = wifi && transport == TRANSPORT_WIFI
++}
++class NetworkRequest { class Builder {
++ fun addTransportType(v: Int) = this
++ fun removeCapability(v: Int) = this
++ fun setNetworkSpecifier(v: Any) = this
++ fun build() = NetworkRequest()
++}}
++class ConnectivityManager {
++ var allNetworks = arrayOf<Network>()
++ var bound: Network? = null
++ val properties = mutableMapOf<Network, LinkProperties>()
++ val capabilities = mutableMapOf<Network, NetworkCapabilities>()
++ fun getNetworkCapabilities(network: Network) = capabilities[network]
++ fun getLinkProperties(network: Network) = properties[network]
++ fun bindProcessToNetwork(network: Network?): Boolean { bound=network; return true }
++ fun unregisterNetworkCallback(callback: NetworkCallback) {}
++ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) {}
++ open class NetworkCallback {
++ open fun onAvailable(network: Network) {}
++ open fun onUnavailable() {}
++ open fun onLost(network: Network) {}
++ }
++}
++''',
++'wifi.kt': '''package android.net.wifi
++import android.os.PatternMatcher
++class WifiNetworkSpecifier { class Builder {
++ fun setSsidPattern(pattern: PatternMatcher) = this
++ fun build() = WifiNetworkSpecifier()
++}}
++''',
++'os.kt': '''package android.os
++object Build { object VERSION { var SDK_INT = 36 } }
++class PatternMatcher(val pattern: String, val kind: Int) {
++ companion object { const val PATTERN_PREFIX = 1 }
++}
++''',
++'settings.kt': '''package android.provider
++object Settings { const val ACTION_WIFI_SETTINGS = "wifi-settings" }
++''',
++'activity.kt': '''package io.flutter.embedding.android
++import android.content.Context
++import android.content.Intent
++import android.content.pm.ApplicationInfo
++import io.flutter.embedding.engine.FlutterEngine
++open class FlutterActivity : Context() {
++ val applicationInfo=ApplicationInfo()
++ val intents=mutableListOf<Intent>()
++ fun checkSelfPermission(permission: String)=0
++ fun requestPermissions(permissions: Array<String>, requestCode: Int) {}
++ fun startActivity(intent: Intent) { intents.add(intent) }
++ fun runOnUiThread(action: () -> Unit) { action() }
++ open fun configureFlutterEngine(engine: FlutterEngine) {}
++ open fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {}
++ open fun onDestroy() {}
++}
++''',
++'engine.kt': '''package io.flutter.embedding.engine
++class Executor { val binaryMessenger=Any() }
++class FlutterEngine { val dartExecutor=Executor() }
++''',
++'channel.kt': '''package io.flutter.plugin.common
++class MethodCall(val method: String, val args: Map<String, Any?> = mapOf()) {
++ @Suppress("UNCHECKED_CAST") fun <T> argument(key: String): T? = args[key] as T?
++}
++class MethodChannel(messenger: Any, val name: String) {
++ companion object { val handlers=mutableMapOf<String, (MethodCall, Result) -> Unit>() }
++ interface Result { fun success(value: Any?); fun error(code: String, message: String?, details: Any?); fun notImplemented() }
++ fun setMethodCallHandler(handler: (MethodCall, Result) -> Unit) { handlers[name]=handler }
++}
++''',
++'harness.kt': '''import dev.nuno.nuno_companion.MainActivity
++import android.net.*
++import io.flutter.embedding.engine.FlutterEngine
++import io.flutter.plugin.common.*
++import java.net.InetAddress
++class Reply : MethodChannel.Result {
++ var value: Any? = null; var answered=false
++ override fun success(value: Any?) { check(!answered); this.value=value; answered=true }
++ override fun error(code: String, message: String?, details: Any?) { error("$code $message") }
++ override fun notImplemented() { error("Missing implementation") }
++}
++fun call(method: String, channel: String="nuno/wifi_setup"): Any? {
++ val r=Reply(); MethodChannel.handlers.getValue(channel)(MethodCall(method),r); check(r.answered); return r.value
++}
++fun main() {
++ val activity=MainActivity(); activity.configureFlutterEngine(FlutterEngine())
++ check((call("bridgeInfo") as Map<*,*>)["version"] == 141)
++ println("PASS native channels and bridgeInfo/version")
++ call("settings"); check(activity.intents.single().action == "wifi-settings")
++ println("PASS settings handler is implemented")
++ check(call("ensure", "nuno/local_network") == true)
++ println("PASS pre-37 local permission guard")
++ check(call("useConnected") == false)
++ println("PASS disconnected Wi-Fi fails closed")
++ val cm=activity.testManager; val home=Network(1); val robot=Network(2)
++ cm.capabilities[home]=NetworkCapabilities(); cm.capabilities[robot]=NetworkCapabilities()
++ cm.properties[home]=LinkProperties(listOf(LinkAddress(InetAddress.getByName("192.168.1.15"))))
++ cm.properties[robot]=LinkProperties(listOf(LinkAddress(InetAddress.getByName("192.168.4.2"))))
++ cm.allNetworks=arrayOf(home)
++ check(call("useConnected") == false); check(cm.bound == null)
++ println("PASS arbitrary home Wi-Fi is not a setup route")
++ cm.allNetworks=arrayOf(home, robot)
++ check(call("useConnected") == true); check(cm.bound === robot)
++ println("PASS manual setup selects and binds 192.168.4.x Wi-Fi")
++ call("release"); check(cm.bound == null)
++ println("PASS release clears binding")
++ activity.onDestroy(); check(cm.bound == null)
++ println("PASS onDestroy cleanup")
++}
++'''
++}
++for name,code in sources.items(): (r/name).write_text(code)
+--- a/tests/native_bridge/run.py
++++ b/tests/native_bridge/run.py
+@@ -0,0 +1,16 @@
++"""Compile the real MainActivity against host stubs; NOT an Android SDK build."""
++from pathlib import Path
++import shutil, subprocess, tempfile, sys
++root = Path(__file__).resolve().parents[2]
++for tool in ('kotlinc', 'java'):
++    if not shutil.which(tool):
++        raise SystemExit(f'Missing {tool}; install Kotlin/JDK to run the mock test.')
++with tempfile.TemporaryDirectory(prefix='nuno_native_mock_') as directory:
++    out = Path(directory)
++    shutil.copy(Path(__file__).with_name('make_stubs.py'), out / 'make_stubs.py')
++    subprocess.run([sys.executable, str(out / 'make_stubs.py')], check=True)
++    subprocess.run(['kotlinc', *map(str, out.glob('*.kt')),
++                    str(root / 'tool/native/MainActivity.kt'),
++                    '-include-runtime', '-d', str(out / 'check.jar')], check=True)
++    subprocess.run(['java', '-jar', str(out / 'check.jar')], check=True)
++print('Scope: Kotlin source and mocked routing logic only. No Android SDK or device was used.')
+--- a/tool/android_bridge.dart
++++ b/tool/android_bridge.dart
+@@ -0,0 +1,131 @@
++import 'dart:io';
++
++/// Deliberately supports ordinary Flutter Android hosts, not arbitrary flavors
++/// or a custom Activity. Never replaces custom native logic silently.
++class AndroidHost {
++  const AndroidHost({required this.packageName, required this.className,
++    required this.source});
++  final String packageName;
++  final String className;
++  final File source;
++  String get qualifiedName => '$packageName.$className';
++}
++
++String? _attribute(String text, String name) =>
++    RegExp('$name\\s*=\\s*["\']([^"\']+)["\']').firstMatch(text)?.group(1);
++
++AndroidHost resolveAndroidHost(Directory root) {
++  final app = '${root.path}/android/app';
++  final manifest = File('$app/src/main/AndroidManifest.xml');
++  if (!manifest.existsSync()) throw StateError('Missing AndroidManifest.xml. Run tool/setup.dart first.');
++  final xml = manifest.readAsStringSync();
++  final gradle = [File('$app/build.gradle.kts'), File('$app/build.gradle')]
++      .where((f) => f.existsSync()).toList();
++  if (gradle.length != 1) throw StateError('Expected exactly one Android app Gradle file.');
++  final namespace = RegExp(r'''^\s*namespace\s*(?:=\s*)?["']([A-Za-z_][\w.]*)["']''', multiLine: true)
++      .firstMatch(gradle.single.readAsStringSync())?.group(1) ??
++      _attribute(RegExp(r'<manifest\b[^>]*>').firstMatch(xml)?.group(0) ?? '', 'package');
++  final launchers = RegExp(r'<activity\s+([^>]*?)>([\s\S]*?)</activity\s*>')
++      .allMatches(xml).where((m) =>
++          m.group(2)!.contains('android.intent.action.MAIN') &&
++          m.group(2)!.contains('android.intent.category.LAUNCHER')).toList();
++  if (launchers.length != 1 || xml.contains('<activity-alias')) {
++    throw StateError('Cannot safely identify one launcher Activity. Custom/alias hosts need manual integration.');
++  }
++  final declared = _attribute(launchers.single.group(1)!, 'android:name');
++  if (declared == null || declared.contains(r'$')) {
++    throw StateError('Launcher Activity must have a literal android:name.');
++  }
++  String qualified;
++  if (declared.startsWith('.') || !declared.contains('.')) {
++    if (namespace == null) throw StateError('Cannot resolve launcher: Android namespace must be a literal string.');
++    qualified = '$namespace${declared.startsWith('.') ? '' : '.'}$declared';
++  } else {
++    qualified = declared;
++  }
++  if (!RegExp(r'^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+$').hasMatch(qualified)) {
++    throw StateError('Unsupported Activity name: $qualified');
++  }
++  final split = qualified.lastIndexOf('.');
++  final packageName = qualified.substring(0, split);
++  final className = qualified.substring(split + 1);
++  final matches = <File>[];
++  for (final language in ['kotlin', 'java']) {
++    final dir = Directory('$app/src/main/$language');
++    if (!dir.existsSync()) continue;
++    for (final item in dir.listSync(recursive: true, followLinks: false).whereType<File>()) {
++      if (!item.path.endsWith('.kt') && !item.path.endsWith('.java')) continue;
++      final source = item.readAsStringSync();
++      final pkg = RegExp(r'^\s*package\s+([\w.]+)', multiLine: true).firstMatch(source)?.group(1);
++      if (pkg == packageName && RegExp('\\bclass\\s+$className\\b').hasMatch(source)) matches.add(item);
++    }
++  }
++  if (matches.length != 1) {
++    throw StateError('Expected one source for $qualified; found ${matches.length}. '
++        'No native files were replaced. Check the manifest and source-set configuration.');
++  }
++  if (!matches.single.path.endsWith('.kt')) {
++    throw StateError('This host is Java. Use the supplied fresh Kotlin project, or merge the native bridge manually. '
++        'Your Java Activity has NOT been overwritten.');
++  }
++  return AndroidHost(packageName: packageName, className: className, source: matches.single);
++}
++
++String _normalized(String source, String className) => source
++    .replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '')
++    .replaceAll(RegExp(r'//[^\r\n]*'), '')
++    .replaceAll(RegExp(r'^\s*package\s+[\w.]+\s*;?', multiLine: true), '')
++    .replaceAll(RegExp('\\b$className\\b'), 'MainActivity')
++    .replaceAll(RegExp(r'\s+'), '');
++
++bool _plainFlutterHost(String text, String className) {
++  final body = text
++      .replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '')
++      .replaceAll(RegExp(r'//[^\r\n]*'), '')
++      .replaceAll(RegExp(r'^\s*(?:package|import)\s+[^\r\n]+', multiLine: true), '')
++      .trim();
++  return RegExp('^(?:public\\s+)?class\\s+$className\\s*:\\s*'
++      r'(?:io\.flutter\.embedding\.android\.)?FlutterActivity\s*\(\s*\)\s*(?:\{\s*\})?\s*$')
++      .hasMatch(body);
++}
++
++/// Resolve the Activity Android actually launches, rather than copying an
++/// unreferenced MainActivity to a hard-coded dev/nuno/... directory.
++AndroidHost installAndroidBridge(Directory root) {
++  final host = resolveAndroidHost(root);
++  final old = host.source.readAsStringSync();
++  final template = File('${root.path}/tool/native/MainActivity.kt').readAsStringSync();
++  final legacy = File('${root.path}/tool/native/legacy/MainActivity_v140.kt.txt');
++  final known = _plainFlutterHost(old, host.className) ||
++      _normalized(old, host.className) == _normalized(template, 'MainActivity') ||
++      (legacy.existsSync() && _normalized(old, host.className) ==
++          _normalized(legacy.readAsStringSync(), 'MainActivity'));
++  if (!known) {
++    throw StateError('Custom native Activity detected at ${host.source.path}. '
++        'It has NOT been overwritten. Merge tool/native/MainActivity.kt into this Activity, '
++        'keeping its package and class name, then rebuild; or use a clean folder from this release.');
++  }
++  final replacement = template
++      .replaceFirst(RegExp(r'^package\s+[\w.]+', multiLine: true), 'package ${host.packageName}')
++      .replaceFirst('class MainActivity :', 'class ${host.className} :');
++  if (old != replacement) {
++    final backup = File('${root.path}/.nuno-native-backups/${host.qualifiedName}.before-v141.kt.txt');
++    if (!backup.existsSync()) {
++      backup.parent.createSync(recursive: true);
++      backup.writeAsStringSync(old);
++    }
++    host.source.writeAsStringSync(replacement);
++  }
++  verifyAndroidBridge(root);
++  return host;
++}
++
++AndroidHost verifyAndroidBridge(Directory root) {
++  final host = resolveAndroidHost(root);
++  final text = host.source.readAsStringSync();
++  for (final token in ['"nuno/wifi_setup"', '"nuno/local_network"', '"useConnected"',
++      '"settings"', '"bridgeInfo"', 'bindProcessToNetwork', 'NUNO_NATIVE_BRIDGE_VERSION = 141']) {
++    if (!text.contains(token)) throw StateError('Native bridge missing from active Activity: $token');
++  }
++  return host;
++}
+--- a/tool/check_android.dart
++++ b/tool/check_android.dart
+@@ -0,0 +1,15 @@
++import 'dart:io';
++import 'android_bridge.dart';
++
++void main() {
++  try {
++    final root = File.fromUri(Platform.script).parent.parent.absolute;
++    final host = verifyAndroidBridge(root);
++    stdout.writeln('PASS: active Activity ${host.qualifiedName} has NUNO Android bridge v141.');
++    stdout.writeln(host.source.path);
++    stdout.writeln('This is a source check, not proof that the APK on your phone has been rebuilt.');
++  } catch (e) {
++    stderr.writeln('FAIL: $e');
++    exitCode = 1;
++  }
++}
+--- a/tool/native/MainActivity.kt
++++ b/tool/native/MainActivity.kt
+@@ -18,6 +18,7 @@
+ /** No Bluetooth permissions or transport. Setup requests a local-only Wi-Fi
+  * network and explicitly releases process binding before home-LAN discovery. */
+ class MainActivity : FlutterActivity() {
++    companion object { const val NUNO_NATIVE_BRIDGE_VERSION = 141 }
+     private val permissionCode = 7410
+     private var permissionReply: MethodChannel.Result? = null
+     private var permissionAction: (() -> Unit)? = null
+@@ -119,6 +120,9 @@
+         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nuno/wifi_setup")
+             .setMethodCallHandler { call, result ->
+                 when (call.method) {
++                    "bridgeInfo" -> result.success(mapOf(
++                        "version" to NUNO_NATIVE_BRIDGE_VERSION,
++                        "activity" to javaClass.name))
+                     "join" -> {
+                         if (Build.VERSION.SDK_INT < 29) startJoin(result)
+                         else {
+@@ -138,12 +142,16 @@
+                             manager.getLinkProperties(network)?.linkAddresses?.any {
+                                 it.address.hostAddress?.startsWith("192.168.4.") == true
+                             } == true
+-                        } ?: networks.firstOrNull()
++                        } // Never report home Wi-Fi as a successful NUNO setup route.
+                         if (chosen == null) result.success(false)
+                         else {
+-                            val ok = manager.bindProcessToNetwork(chosen)
+-                            if (ok) bound = chosen
+-                            result.success(ok)
++                            try {
++                                val ok = manager.bindProcessToNetwork(chosen)
++                                if (ok) bound = chosen
++                                result.success(ok)
++                            } catch (_: SecurityException) {
++                                result.error("permission_denied", "Cannot route traffic over setup Wi-Fi", null)
++                            }
+                         }
+                     }
+                     "release" -> { release(); result.success(null) }
+--- a/tool/native/legacy/MainActivity_v140.kt.txt
++++ b/tool/native/legacy/MainActivity_v140.kt.txt
+@@ -0,0 +1,174 @@
++package dev.nuno.nuno_companion
++
++import android.content.Context
++import android.content.Intent
++import android.content.pm.PackageManager
++import android.net.ConnectivityManager
++import android.net.Network
++import android.net.NetworkCapabilities
++import android.net.NetworkRequest
++import android.net.wifi.WifiNetworkSpecifier
++import android.os.Build
++import android.os.PatternMatcher
++import android.provider.Settings
++import io.flutter.embedding.android.FlutterActivity
++import io.flutter.embedding.engine.FlutterEngine
++import io.flutter.plugin.common.MethodChannel
++
++/** No Bluetooth permissions or transport. Setup requests a local-only Wi-Fi
++ * network and explicitly releases process binding before home-LAN discovery. */
++class MainActivity : FlutterActivity() {
++    private val permissionCode = 7410
++    private var permissionReply: MethodChannel.Result? = null
++    private var permissionAction: (() -> Unit)? = null
++    private var connectReply: MethodChannel.Result? = null
++    private var callback: ConnectivityManager.NetworkCallback? = null
++    private var bound: Network? = null
++    private var generation = 0
++    private val manager: ConnectivityManager
++        get() = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
++
++    private fun ensurePermissions(
++        permissions: Array<String>, request: Boolean,
++        result: MethodChannel.Result, allowed: () -> Unit
++    ) {
++        val missing = permissions.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
++        if (missing.isEmpty()) { allowed(); return }
++        if (!request || permissionReply != null) { result.success(false); return }
++        permissionReply = result
++        permissionAction = allowed
++        requestPermissions(missing.toTypedArray(), permissionCode)
++    }
++
++    private fun release() {
++        generation++
++        manager.bindProcessToNetwork(null)
++        bound = null
++        callback?.let { try { manager.unregisterNetworkCallback(it) } catch (_: IllegalArgumentException) {} }
++        callback = null
++        connectReply?.error("cancelled", "Wi-Fi request cancelled", null)
++        connectReply = null
++    }
++
++    private fun startJoin(result: MethodChannel.Result) {
++        if (Build.VERSION.SDK_INT < 29) {
++            startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
++            result.success(false)
++            return
++        }
++        release()
++        val currentGeneration = generation
++        connectReply = result
++        val specifier = WifiNetworkSpecifier.Builder()
++            .setSsidPattern(PatternMatcher("NUNO-SETUP-", PatternMatcher.PATTERN_PREFIX))
++            .build()
++        val request = NetworkRequest.Builder()
++            .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
++            .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
++            .setNetworkSpecifier(specifier)
++            .build()
++        val cb = object : ConnectivityManager.NetworkCallback() {
++            override fun onAvailable(network: Network) {
++                runOnUiThread {
++                    if (currentGeneration != generation) return@runOnUiThread
++                    if (manager.bindProcessToNetwork(network)) {
++                        bound = network
++                        connectReply?.success(true)
++                    } else {
++                        connectReply?.error("bind_failed", "Could not route setup traffic over Wi-Fi", null)
++                    }
++                    connectReply = null
++                }
++            }
++            override fun onUnavailable() {
++                runOnUiThread {
++                    if (currentGeneration != generation) return@runOnUiThread
++                    connectReply?.error("unavailable", "Wi-Fi selection was cancelled or unavailable", null)
++                    connectReply = null
++                    release()
++                }
++            }
++            override fun onLost(network: Network) {
++                runOnUiThread {
++                    if (currentGeneration != generation) return@runOnUiThread
++                    if (bound == network) {
++                        manager.bindProcessToNetwork(null)
++                        bound = null
++                    }
++                }
++            }
++        }
++        callback = cb
++        try { manager.requestNetwork(request, cb, 60000) }
++        catch (_: Exception) {
++            connectReply?.error("request_failed", "Wi-Fi permission or system request failed", null)
++            connectReply = null
++            release()
++        }
++    }
++
++    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
++        super.configureFlutterEngine(flutterEngine)
++        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nuno/local_network")
++            .setMethodCallHandler { call, result ->
++                if (call.method != "ensure") result.notImplemented()
++                else if (Build.VERSION.SDK_INT < 37 || applicationInfo.targetSdkVersion < 37) result.success(true)
++                else ensurePermissions(arrayOf("android.permission.ACCESS_LOCAL_NETWORK"),
++                    call.argument<Boolean>("request") == true, result) { result.success(true) }
++            }
++        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nuno/wifi_setup")
++            .setMethodCallHandler { call, result ->
++                when (call.method) {
++                    "join" -> {
++                        if (Build.VERSION.SDK_INT < 29) startJoin(result)
++                        else {
++                            val permissions = if (Build.VERSION.SDK_INT >= 33)
++                                arrayOf("android.permission.NEARBY_WIFI_DEVICES")
++                            else arrayOf("android.permission.ACCESS_FINE_LOCATION")
++                            ensurePermissions(permissions, true, result) { startJoin(result) }
++                        }
++                    }
++                    "useConnected" -> {
++                        // No SSID scan is needed for the manual path. The on-screen
++                        // proof verifies the robot before any secret is exchanged.
++                        val networks = manager.allNetworks.filter {
++                            manager.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
++                        }
++                        val chosen = networks.firstOrNull { network ->
++                            manager.getLinkProperties(network)?.linkAddresses?.any {
++                                it.address.hostAddress?.startsWith("192.168.4.") == true
++                            } == true
++                        } ?: networks.firstOrNull()
++                        if (chosen == null) result.success(false)
++                        else {
++                            val ok = manager.bindProcessToNetwork(chosen)
++                            if (ok) bound = chosen
++                            result.success(ok)
++                        }
++                    }
++                    "release" -> { release(); result.success(null) }
++                    "settings" -> { startActivity(Intent(Settings.ACTION_WIFI_SETTINGS)); result.success(null) }
++                    else -> result.notImplemented()
++                }
++            }
++    }
++
++    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
++        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
++        if (requestCode != permissionCode) return
++        val reply = permissionReply
++        val action = permissionAction
++        permissionReply = null
++        permissionAction = null
++        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) action?.invoke()
++        else reply?.success(false)
++    }
++
++    override fun onDestroy() {
++        permissionReply?.success(false)
++        permissionReply = null
++        permissionAction = null
++        release()
++        super.onDestroy()
++    }
++}
+--- a/tool/setup.dart
++++ b/tool/setup.dart
+@@ -1,4 +1,5 @@
+ import 'dart:io';
++import 'android_bridge.dart';
+ 
+ Future<void> run(String executable, List<String> args) async {
+   stdout.writeln('> $executable ${args.join(' ')}');
+@@ -47,6 +48,10 @@
+     }
+     final android = '${root.path}/android/app';
+     final manifest = File('$android/src/main/AndroidManifest.xml');
++    // Fail safely on custom Activities before modifying their Android manifest.
++    final host = installAndroidBridge(root);
++    stdout.writeln('NUNO native bridge installed in ACTIVE Activity: ${host.qualifiedName}');
++    stdout.writeln('Native source: ${host.source.path}');
+     var xml = manifest.readAsStringSync();
+     // This is a Wi-Fi-only build, including upgrades from the old bootstrap.
+     xml = xml.replaceAll(RegExp(r'\s*<uses-permission\b[^>]*android:name="android\.permission\.(?:BLUETOOTH[^"\s]*|ACCESS_FINE_LOCATION|NEARBY_WIFI_DEVICES|ACCESS_LOCAL_NETWORK|INTERNET|ACCESS_NETWORK_STATE|CHANGE_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_WIFI_STATE|CHANGE_WIFI_MULTICAST_STATE)"[^>]*/>'), '');
+@@ -68,9 +73,6 @@
+     xml = xml.replaceFirst('<application', '<application android:allowBackup="false" android:usesCleartextTraffic="true"');
+     xml = xml.replaceAll('android:label="nuno_companion"', 'android:label="NUNO"');
+     manifest.writeAsStringSync(xml);
+-    final kotlin = File('$android/src/main/kotlin/dev/nuno/nuno_companion/MainActivity.kt');
+-    kotlin.parent.createSync(recursive: true);
+-    File('${root.path}/tool/native/MainActivity.kt').copySync(kotlin.path);
+     final kts = File('$android/build.gradle.kts');
+     final groovy = File('$android/build.gradle');
+     if (kts.existsSync()) {
+--- a/tool/test_android_bridge.dart
++++ b/tool/test_android_bridge.dart
+@@ -0,0 +1,100 @@
++import 'dart:io';
++import 'android_bridge.dart';
++
++void require(bool value, String message) { if (!value) throw StateError(message); }
++void rejects(void Function() action) {
++  var rejected = false;
++  try { action(); } on StateError { rejected = true; }
++  require(rejected, 'Expected a safe failure');
++}
++
++void main() {
++  final tool = File.fromUri(Platform.script).parent;
++  final roots = <Directory>[];
++  var passed = 0;
++  Directory fixture({String namespace = 'com.example.nuno', String declared = '.MainActivity',
++      String packageName = 'com.example.nuno', String name = 'MainActivity',
++      String? source, bool java = false, bool groovy = false}) {
++    final root = Directory.systemTemp.createTempSync('nuno_bridge_test_'); roots.add(root);
++    void write(String path, String text) {
++      final file = File('${root.path}/$path'); file.parent.createSync(recursive: true); file.writeAsStringSync(text);
++    }
++    write('android/app/build.gradle${groovy ? '' : '.kts'}',
++      groovy ? "android {\nnamespace '$namespace'\ndefaultConfig { applicationId 'not.the.namespace' }\n}\n"
++          : 'android {\nnamespace = "$namespace"\ndefaultConfig { applicationId = "not.the.namespace" }\n}\n');
++    write('android/app/src/main/AndroidManifest.xml', '''<manifest xmlns:android="http://schemas.android.com/apk/res/android">
++<application><activity android:name="$declared"><intent-filter>
++<action android:name="android.intent.action.MAIN"/>
++<category android:name="android.intent.category.LAUNCHER"/>
++</intent-filter></activity></application></manifest>''');
++    write('android/app/src/main/${java ? 'java' : 'kotlin'}/${packageName.replaceAll('.', '/')}/$name.${java ? 'java' : 'kt'}',
++      source ?? 'package $packageName\nimport io.flutter.embedding.android.FlutterActivity\nclass $name : FlutterActivity()\n');
++    for (final file in ['MainActivity.kt', 'legacy/MainActivity_v140.kt.txt']) {
++      write('tool/native/$file', File('${tool.path}/native/$file').readAsStringSync());
++    }
++    return root;
++  }
++  void test(String label, void Function() body) { body(); passed++; stdout.writeln('PASS $label'); }
++  try {
++    test('custom namespace patches the actually launched Activity', () {
++      final root = fixture(); final before = resolveAndroidHost(root).source.readAsStringSync();
++      final host = installAndroidBridge(root);
++      require(host.qualifiedName == 'com.example.nuno.MainActivity', 'wrong Activity');
++      require(host.source.readAsStringSync().startsWith('package com.example.nuno'), 'wrong package');
++      require(File('${root.path}/.nuno-native-backups/com.example.nuno.MainActivity.before-v141.kt.txt')
++          .readAsStringSync() == before, 'backup lost');
++      final first = host.source.readAsStringSync(); installAndroidBridge(root);
++      require(first == host.source.readAsStringSync(), 'installer is not idempotent');
++    });
++    test('NUNO default package remains supported', () {
++      final root = fixture(namespace: 'dev.nuno.nuno_companion', packageName: 'dev.nuno.nuno_companion');
++      require(installAndroidBridge(root).packageName == 'dev.nuno.nuno_companion', 'wrong default package');
++    });
++    test('fully qualified manifest Activity and non-MainActivity class', () {
++      final root = fixture(namespace: 'com.example.shell', declared: 'com.robot.ui.RobotActivity',
++          packageName: 'com.robot.ui', name: 'RobotActivity');
++      final host = installAndroidBridge(root);
++      require(host.source.readAsStringSync().contains('class RobotActivity : FlutterActivity()'), 'wrong class');
++    });
++    test('Groovy namespace and unqualified Activity name', () {
++      require(installAndroidBridge(fixture(groovy: true, declared: 'MainActivity')).qualifiedName ==
++          'com.example.nuno.MainActivity', 'wrong Groovy resolution');
++    });
++    test('known 1.4.0 host is upgraded without changing the application ID', () {
++      final old = File('${tool.path}/native/legacy/MainActivity_v140.kt.txt').readAsStringSync()
++          .replaceFirst('package dev.nuno.nuno_companion', 'package com.example.nuno');
++      final root = fixture(source: old);
++      installAndroidBridge(root); verifyAndroidBridge(root);
++      require(File('${root.path}/android/app/build.gradle.kts').readAsStringSync()
++          .contains('not.the.namespace'), 'applicationId changed');
++    });
++    test('custom native logic is never silently overwritten', () {
++      final root = fixture(source: 'package com.example.nuno\n'
++          'import io.flutter.embedding.android.FlutterActivity\n'
++          'class MainActivity : FlutterActivity() { fun customLogic() = 42 }');
++      final host = resolveAndroidHost(root); final before = host.source.readAsStringSync();
++      rejects(() => installAndroidBridge(root));
++      require(host.source.readAsStringSync() == before, 'custom source was modified');
++    });
++    test('unsupported Java host fails without changing source', () {
++      final root = fixture(java: true, source: 'package com.example.nuno;\n'
++          'public class MainActivity extends FlutterActivity {}');
++      rejects(() => installAndroidBridge(root));
++    });
++    test('a missing channel is detected before building an APK', () {
++      rejects(() => verifyAndroidBridge(fixture()));
++    });
++    test('a stale unused dev.nuno Activity cannot hide a broken active Activity', () {
++      final root = fixture();
++      final unused = File('${root.path}/android/app/src/main/kotlin/dev/nuno/nuno_companion/MainActivity.kt');
++      unused.parent.createSync(recursive: true);
++      unused.writeAsStringSync(File('${tool.path}/native/MainActivity.kt').readAsStringSync());
++      rejects(() => verifyAndroidBridge(root));
++      final host = installAndroidBridge(root);
++      require(host.packageName == 'com.example.nuno', 'installer picked unused Activity');
++    });
++    stdout.writeln('$passed Android installer fixture tests passed.');
++  } finally {
++    for (final root in roots) { if (root.existsSync()) root.deleteSync(recursive: true); }
++  }
++}
+--- a/validation_v141/kotlin_mock_compile.log
++++ b/validation_v141/kotlin_mock_compile.log
+@@ -0,0 +1,39 @@
++mnt/data/NUNO_Flutter_v141_WiFi_Android_Fix/tool/native/MainActivity.kt:111:41: warning: the corresponding parameter in the supertype 'FlutterActivity' is named 'engine'. This may cause problems when calling this function with named arguments.
++    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
++                                        ^
++mnt/data/nuno_wifi_fix/native_test/activity.kt:9:26: warning: parameter 'permission' is never used
++ fun checkSelfPermission(permission: String)=0
++                         ^
++mnt/data/nuno_wifi_fix/native_test/activity.kt:10:25: warning: parameter 'permissions' is never used
++ fun requestPermissions(permissions: Array<String>, requestCode: Int) {}
++                        ^
++mnt/data/nuno_wifi_fix/native_test/activity.kt:10:53: warning: parameter 'requestCode' is never used
++ fun requestPermissions(permissions: Array<String>, requestCode: Int) {}
++                                                    ^
++mnt/data/nuno_wifi_fix/native_test/channel.kt:5:21: warning: parameter 'messenger' is never used
++class MethodChannel(messenger: Any, val name: String) {
++                    ^
++mnt/data/nuno_wifi_fix/native_test/net.kt:11:23: warning: parameter 'v' is never used
++ fun addTransportType(v: Int) = this
++                      ^
++mnt/data/nuno_wifi_fix/native_test/net.kt:12:23: warning: parameter 'v' is never used
++ fun removeCapability(v: Int) = this
++                      ^
++mnt/data/nuno_wifi_fix/native_test/net.kt:13:26: warning: parameter 'v' is never used
++ fun setNetworkSpecifier(v: Any) = this
++                         ^
++mnt/data/nuno_wifi_fix/native_test/net.kt:24:32: warning: parameter 'callback' is never used
++ fun unregisterNetworkCallback(callback: NetworkCallback) {}
++                               ^
++mnt/data/nuno_wifi_fix/native_test/net.kt:25:21: warning: parameter 'request' is never used
++ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) {}
++                    ^
++mnt/data/nuno_wifi_fix/native_test/net.kt:25:46: warning: parameter 'callback' is never used
++ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) {}
++                                             ^
++mnt/data/nuno_wifi_fix/native_test/net.kt:25:73: warning: parameter 'timeout' is never used
++ fun requestNetwork(request: NetworkRequest, callback: NetworkCallback, timeout: Int) {}
++                                                                        ^
++mnt/data/nuno_wifi_fix/native_test/wifi.kt:4:21: warning: parameter 'pattern' is never used
++ fun setSsidPattern(pattern: PatternMatcher) = this
++                    ^
+--- a/validation_v141/kotlin_mock_tests.txt
++++ b/validation_v141/kotlin_mock_tests.txt
+@@ -0,0 +1,8 @@
++PASS native channels and bridgeInfo/version
++PASS settings handler is implemented
++PASS pre-37 local permission guard
++PASS disconnected Wi-Fi fails closed
++PASS arbitrary home Wi-Fi is not a setup route
++PASS manual setup selects and binds 192.168.4.x Wi-Fi
++PASS release clears binding
++PASS onDestroy cleanup
+--- a/validation_v141/security_fixture.txt
++++ b/validation_v141/security_fixture.txt
+@@ -0,0 +1,2 @@
++PASS: known-answer X25519/PoP/AES-CTR fixture, including continuous bidirectional stream
++Scope: independent Python fixture validation, NOT a Dart runtime or ESP integration test.
+--- a/validation_v141/source_contracts.txt
++++ b/validation_v141/source_contracts.txt
+@@ -0,0 +1,20 @@
++PASS All native local routes have firmware handlers
++PASS All cloud RPCs exist in SQL
++PASS TLS certificate verification enabled
++PASS Cloud worker sleeps on its queue
++PASS Setup uses Security 1 with no plaintext fallback
++PASS SoftAP setup has bounded window and completion grace
++PASS No API key printed on serial
++PASS No runtime BLE dependency or transport
++PASS HTTP provisioning endpoints and port match
++PASS Protocol and request idempotency match
++PASS Ordinary setup-AP authentication bypass removed
++PASS Plaintext Wi-Fi write is disabled
++PASS Setup window only auto-opens for unconfigured devices
++PASS Secure temporary binding before Wi-Fi submission
++PASS Six shared routine slots
++PASS Messages agree on 672-byte body and 8-page limit
++PASS Large routine settings use NVS blob
++PASS Buzzer pin separated from existing wiring
++PASS Relative Dart imports resolve
++PASS Runtime has no simulated HTTP or seeded inbox

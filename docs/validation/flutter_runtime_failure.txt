@@ -1,0 +1,100 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Downloading Linux x64 Dart SDK from Flutter engine 035316565ad77281a75305515e4682e6c4c6f7ca...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0 12  207M   12 25.7M    0     0  5065k      0  0:00:41  0:00:05  0:00:36 6272k 36  207M   36 74.8M    0     0  12.0M      0  0:00:17  0:00:06  0:00:11 17.8M 58  207M   58  121M    0     0  16.8M      0  0:00:12  0:00:07  0:00:05 28.9M 69  207M   69  143M    0     0  17.5M      0  0:00:11  0:00:08  0:00:03 34.2M 77  207M   77  160M    0     0  17.4M      0  0:00:11  0:00:09  0:00:02 34.0M 98  207M   98  204M    0     0  20.0M      0  0:00:10  0:00:10 --:--:-- 35.7M100  207M  100  207M    0     0  20.1M      0  0:00:10  0:00:10 --:--:-- 32.3M
+Building flutter tool...
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=183, thread=183, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7ffd12d5e390, sp=7ffd12d5e360, pc=562e8d297e56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x0000562e8d297e56 fp 0x00007ffd12d5e390 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   183 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (9 tries left)
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=187, thread=187, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7fff8926ed00, sp=7fff8926ecd0, pc=55baa941fe56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x000055baa941fe56 fp 0x00007fff8926ed00 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   187 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (8 tries left)
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=191, thread=191, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7ffc089c62b0, sp=7ffc089c6280, pc=55d40f3e7e56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x000055d40f3e7e56 fp 0x00007ffc089c62b0 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   191 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (7 tries left)
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=195, thread=195, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7ffc77140a70, sp=7ffc77140a40, pc=562c4d8f1e56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x0000562c4d8f1e56 fp 0x00007ffc77140a70 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   195 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (6 tries left)
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=199, thread=199, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7fff130c5630, sp=7fff130c5600, pc=55cfc2c99e56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x000055cfc2c99e56 fp 0x00007fff130c5630 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   199 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (5 tries left)
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=203, thread=203, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7ffded395df0, sp=7ffded395dc0, pc=55717f3bbe56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x000055717f3bbe56 fp 0x00007ffded395df0 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   203 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (4 tries left)
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=207, thread=207, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7ffcce017080, sp=7ffcce017050, pc=55ee4d876e56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x000055ee4d876e56 fp 0x00007ffcce017080 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   207 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (3 tries left)
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=211, thread=211, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7ffdee60ca40, sp=7ffdee60ca10, pc=55b9b0967e56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x000055b9b0967e56 fp 0x00007ffdee60ca40 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   211 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (2 tries left)
+../../runtime/vm/os_thread.cc: 49: error: Failed to retrieve stack bounds
+version=3.9.2 (stable) (Wed Aug 27 03:49:40 2025 -0700) on "linux_x64"
+pid=215, thread=215, isolate_group=(nil)((nil)), isolate=(nil)((nil))
+os=linux, arch=x64, comp=no, sim=no
+isolate_instructions=0, vm_instructions=0
+fp=7fffabc57e80, sp=7fffabc57e50, pc=559009294e56
+Stack dump aborted because GetAndValidateThreadStackBounds failed.
+  pc 0x0000559009294e56 fp 0x00007fffabc57e80 /workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/cache/dart-sdk/bin/dart+0x2308e56
+/workspace/scratch/dfddc4e531e5/nuno_ble_work/toolchain/flutter/bin/internal/shared.sh: line 23:   215 Aborted                 "$DART" pub upgrade --suppress-analytics 1>&2
+Error: Unable to 'pub upgrade' flutter tool. Retrying in five seconds... (1 tries left)
+Command 'pub upgrade' still failed after 10 tries, giving up.

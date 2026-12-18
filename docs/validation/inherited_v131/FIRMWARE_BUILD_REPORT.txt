@@ -1,0 +1,36 @@
+NUNO v1.3.1 — startup-only fix, 2026-10-20
+
+Base: the user-supplied NUNO_ESP32C3_v13_BLE_Setup.zip.
+Rebuilt successfully for ESP32-C3 4MB with Arduino ESP32 2.0.17 and Huge APP.
+Adafruit SSD1306 2.5.17 / GFX 1.12.6 / BusIO 1.17.4 / ArduinoJson 7.4.3.
+
+Sketch uses 1723854 bytes (54%) of program storage space. Maximum is 3145728 bytes.
+Global variables use 83364 bytes (25%) of dynamic memory, leaving 244316 bytes for local variables. Maximum is 327680 bytes.
+
+Executed for THIS revision:
+- New host test of the actual beginPairing/requestPairing/pairingActive and loop
+  functions with simulated hardware. Original v1.3 fails the no-SSID startup
+  requirement; v1.3.1 passes with/without a saved network. Touch, normal render,
+  routines and network maintenance execute. Explicit setup and its guards remain.
+- Actual touch parser, six-second pairing gesture and sleep/wake regressions pass.
+- ESP32-C3 target compile and esptool image checksum/hash verification pass.
+- Huge APP table is byte-identical to v1.3; full image app bytes/reset padding verified.
+- Only three firmware source files changed: startup display/settling in the sketch,
+  no automatic BLE setup in BleSetup.h, version in Config.h. All other firmware
+  source files are byte-identical. The firmware copies in both packages match.
+- Flutter: one instruction string plus package version. Modified Dart syntax parses.
+  Runtime logic, backend and dependencies are unchanged. No Flutter build was run.
+
+The old two-second TTP223 settling period remains, now displaying animated eyes.
+After settling, the parser still requires a stable release before accepting taps.
+Wi-Fi is not required for the normal face/touch UI. BLE setup opens explicitly
+via six-second button+head/release or an already-authorized application request.
+
+No physical robot, OLED, sensor, Bluetooth/Wi-Fi radio, phone, current or thermal
+measurement was available. This report distinguishes host/compile results from
+on-device validation. Older validation files describe their named earlier revisions.
+
+The existing v1.3 app works with this firmware. Upgrading that app is optional;
+its revised text explains how to enter pairing explicitly on first boot.
+A robot already running v1.3 on Huge APP can use APP-only at 0x10000. Do not erase
+flash or use FULL if keeping settings. BUILD_COMMAND.txt includes both paths.

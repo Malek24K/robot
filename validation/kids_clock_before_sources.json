@@ -1,0 +1,5 @@
+{
+  "lib/features/connection/data/datasources/robot_api.dart": "faa4e9e892f69215c2e6b84f27494fdcc02d11e2cbbb4de7b407690cc8115a20",
+  "lib/features/connection/data/datasources/connection_data_source.dart": "e8c614c443f993a85ce9d7af293178ad11ce0cfb9b5fa4c10d84bae112a2cf9b",
+  "test/connection/kids_clock_connection_test.dart": "8ba91a9208edf1b09141541e8302d832a9ddec97932777b19d7127ae250db4a1"
+}

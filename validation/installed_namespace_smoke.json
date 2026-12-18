@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "passed": 14,
+  "failed": 0,
+  "subset_of_final_174": true,
+  "source_package": "vimo",
+  "installed_package": "vimo_shop_owner_existing",
+  "installed_version_preserved": "9.8.7+321",
+  "application_id_preserved": "com.owner.vimo.preserved",
+  "native_namespace": "com.example.vimo.shopowner",
+  "native_preflight_and_install": "passed",
+  "offline_pub_get": "passed",
+  "parents_source_removed": true,
+  "parents_managed_tests_removed": true,
+  "shop_images_exact_bytes_and_registered": 9,
+  "protected_owner_file_hashes_preserved": {
+    "android/app/build.gradle.kts": "f743e9e9f97cf9e3e59c3dcb3dcb78718c9f110dc1dca4a1b5b5cc73e2e05768",
+    "android/key.properties": "50d70651e57831ca1e9d869415cc2c287e8eae97fb713e61124378b1b1cdab00",
+    "ios/Runner/OwnerBridge.swift": "cc64b10b7ae8a19927c7964671f133c49235e68e9c7845ffd2d522aed8913db4",
+    "test/owner_original_test.dart": "a49e3491786d1773dc71661ebbb91a74862adf7c7647c1dc6d286d839951ddd0",
+    "assets/owner/sentinel.txt": "00008830924984c5e2b5683377715990721da63323f00f80e32694bb7c9c6546"
+  },
+  "manifest_entries": 231,
+  "scope": {
+    "production_bootstrap_shop_route": 1,
+    "architecture_and_existing_feature_regressions": 7,
+    "bundled_fonts_branding_and_shop_assets": 2,
+    "security1_independent_reference_fixture": 4
+  },
+  "steps": [
+    {
+      "step": "installed_native_preflight",
+      "exit_code": 0,
+      "log": "installed_native_preflight.log"
+    },
+    {
+      "step": "installed_payload_apply",
+      "exit_code": 0,
+      "log": "installed_payload_apply.log"
+    },
+    {
+      "step": "installed_native_apply",
+      "exit_code": 0,
+      "log": "installed_native_apply.log"
+    },
+    {
+      "step": "installed_pub_get",
+      "exit_code": 0,
+      "log": "installed_pub_get.log"
+    },
+    {
+      "step": "installed_smoke_tests",
+      "exit_code": 0,
+      "log": "installed_smoke_tests.log"
+    }
+  ],
+  "native_fixture_is_full_android_build_project": false
+}

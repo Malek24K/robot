@@ -1,0 +1,11 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart
+00:00 +0: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: color variants and quantities survive customer edit and create exact WhatsApp message
+00:03 +1: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: color variants and quantities survive customer edit and create exact WhatsApp message
+00:04 +2: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: color variants and quantities survive customer edit and create exact WhatsApp message
+00:04 +3: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: custom colors use live preview and can be ordered together with a second accessory
+00:05 +4: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: invalid customer fields focus first error and cannot launch WhatsApp
+00:05 +5: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: reference images use separate explicit share action and preserve draft when dismissed
+00:06 +6: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: all shop stages and color sheet fit320px with2x Arabic text in dark
+00:07 +7: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: all shop stages and color sheet fit320px with2x Arabic text in light
+00:07 +8: /workspace/scratch/0af73589db6e/VIMO_Shop_Visibility_Fix/app/test/shop/shop_widget_test.dart: tablet dark multi-accessory preview and review render without overflow
+00:08 +9: All tests passed!

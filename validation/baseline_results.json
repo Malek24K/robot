@@ -1,0 +1,53 @@
+{
+  "baseline_pub_get": {
+    "exit_code": 0,
+    "seconds": 1.22,
+    "command": [
+      "pub",
+      "get",
+      "--offline"
+    ],
+    "log": "baseline_pub_get.log"
+  },
+  "baseline_tests": {
+    "exit_code": 0,
+    "seconds": 29.04,
+    "command": [
+      "test",
+      "--no-pub",
+      "--reporter",
+      "expanded"
+    ],
+    "log": "baseline_tests.log"
+  },
+  "baseline_analyze": {
+    "exit_code": 0,
+    "seconds": 10.77,
+    "command": [
+      "analyze",
+      "--no-pub",
+      "--no-fatal-infos"
+    ],
+    "log": "baseline_analyze.log"
+  },
+  "source_app_dart_files": 172,
+  "tests_passed": 186,
+  "tests_failed": 0,
+  "analysis": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 79,
+    "categories": {
+      "deprecated_member_use": 72,
+      "unnecessary_import": 7
+    }
+  },
+  "network_mode": {
+    "pub_get": "--offline",
+    "test_and_analyze": "--no-pub",
+    "ci": true,
+    "flutter_analytics_suppressed": true,
+    "dart_analytics_suppressed": true,
+    "live_backend_requests_executed": false
+  }
+}

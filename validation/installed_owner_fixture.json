@@ -1,0 +1,18 @@
+{
+  "fixture": true,
+  "not_a_full_android_build_project": true,
+  "source_package": "vimo",
+  "installed_package": "vimo_shop_owner_existing",
+  "version": "9.8.7+321",
+  "applicationId": "com.owner.vimo.preserved",
+  "native_namespace": "com.example.vimo.shopowner",
+  "protected_sha256": {
+    "android/app/build.gradle.kts": "f743e9e9f97cf9e3e59c3dcb3dcb78718c9f110dc1dca4a1b5b5cc73e2e05768",
+    "android/key.properties": "50d70651e57831ca1e9d869415cc2c287e8eae97fb713e61124378b1b1cdab00",
+    "ios/Runner/OwnerBridge.swift": "cc64b10b7ae8a19927c7964671f133c49235e68e9c7845ffd2d522aed8913db4",
+    "test/owner_original_test.dart": "a49e3491786d1773dc71661ebbb91a74862adf7c7647c1dc6d286d839951ddd0",
+    "assets/owner/sentinel.txt": "00008830924984c5e2b5683377715990721da63323f00f80e32694bb7c9c6546"
+  },
+  "parents_lib_present_before": true,
+  "parents_tests_present_before": true
+}

@@ -1,0 +1,31 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_Shop_Update/app/test/shop/domain_data_cubit_test.dart
+00:00 +0: catalog is available offline with the base and all eight independent addons
+00:00 +1: customer validation normalizes Arabic and Persian digits without losing leading zero
+00:00 +2: validation rejects malformed phone, missing location, controls and oversized note
+00:00 +3: draft rejects unknown duplicate or missing base products and invalid request IDs
+00:00 +4: repository only an explicit matching backend acknowledgement returns a receipt
+00:00 +5: repository missing acknowledgement never confirms a purchase request
+00:00 +6: repository wrong request never confirms a purchase request
+00:00 +7: repository wrong products never confirms a purchase request
+00:00 +8: repository duplicate products never confirms a purchase request
+00:00 +9: repository unconfirmed status never confirms a purchase request
+00:00 +10: repository malformed order never confirms a purchase request
+00:00 +11: repository unsafe reference never confirms a purchase request
+00:00 +12: repository backend rejection keeps product availability and rate limiting distinct
+00:00 +13: repository anonymous and unconfigured accounts can browse but never send a request
+00:00 +14: repository a second request cannot run concurrently and no automatic retry is sent
+00:00 +15: repository logout and login as the same user still reject a late prior-session response
+00:00 +16: repository changed payload cannot reuse a previously confirmed request identifier
+00:00 +17: persistent retry identity two routes reserve the same pending identity through shared storage
+00:00 +18: persistent retry identity lost acknowledgement survives recreation with only user hash and UUID stored
+00:00 +19: persistent retry identity edited content and a different account cannot borrow an old retry identity
+00:00 +20: persistent retry identity a failed retry marker write prevents sending an unprotected order
+00:00 +21: cubit base remains selected while both boot colors and both backpack choices are independent
+00:00 +22: cubit gallery preview and category filters do not change an order selection
+00:00 +23: cubit invalid form stays in customer step with field errors and no order
+00:00 +24: cubit timeout retry keeps UUID for the same normalized draft and clears PII after confirmation
+00:00 +25: cubit editing a timed-out draft creates a fresh request identity
+00:00 +26: cubit double tap and edits during submission cannot change the in-flight order
+00:00 +27: cubit account change erases customer fields and ignores a late old-account success
+00:00 +28: cubit closing during submission disposes the route without emitting late success
+00:00 +29: All tests passed!

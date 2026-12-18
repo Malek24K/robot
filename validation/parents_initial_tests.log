@@ -1,0 +1,43 @@
+00:00 +0: loading /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart
+00:00 +0: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: existing firmware without KIDS gets explicit unsupported state and retry
+00:00 +1: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: unconfigured firmware exposes physical enrollment without pretending ready
+00:00 +2: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: pending login stays busy and a second tap cannot start another PIN attempt
+00:00 +3: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: wrong PIN remains login and successful retry clears error
+00:00 +4: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: 429 cooldown counts down and suppresses new PIN submissions
+00:00 +5: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: expiry erases child data; late pending refresh cannot reopen ready state
+00:00 +6: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: device change interrupts authentication and never displays previous child profile
+00:00 +7: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: locking hides child data immediately even while logout waits
+00:00 +8: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: storage error cannot report successful saved settings
+00:00 +9: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_cubit_test.dart: closing while authentication is pending disposes credentials and ignores late completion
+00:00 +10: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: PIN stays in JSON body; parent token stays in header and redirects are disabled
+00:00 +11: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: 404 status from old firmware is unsupported even when body is HTML
+00:00 +12: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: 202 pending is preserved as pending and not synthesized into settings
+00:00 +13: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: wrong PIN and expired session remain distinct server errors
+00:00 +14: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: cooldown preserves numeric server wait and does not expose submitted PIN
+00:00 +15: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: redirects, success without ok, malformed JSON, and oversized responses fail closed
+00:00 +16: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: deadline includes response body and closes the client without resending
+00:00 +17: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: late response after cancellation cannot produce successful data
+00:00 +18: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_remote_data_source_test.dart: firmware settings decoder preserves fields and rejects invalid typed values
+00:00 +19: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_name_renderer_test.dart: bundled-font child names produce bounded nonempty 128x16 MSB-first bitmaps
+00:00 +20: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: one login POST, same auth ticket across lost reads, token only after final confirmation
+00:00 +21: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: lost PIN POST is not retried or treated as an authenticated session
+00:00 +22: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: pending authentication has a total bounded deadline without mutation retry
+00:00 +23: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: invalid auth tickets and malformed final tokens never unlock the repository
+00:00 +24: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: enrollment sends six digit physical code, local 256-byte bitmap and clock
+00:00 +25: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: settings are a full PUT without PIN then re-read confirmed settings
+00:00 +26: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: wrong current PIN keeps original session; successful PIN change rotates token
+00:01 +27: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: server session expiry clears credentials and emits expiry once
+00:01 +28: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: local expiry rejects before the network and does not extend on settings reads
+00:01 +29: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: changing robot identity invalidates credentials even at the same IP
+00:01 +30: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: late login response after disposal cannot mint client access or poll
+00:01 +31: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: offline logout clears client access and does not exit KIDS
+00:01 +32: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_repository_test.dart: mutation pending or failed readback cannot be reported as confirmed settings
+00:01 +33: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: parent PIN preserves leading zero and normalizes Arabic digits
+00:01 +34: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: invalid six digit PIN never reaches repository
+00:01 +35: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: first enrollment checks confirmation before sending physical code
+00:01 +36: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: child name limit uses UTF8 bytes and rejects control characters
+00:01 +37: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: unsupported ages and languages are rejected before remote writes
+00:01 +38: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: settings accept 24 hour limit and bedtime crossing midnight
+00:01 +39: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: settings reject numeric bounds and identical enabled bedtime
+00:01 +40: /workspace/scratch/0af73589db6e/VIMO_WiFi_Kids_Parents/app/test/parents/parents_usecases_test.dart: PIN change validates both current and matching replacement PIN
+00:01 +41: All tests passed!

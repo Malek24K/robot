@@ -1,0 +1,27 @@
+[
+  {
+    "step": "installed_native_preflight",
+    "exit_code": 0,
+    "log": "installed_native_preflight.log"
+  },
+  {
+    "step": "installed_payload_apply",
+    "exit_code": 0,
+    "log": "installed_payload_apply.log"
+  },
+  {
+    "step": "installed_native_apply",
+    "exit_code": 0,
+    "log": "installed_native_apply.log"
+  },
+  {
+    "step": "installed_pub_get",
+    "exit_code": 0,
+    "log": "installed_pub_get.log"
+  },
+  {
+    "step": "installed_smoke_tests",
+    "exit_code": 0,
+    "log": "installed_smoke_tests.log"
+  }
+]

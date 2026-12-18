@@ -1,0 +1,21 @@
+{
+  "source": "lib (9).zip",
+  "original_files": 194,
+  "modified_files": 28,
+  "unchanged_files": 166,
+  "flutter_version": "3.50.0",
+  "dart_version": "3.14.0",
+  "analysis": {
+    "errors": 0,
+    "warnings": 0,
+    "preexisting_info": 78
+  },
+  "widget_tests_passed": 15,
+  "actual_screen_capture_tests_passed": 1,
+  "installer_tests_passed": 11,
+  "native_device_tests": false,
+  "new_dependencies": [],
+  "robot_renderer_changed": false,
+  "shop_renderer_changed": false,
+  "assets_replaced": false
+}

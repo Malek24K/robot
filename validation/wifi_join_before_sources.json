@@ -1,0 +1,6 @@
+{
+  "lib/features/pairing/data/datasources/softap_setup.dart": "82b194507ef676df1a496e8486b3a10132ceef082ef70342ea94c287e578901e",
+  "lib/features/pairing/data/datasources/provisioning_http.dart": "d427ab8af8ac845cd17fd6a2b20cb6bf6e704b9f15f498d71335e17012722620",
+  "test/pairing/wifi_join_handoff_test.dart": "7385dae0edd70e2e6acd7956d15794ab3499f48c71da19d221cb9cea158442b5",
+  "../firmware/VIMO_ESP32C3/WifiSetup.h": "b6964ca4f348df654216c1ba799069a9fbb1f428769f310d9877db88733a57a3"
+}
